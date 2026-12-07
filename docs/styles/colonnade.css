@@ -434,6 +434,7 @@ html[data-resolved-theme="dark"] .painting {
   line-height: 1.15;
   margin: 0.18rem 0 0;
   color: var(--on-paint-hot);
+  font-variant-numeric: lining-nums tabular-nums;
 }
 
 /* ---------- the catalogue rail ---------- */
@@ -1330,7 +1331,21 @@ html[data-resolved-theme="dark"] .passes::before {
     justify-content: flex-start;
   }
 
-  .bay-num {
+  .bay::before {
+  transition: filter 320ms var(--ease-paint);
+}
+
+.bay:hover::before {
+  filter: brightness(1.07) saturate(1.04);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .bay::before {
+    transition: none;
+  }
+}
+
+.bay-num {
     font-size: 2.9rem;
   }
 }
