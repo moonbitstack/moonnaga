@@ -110,11 +110,12 @@ html[data-resolved-theme="dark"] .arch {
 .arch-rim path {
   fill: none;
   stroke-linejoin: round;
-  stroke: var(--rim-colour, var(--c-500));
+  /* the moulding is lit by the same light as the mark: warm at the upper right, deep at the foot */
+  stroke: url(#arch-light);
   stroke-width: 3;
   vector-effect: non-scaling-stroke;
   stroke-linecap: round;
-  opacity: 0.9;
+  opacity: 0.86;
 }
 
 .arch-rim .rim-fine {
@@ -447,4 +448,11 @@ html[data-resolved-theme="dark"] .paint-code {
 .skip-link:focus {
   left: 0.6rem;
   top: 0.6rem;
+}
+
+
+/* the shaded arch keeps a dimmer moulding, so the two bays are still lit unequally */
+html[data-resolved-theme="dark"] .arch--vault .arch-rim path,
+.arch--vault .arch-rim path {
+  opacity: 0.74;
 }

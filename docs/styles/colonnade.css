@@ -630,7 +630,6 @@ html[data-resolved-theme="dark"] .preset.is-on {
 
 .arch--source {
   margin-top: -0.9rem;
-  --rim-colour: var(--c-600);
 }
 
 /* whatever stands in the lit window is printed on paper, in either theme */
@@ -887,9 +886,9 @@ html[data-resolved-theme="dark"] .passes::before {
   background-color: var(--u-700);
   background-image:
     var(--grain),
-    radial-gradient(96% 30% at 50% -8%, color-mix(in srgb, var(--c-400) 46%, transparent) 0%, transparent 70%),
+    radial-gradient(96% 30% at 60% -8%, color-mix(in srgb, var(--c-400) 30%, transparent) 0%, transparent 70%),
     linear-gradient(180deg, #0b2352 0%, #10386f 34%, #1d5099 72%, #2f6ab6 100%);
-  background-blend-mode: overlay, screen, normal;
+  background-blend-mode: soft-light, screen, normal;
 }
 
 .bay + .bay::after {
@@ -906,21 +905,21 @@ html[data-resolved-theme="dark"] .passes::before {
 .bay--2::before {
   background-image:
     var(--grain),
-    radial-gradient(88% 28% at 44% -6%, color-mix(in srgb, var(--c-300) 42%, transparent) 0%, transparent 68%),
+    radial-gradient(88% 28% at 56% -6%, color-mix(in srgb, var(--c-300) 28%, transparent) 0%, transparent 68%),
     linear-gradient(182deg, #0c2658 0%, #11396f 32%, #1d5096 74%, #336fb8 100%);
 }
 
 .bay--3::before {
   background-image:
     var(--grain),
-    radial-gradient(100% 32% at 54% -10%, color-mix(in srgb, var(--c-500) 44%, transparent) 0%, transparent 72%),
+    radial-gradient(100% 32% at 62% -10%, color-mix(in srgb, var(--c-500) 30%, transparent) 0%, transparent 72%),
     linear-gradient(178deg, #0a2050 0%, #103468 28%, #1c4d92 72%, #2d68b2 100%);
 }
 
 .bay--4::before {
   background-image:
     var(--grain),
-    radial-gradient(92% 30% at 50% -6%, color-mix(in srgb, var(--c-400) 40%, transparent) 0%, transparent 68%),
+    radial-gradient(92% 30% at 60% -6%, color-mix(in srgb, var(--c-400) 26%, transparent) 0%, transparent 68%),
     linear-gradient(180deg, #0b2455 0%, #11396f 30%, #1d5096 74%, #326eb6 100%);
 }
 
@@ -1486,9 +1485,9 @@ html[data-resolved-theme="dark"] .atelier::after {
   font-family: var(--serif);
   font-size: clamp(1.9rem, 2.6vw, 2.5rem);
   line-height: 0.8;
-  color: var(--c-400);
+  color: var(--c-300);
   -webkit-text-stroke: 0;
-  text-shadow: 0 2px 0 rgb(3 10 26 / 0.45);
+  text-shadow: 0 2px 0 rgb(3 10 26 / 0.55);
   opacity: 0.92;
 }
 
