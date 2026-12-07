@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moonnaga/compile",
+}
+
+options(
+  link: { "js": { "format": "esm" } },
+)
+
+pkgtype(kind: "foreign_library")

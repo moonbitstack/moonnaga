@@ -1,4 +1,17 @@
+<div align="center">
+
+<img src="docs/assets/logo.svg" alt="moonnaga" width="76" height="76" />
+
 # moonnaga
+
+<p>
+<a href="https://moonbitstack.github.io/moonnaga/">Home</a> ·
+<a href="https://moonbitstack.github.io/moonnaga/guide.html">Guide</a> ·
+<a href="https://moonbitstack.github.io/moonnaga/api.html">API</a> ·
+<a href="https://mooncakes.io/docs/moonbitstack/moonnaga">mooncakes</a>
+</p>
+
+</div>
 
 The WGSL front end for MoonBit: shader source in, a validated intermediate
 representation out, and SPIR-V or WGSL for the targets a driver takes.

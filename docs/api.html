@@ -1,0 +1,2340 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>API Reference — moonnaga</title>
+  <meta name="description" content="Complete API reference for moonnaga generated from pkg.generated.mbti and source doc comments." />
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/gouache.css" />
+  <script src="./scripts/colonnade.js"></script>
+</head>
+<body>
+  <header class="arcade-bar">
+    <div class="arcade-bar-inner">
+      <a class="arcade-brand" href="./" aria-label="moonnaga home">
+        <img src="./assets/logo.svg" alt="" width="30" height="30" />
+        <span class="arcade-brand-word">moonnaga</span>
+      </a>
+      <nav class="arcade-nav" aria-label="Primary">
+        <a href="./" data-en="Colonnade" data-zh="光影柱廊">Colonnade</a>
+        <a href="./guide.html" data-en="Four Passes" data-zh="四阶指南">Four Passes</a>
+        <a href="./api.html" aria-current="page" data-en="API Reference" data-zh="接口索引">API Reference</a>
+      </nav>
+      <div class="arcade-controls">
+        <button class="bar-ctl" id="palette-trigger" type="button" aria-label="Light and shadow theme">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"/><polygon points="2,2 14,2 2,14" fill="currentColor"/></svg>
+          <span id="theme-label">Auto</span>
+        </button>
+        <div class="palette-menu" id="palette-menu" role="dialog" aria-label="Theme and timezone">
+          <div class="menu-kicker" data-en="Light &amp; Shadow" data-zh="冷暖四态">Light &amp; Shadow</div>
+          <div class="menu-grid">
+            <button class="menu-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="menu-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="晴昼暖光">Daylight</button>
+            <button class="menu-opt" type="button" data-theme-opt="dark" data-en="Nocturne" data-zh="群青暗夜">Nocturne</button>
+            <button class="menu-opt" type="button" data-theme-opt="scheduled" data-en="Scheduled" data-zh="按时切换">Scheduled</button>
+          </div>
+          <div class="menu-kicker" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="tz-box" id="tz-box" aria-label="Timezone"></select>
+        </div>
+        <button class="bar-ctl" id="lang-toggle" type="button">中文</button>
+        <a class="bar-ctl" href="https://github.com/moonbitstack/moonnaga" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <main class="canvas-shell">
+    <section class="sub-poster">
+      <span class="wing-tag" style="color:var(--cadmium-light)">v0.0.1 · 8 PACKAGES</span>
+      <h1 data-en="Public Interface Reference" data-zh="公开接口完整索引">Public Interface Reference</h1>
+      <p data-en="410 declarations extracted deterministically from pkg.generated.mbti and source documentation." data-zh="共 410 项公开声明，由源码注释与 pkg.generated.mbti 自动提取。">410 declarations extracted deterministically from pkg.generated.mbti and source documentation.</p>
+    </section>
+
+    <div class="arcade-columns">
+      <aside class="arcade-side">
+        <h4 data-en="Packages" data-zh="子包目录">Packages</h4>
+        <a href="#pkg-back-spv">moonnaga/back/spv <small>(172)</small></a>
+        <a href="#pkg-back-wgsl">moonnaga/back/wgsl <small>(10)</small></a>
+        <a href="#pkg-compile">moonnaga/compile <small>(4)</small></a>
+        <a href="#pkg-conformance-corpus">moonnaga/conformance/corpus <small>(8)</small></a>
+        <a href="#pkg-conformance">moonnaga/conformance <small>(5)</small></a>
+        <a href="#pkg-front-wgsl">moonnaga/front/wgsl <small>(62)</small></a>
+        <a href="#pkg-root">moonnaga <small>(141)</small></a>
+        <a href="#pkg-valid">moonnaga/valid <small>(8)</small></a>
+      </aside>
+      <div>
+        <input class="api-search-bar" id="api-search-bar" type="search" placeholder="Filter functions, IR types, and SPIR-V opcodes..." data-placeholder-en="Filter functions, IR types, and SPIR-V opcodes..." data-placeholder-zh="筛选函数、IR 类型与 SPIR-V 常量…" aria-label="Filter declarations" />
+                <section class="pass-panel" data-pkg="moonbitstack/moonnaga/back/spv" id="pkg-back-spv">
+          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">moonbitstack/moonnaga/back/spv</h2><span class="pass-num" style="margin:0">172 items</span></div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_clip_distance : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_cull_distance : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_draw_index : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_frag_depth : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_front_facing : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_global_invocation_id : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_instance_index : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_local_invocation_id : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_local_invocation_index : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_num_workgroups : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_point_coord : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_point_size : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_position : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_primitive_id : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_sample_id : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_sample_mask : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_vertex_index : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_view_index : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn builtin_word(@moonnaga.BuiltIn) -&gt; UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_workgroup_id : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let builtin_workgroup_size : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_function : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_input : UInt32</pre>
+            <p class="decl-doc">An entry point input.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_output : UInt32</pre>
+            <p class="decl-doc">An entry point output.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_private : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_push_constant : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_storage_buffer : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_uniform : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_uniform_constant : UInt32</pre>
+            <p class="decl-doc">Storage classes, as the specification numbers them.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let class_workgroup : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_array_stride : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_binding : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_block : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_builtin : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_centroid : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_descriptor_set : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_flat : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_location : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_no_perspective : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let decoration_sample : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_access_chain : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_all : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_any : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_bit_count : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_bitcast : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_bitwise_and : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_bitwise_or : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_bitwise_xor : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_branch : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_branch_conditional : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_capability : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_composite_construct : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_composite_extract : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_constant : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_constant_composite : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_constant_false : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_constant_null : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_constant_true : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_control_barrier : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_convert_f_to_s : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_convert_f_to_u : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_convert_s_to_f : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_convert_u_to_f : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_decorate : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_entry_point : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_execution_mode : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_ext_inst : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_ext_inst_import : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_add : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_div : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_mod : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_mul : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_negate : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_ord_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_ord_greater_than : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_ord_greater_than_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_ord_less_than : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_ord_less_than_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_ord_not_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_rem : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_f_sub : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_function : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_function_call : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_function_end : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_function_parameter : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_i_add : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_i_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_i_mul : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_i_not_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_i_sub : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_image_fetch : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_image_query_size_lod : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_image_sample_implicit_lod : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_in_bounds_access_chain : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_kill : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_label : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_load : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_logical_and : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_logical_not : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_logical_or : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_loop_merge : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_matrix_times_matrix : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_matrix_times_vector : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_member_decorate : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_member_name : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_memory_barrier : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_memory_model : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_name : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_nop : UInt32</pre>
+            <p class="decl-doc">The opcodes this writer emits, named as the specification names them.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_not : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_phi : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_return : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_return_value : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_s_div : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_s_greater_than : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_s_greater_than_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_s_less_than : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_s_less_than_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_s_negate : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_s_rem : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_sampled_image : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_select : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_selection_merge : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_shift_left_logical : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_shift_right_arithmetic : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_shift_right_logical : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_store : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_switch : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_array : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_bool : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_float : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_function : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_image : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_int : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_matrix : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_pointer : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_runtime_array : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_sampled_image : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_sampler : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_struct : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_vector : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_type_void : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_u_div : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_u_greater_than : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_u_greater_than_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_u_less_than : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_u_less_than_equal : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_u_mod : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_variable : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_vector_extract_dynamic : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_vector_shuffle : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_vector_times_matrix : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let op_vector_times_scalar : UInt32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let options_default : Options</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn string_words(String) -&gt; Array[UInt32]</pre>
+            <p class="decl-doc">Packs a name into the words the format uses for strings: UTF-8 bytes, four to a word, zero padded, at least one word.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] unsupported(String) -&gt; T raise SpvError</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn write_module(@moonnaga.Module, @valid.ModuleInfo, options? : Options) -&gt; Array[Byte] raise SpvError</pre>
+            <p class="decl-doc">Translates a module into a SPIR-V binary.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub suberror SpvError {
+  Unsupported(Unsupported)
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Builder {
+  words : Array[UInt32]
+  names : Array[UInt32]
+  decorations : Array[UInt32]
+  types : Array[UInt32]
+  constants : Array[UInt32]
+  mut bound : UInt32
+  mut body_start : Int32
+}</pre>
+            <p class="decl-doc">Emits instructions into a growing list of words. The format is positional: every instruction starts with a word whose high half is how many words follow and whose low half is the opcode, and the operands follow in the order the specification lists them. This type exists so the callers can write `op_constant(ty, value)` and not count words.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Builder::new() -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Builder::next(Self) -&gt; UInt32</pre>
+            <p class="decl-doc">A fresh identifier. Zero means "no result" in the format, so numbering starts at one and never hands it out.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Builder::set_version(Self, UInt32) -&gt; Unit</pre>
+            <p class="decl-doc">Sets the header's version word from a version written as major * 10000 + minor * 100 + patch.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Builder::start_body(Self) -&gt; Unit</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Builder::to_bytes(Self) -&gt; Array[Byte]</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Options {
+  version : UInt32
+}</pre>
+            <p class="decl-doc">What a module is being translated for, which decides the capability list and the memory model.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Targets {
+  break_to : UInt32
+  continue_to : UInt32
+}</pre>
+            <p class="decl-doc">The control-flow targets a `break` or a `continue` jumps to.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct TypeCache {
+  ids : Map[Int32, UInt32]
+  void_id : UInt32
+  bool_id : UInt32
+  mat_null : Map[Int32, UInt32]
+  sampled_image : Map[Int32, UInt32]
+}</pre>
+            <p class="decl-doc">The ids of the types and constants a module has already written, so a type used twice is one entry.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeCache::new(UInt32, UInt32) -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Unsupported {
+  feature : String
+}</pre>
+            <p class="decl-doc">What the writer could not translate. A back end refuses rather than emitting something a driver would have to guess at.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Writer {
+  shader : @moonnaga.Module
+  builder : Builder
+  options : Options
+  type_ids : Map[Int32, UInt32]
+  const_ids : Map[Int32, UInt32]
+  global_ids : Map[Int32, UInt32]
+  function_ids : Map[Int32, UInt32]
+  mut expr_ids : Map[Int32, UInt32]
+  mut blocks : Array[UInt32]
+  mut void_id : UInt32
+  mut bool_id : UInt32
+  mut glsl_id : UInt32
+  mut uint_id : UInt32
+  scalar_ids : Map[String, UInt32]
+  wrapped : Map[Int32, UInt32]
+  mut terminated : Bool
+  mut break_target : UInt32
+  mut continue_target : UInt32
+  mut switch_merge : UInt32
+  mut argument_ids : Array[UInt32]
+  mut local_ids : Map[Int32, UInt32]
+  mut targets : Array[Targets]
+  mut current : @moonnaga.Function?
+  mut interface_loads : Array[UInt32]
+  mut interface_result : UInt32
+  interface_inputs : Map[Int32, Array[UInt32]]
+  interface_outputs : Map[Int32, UInt32]
+}</pre>
+            <p class="decl-doc">The writer's state for one module: the words being built, the ids handed out so far, and the caches that keep one entry per type and per constant.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Writer::new(@moonnaga.Module, Options) -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub type Word = UInt32</pre>
+            <p class="decl-doc">A word of a SPIR-V module. Everything in the format is one: instruction headers, identifiers, literals and strings packed four bytes at a time.</p>
+          </div>
+        </section>
+        <section class="pass-panel" data-pkg="moonbitstack/moonnaga/back/wgsl" id="pkg-back-wgsl">
+          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">moonbitstack/moonnaga/back/wgsl</h2><span class="pass-num" style="margin:0">10 items</span></div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn float_literal(Double, String) -&gt; String</pre>
+            <p class="decl-doc">A floating-point literal as WGSL writes it. The text always carries a decimal point or an exponent, because `1f` is not a literal the grammar takes.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn join_with(Array[String], String) -&gt; String</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn write_module(@moonnaga.Module) -&gt; String</pre>
+            <p class="decl-doc">Writes a whole module as WGSL text.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Frame {
+  function : @moonnaga.Function
+}</pre>
+            <p class="decl-doc">The writer's view of a function, which is what gives an expression its type.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Namer {
+  taken : Map[String, Int32]
+}</pre>
+            <p class="decl-doc">Names an identifier uniquely within a module: the first use of a name keeps it, and each collision gets a numeric suffix, which is what keeps two same-named locals of different functions apart once they are written into one file.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Namer::new() -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Namer::reserve(Self, String) -&gt; Unit</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Namer::unique(Self, String) -&gt; String</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Writer {
+  shader : @moonnaga.Module
+  namer : Namer
+  type_names : Map[Int32, String]
+  const_names : Map[Int32, String]
+  global_names : Map[Int32, String]
+  function_names : Map[Int32, String]
+  lines : Array[String]
+  mut indent : Int32
+  mut temps : Int32
+  mut local_names : Map[Int32, String]
+  mut expr_names : Map[Int32, String]
+  mut argument_names : Array[String]
+  mut written : Map[Int32, Bool]
+}</pre>
+            <p class="decl-doc">The writer's state: the module, the names assigned so far, and the lines waiting to be joined. WGSL puts types, constants, globals and functions in one namespace, so they share a single namer; locals and arguments of a function get their own.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Writer::new(@moonnaga.Module) -&gt; Self</pre>
+          </div>
+        </section>
+        <section class="pass-panel" data-pkg="moonbitstack/moonnaga/compile" id="pkg-compile">
+          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">moonbitstack/moonnaga/compile</h2><span class="pass-num" style="margin:0">4 items</span></div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn parse(StringView) -&gt; Result[@moonnaga.Module, @wgsl.ParseError]</pre>
+            <p class="decl-doc">Reads WGSL into a module, or says where it stopped reading.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn validate(@moonnaga.Module, capabilities? : @valid.Capabilities) -&gt; Result[@valid.ModuleInfo, @valid.ValidationError]</pre>
+            <p class="decl-doc">Checks a module against the language and the capabilities a device offers.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn write_spirv(@moonnaga.Module, @valid.ModuleInfo) -&gt; Array[Byte] raise @spv.SpvError</pre>
+            <p class="decl-doc">Writes a module as a SPIR-V binary.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn write_wgsl(@moonnaga.Module) -&gt; String</pre>
+            <p class="decl-doc">Writes a module back as WGSL.</p>
+          </div>
+        </section>
+        <section class="pass-panel" data-pkg="moonbitstack/moonnaga/conformance/corpus" id="pkg-conformance-corpus">
+          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">moonbitstack/moonnaga/conformance/corpus</h2><span class="pass-num" style="margin:0">8 items</span></div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn cases() -&gt; Array[(String, String, String)]</pre>
+            <p class="decl-doc">Every case of the corpus, in the order the files were read.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn chunk_0() -&gt; Array[(String, String, String)]</pre>
+            <p class="decl-doc">Cases 0 to 11 of the corpus.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn chunk_1() -&gt; Array[(String, String, String)]</pre>
+            <p class="decl-doc">Cases 12 to 23 of the corpus.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn chunk_2() -&gt; Array[(String, String, String)]</pre>
+            <p class="decl-doc">Cases 24 to 35 of the corpus.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn chunk_3() -&gt; Array[(String, String, String)]</pre>
+            <p class="decl-doc">Cases 36 to 47 of the corpus.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn chunk_4() -&gt; Array[(String, String, String)]</pre>
+            <p class="decl-doc">Cases 48 to 59 of the corpus.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn chunk_5() -&gt; Array[(String, String, String)]</pre>
+            <p class="decl-doc">Cases 60 to 71 of the corpus.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn chunk_6() -&gt; Array[(String, String, String)]</pre>
+            <p class="decl-doc">Cases 72 to 73 of the corpus.</p>
+          </div>
+        </section>
+        <section class="pass-panel" data-pkg="moonbitstack/moonnaga/conformance" id="pkg-conformance">
+          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">moonbitstack/moonnaga/conformance</h2><span class="pass-num" style="margin:0">5 items</span></div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn count_identical(Array[Outcome]) -&gt; Int32</pre>
+            <p class="decl-doc">How many cases came out byte for byte identical.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn replay() -&gt; Array[Outcome]</pre>
+            <p class="decl-doc">Replays every case of the corpus.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn summary(Array[Outcome]) -&gt; String</pre>
+            <p class="decl-doc">The names of the cases that did not come out identical, grouped by why.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Outcome {
+  name : String
+  status : Status
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Status {
+  Identical
+  Refused(String)
+  Differed
+}</pre>
+            <p class="decl-doc">How one replayed case came out.</p>
+          </div>
+        </section>
+        <section class="pass-panel" data-pkg="moonbitstack/moonnaga/front/wgsl" id="pkg-front-wgsl">
+          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">moonbitstack/moonnaga/front/wgsl</h2><span class="pass-num" style="margin:0">62 items</span></div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn address_space_of(String, @moonnaga.Span) -&gt; @moonnaga.AddressSpace raise Failed</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn build(TranslationUnit) -&gt; @moonnaga.Module raise Failed</pre>
+            <p class="decl-doc">Turns a translation unit into a module.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn expr_span(Expr) -&gt; @moonnaga.Span</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] fail(String, @moonnaga.Span) -&gt; T raise Failed</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn is_void_call(String) -&gt; Bool</pre>
+            <p class="decl-doc">Whether a call names something whose only effect is a statement, so the statement form needs no `@moonnaga.Emit`.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn parse(StringView) -&gt; Result[@moonnaga.Module, ParseError]</pre>
+            <p class="decl-doc">Reads WGSL source into a module. The result is the module and nothing else: every rule that can be checked without the feature set of a device is checked here, and the rest is left to [`validate`], which is the pass a caller runs with the capabilities it has.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn parse_translation_unit(StringView) -&gt; TranslationUnit raise Failed</pre>
+            <p class="decl-doc">Reads a source file into declarations.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn tokenize(StringView) -&gt; Array[Token] raise Failed</pre>
+            <p class="decl-doc">Splits source text into tokens. Comments and whitespace disappear here; everything else reaches the parser, which is what makes the parser readable as a transcription of the grammar.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub suberror Failed {
+  Failed(ParseError)
+}</pre>
+            <p class="decl-doc">The way out of the front end when the source does not parse.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum AssignOp {
+  Assign
+  Add
+  Subtract
+  Multiply
+  Divide
+  Modulo
+  And
+  Or
+  Xor
+  ShiftLeft
+  ShiftRight
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Attribute {
+  name : String
+  args : Array[AttributeArg]
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum AttributeArg {
+  Word(String, @moonnaga.Span)
+  Value(Expr)
+}</pre>
+            <p class="decl-doc">One argument of an attribute. Some attributes take expressions, some take bare words such as `flat` or `read_write`.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum BinaryOp {
+  Add
+  Subtract
+  Multiply
+  Divide
+  Modulo
+  Equal
+  NotEqual
+  Less
+  LessEqual
+  Greater
+  GreaterEqual
+  And
+  Or
+  Xor
+  LogicalAnd
+  LogicalOr
+  ShiftLeft
+  ShiftRight
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Binding {
+  Value(@moonnaga.Handle, @moonnaga.Handle)
+  Local(@moonnaga.Handle, @moonnaga.Handle)
+  Global(@moonnaga.Handle, @moonnaga.Handle, @moonnaga.AddressSpace)
+  Constant(@moonnaga.Handle, @moonnaga.Handle)
+  Override(@moonnaga.Handle, @moonnaga.Handle)
+}</pre>
+            <p class="decl-doc">What a name refers to inside a function or at module scope.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Builder {
+  types : TypeTable
+  globals : Map[String, @moonnaga.Handle]
+  consts : Map[String, ConstEntry]
+  override_names : Map[String, @moonnaga.Handle]
+  signatures : Map[String, FnSignature]
+  entry_names : Map[String, @moonnaga.Handle]
+  mut exprs : @moonnaga.Arena[@moonnaga.Expression]
+  mut kinds : Array[Resolved]
+  mut locals : @moonnaga.Arena[@moonnaga.LocalVariable]
+  mut scopes : Array[Map[String, Binding]]
+  mut return_type : @moonnaga.Handle?
+  mut current_function : @moonnaga.Handle?
+  mut named : Array[(Int32, String)]
+  mut emits : Array[@moonnaga.Statement]
+}</pre>
+            <p class="decl-doc">Builds a module out of a parsed translation unit.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Builder::kind_of(Self, @moonnaga.Handle) -&gt; Resolved</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Builder::new() -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Builder::shader(Self) -&gt; @moonnaga.Module</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ConstDecl {
+  name : String
+  ty : TypeExpr?
+  init : Expr
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ConstEntry {
+  handle : @moonnaga.Handle
+  ty : @moonnaga.Handle
+  value : ConstValue?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum ConstValue {
+  Int(Int64)
+  Float(Double)
+  Bool(Bool)
+  Vector(Array[ConstValue])
+  Aggregate(Array[ConstValue])
+}</pre>
+            <p class="decl-doc">A value the front end has already worked out, kept so that array lengths, `case` labels and `const_assert` can be settled before the module is built.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Decl {
+  Enable(String)
+  Requires(String)
+  Diagnostic(String, String?)
+  Const(ConstDecl)
+  Override(OverrideDecl)
+  Var(VarDecl)
+  Struct(StructDecl)
+  Alias(String, TypeExpr, @moonnaga.Span)
+  Fn(FnDecl)
+  ConstAssert(Expr, @moonnaga.Span)
+}</pre>
+            <p class="decl-doc">A declaration at module scope, in the order the source writes it.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Expr {
+  Number(NumberLit, @moonnaga.Span)
+  Bool(Bool, @moonnaga.Span)
+  Ident(String, @moonnaga.Span)
+  UnaryApply(UnaryOp, Expr, @moonnaga.Span)
+  BinaryApply(BinaryOp, Expr, Expr, @moonnaga.Span)
+  Invoke(String, Array[TemplateArg], Array[Expr], @moonnaga.Span)
+  Bitcast(Array[TemplateArg], Expr, @moonnaga.Span)
+  Index(Expr, Expr, @moonnaga.Span)
+  Member(Expr, String, @moonnaga.Span)
+}</pre>
+            <p class="decl-doc">An expression tree, before any type is known about it.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct FnDecl {
+  attrs : Array[Attribute]
+  name : String
+  params : Array[ParamDecl]
+  result : ReturnDecl
+  body : Array[Stmt]
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct FnSignature {
+  handle : @moonnaga.Handle
+  params : Array[@moonnaga.Handle]
+  result : @moonnaga.Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ForParts {
+  init : Stmt?
+  condition : Expr?
+  update : Stmt?
+  body : Array[Stmt]
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct NumberLit {
+  text : String
+  is_float : Bool
+  suffix : NumberSuffix
+}</pre>
+            <p class="decl-doc">A numeric literal, kept as text as well as parsed: the abstract types of WGSL have to remember whether the source said `1`, `1.0` or `0x1`, and the writers reproduce the spelling the round trip started from.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum NumberSuffix {
+  Plain
+  Signed
+  Unsigned
+  Float
+  Half
+  DoubleSuffix
+  LongSigned
+  LongUnsigned
+  DoubleHalf
+}</pre>
+            <p class="decl-doc">The suffix a numeric literal carries, which is what fixes its type.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct OverrideDecl {
+  attrs : Array[Attribute]
+  name : String
+  ty : TypeExpr?
+  init : Expr?
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ParamDecl {
+  attrs : Array[Attribute]
+  name : String
+  ty : TypeExpr
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ParseError {
+  message : String
+  span : @moonnaga.Span
+  line : Int32
+  column : Int32
+}</pre>
+            <p class="decl-doc">A diagnostic tied to a range of the source text. The line and the column are filled in when the diagnostic is raised, not when it is created, so a caller that only wants the message can ignore them.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Parser {
+  tokens : Array[Token]
+  mut pos : Int32
+  mut pending_greater : Bool
+  mut in_template : Bool
+}</pre>
+            <p class="decl-doc">The parser's whole state: the token stream, the position in it, and the one piece of lookahead the grammar needs. `&gt;&gt;` is a single token. Everywhere a template list closes, the parser wants two `&gt;`; splitting the token lazily through `pending_greater` keeps the lexer free of context and the parser free of token rewriting.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Parser::new(Array[Token]) -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct PointerExpr {
+  space : String
+  base : TypeExpr
+  access : String?
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Punct {
+  Arrow
+  Comma
+  Dot
+  Semicolon
+  Colon
+  ParenLeft
+  ParenRight
+  BracketLeft
+  BracketRight
+  BraceLeft
+  BraceRight
+  At
+  Plus
+  Minus
+  Star
+  Slash
+  Percent
+  And
+  Or
+  Xor
+  Not
+  Tilde
+  ShiftLeft
+  ShiftRight
+  Equal
+  EqualEqual
+  NotEqual
+  Less
+  LessEqual
+  Greater
+  GreaterEqual
+  LogicalAnd
+  LogicalOr
+  PlusEqual
+  MinusEqual
+  StarEqual
+  SlashEqual
+  PercentEqual
+  AndEqual
+  OrEqual
+  XorEqual
+  ShiftLeftEqual
+  ShiftRightEqual
+  Increment
+  Decrement
+}</pre>
+            <p class="decl-doc">The punctuation the grammar distinguishes. Multi-character operators are single tokens here; the template lists of the type grammar are the one place where the parser has to split a token, which it does when it meets `&gt;&gt;`.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Resolved {
+  Plain(@moonnaga.Handle)
+  Reference(@moonnaga.Handle, @moonnaga.AddressSpace)
+}</pre>
+            <p class="decl-doc">What an expression means once its type is known: either a value of that type, or a pointer to one. WGSL hides the difference; the intermediate representation does not, because a store needs the pointer and a load needs the value.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ReturnDecl {
+  attrs : Array[Attribute]
+  ty : TypeExpr?
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Stmt {
+  SExpr(Expr)
+  SAssign(Expr, AssignOp, Expr, @moonnaga.Span)
+  SIncrement(Expr, Int32, @moonnaga.Span)
+  SLet(String, TypeExpr?, Expr?, Array[Attribute], @moonnaga.Span)
+  SVar(String, TypeExpr?, Expr?, Array[Attribute], String?, @moonnaga.Span)
+  SConst(String, TypeExpr?, Expr, @moonnaga.Span)
+  SIf(Expr, Array[Stmt], Array[Stmt])
+  SLoop(Array[Stmt], Array[Stmt], Expr?)
+  SFor(ForParts)
+  SWhile(Expr, Array[Stmt])
+  SSwitch(Expr, Array[SwitchArm])
+  SBreak(@moonnaga.Span)
+  SContinue(@moonnaga.Span)
+  SReturn(Expr?)
+  SDiscard(@moonnaga.Span)
+  SBlock(Array[Stmt])
+  SConstAssert(Expr, @moonnaga.Span)
+  SEmpty
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct StructDecl {
+  name : String
+  fields : Array[StructFieldDecl]
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct StructFieldDecl {
+  attrs : Array[Attribute]
+  name : String
+  ty : TypeExpr?
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SwitchArm {
+  value : Expr?
+  body : Array[Stmt]
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum TemplateArg {
+  Type(TypeExpr)
+  Expr(Expr)
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Token {
+  kind : TokenKind
+  span : @moonnaga.Span
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum TokenKind {
+  Ident(String)
+  Number(NumberLit)
+  Punct(Punct)
+  Eof
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct TranslationUnit {
+  decls : Array[Decl]
+}</pre>
+            <p class="decl-doc">A parsed source file: declarations in source order, plus the enables and the requires it asked for.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum TypeExpr {
+  Named(String, Array[TemplateArg], @moonnaga.Span)
+  Pointer(PointerExpr)
+}</pre>
+            <p class="decl-doc">A type as the source writes it: a name with template arguments, which may be types or expressions depending on the name, or the pointer form.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct TypeTable {
+  shader : @moonnaga.Module
+  keys : Map[String, @moonnaga.Handle]
+  named : Map[String, @moonnaga.Handle]
+}</pre>
+            <p class="decl-doc">The module's types, with the lookup that keeps one entry per distinct type: two `vec4&lt;f32&gt;` in the source become one handle, which is what lets a comparison of types be a comparison of handles.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::array_type(Self, @moonnaga.Handle, @moonnaga.ArraySize) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::atomic_type(Self, @moonnaga.Scalar) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::bind_name(Self, String, @moonnaga.Handle) -&gt; Unit</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::binding_array_type(Self, @moonnaga.Handle, @moonnaga.ArraySize) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::image_type(Self, @moonnaga.ImageDimension, Bool, @moonnaga.ImageClass) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::lookup(Self, String) -&gt; @moonnaga.Handle?</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::matrix_type(Self, @moonnaga.VectorSize, @moonnaga.VectorSize, @moonnaga.Scalar) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::new() -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::pointer_type(Self, @moonnaga.Handle, @moonnaga.AddressSpace) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::sampler_type(Self, Bool) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::scalar_type(Self, @moonnaga.Scalar) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::struct_type(Self, String, Array[@moonnaga.StructMember]) -&gt; @moonnaga.Handle</pre>
+            <p class="decl-doc">Registers a struct under its source name, replacing the member offsets with the ones the uniform-buffer layout gives.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeTable::vector_type(Self, @moonnaga.VectorSize, @moonnaga.Scalar) -&gt; @moonnaga.Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum UnaryOp {
+  Negate
+  LogicalNot
+  BitwiseNot
+  AddressOf
+  Deref
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct VarDecl {
+  attrs : Array[Attribute]
+  name : String
+  space : String?
+  ty : TypeExpr?
+  init : Expr?
+  span : @moonnaga.Span
+}</pre>
+          </div>
+        </section>
+        <section class="pass-panel" data-pkg="moonbitstack/moonnaga" id="pkg-root">
+          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">moonbitstack/moonnaga</h2><span class="pass-num" style="margin:0">141 items</span></div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn align_to(Int32, Int32) -&gt; Int32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn boolean() -&gt; Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn float(Int32) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn location_of(StringView, Int32) -&gt; SourceLocation</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let scalar_bool : Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let scalar_f32 : Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let scalar_f64 : Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let scalar_i32 : Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let scalar_i64 : Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn scalar_name(Scalar) -&gt; String</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let scalar_u32 : Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let scalar_u64 : Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn sint(Int32) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn uint(Int32) -&gt; Scalar</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn vector_alignment(Int32, Int32) -&gt; Int32</pre>
+            <p class="decl-doc">The alignment a vector of `count` components of that width has: the size rounded up to a power of two, which is what makes a `vec3` align like a `vec4`.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct AccelerationStructureType {
+  vertex_return : Bool
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct AccessExpr {
+  base : Handle
+  index : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct AccessIndexExpr {
+  base : Handle
+  index : Int32
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum AddressSpace {
+  Function
+  Private
+  WorkGroup
+  Uniform
+  Storage(StorageAccess)
+  PushConstant
+  Handle
+}</pre>
+            <p class="decl-doc">Where a variable lives, which is what decides who may write it and how it reaches the GPU.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Arena[T] {
+  items : Array[T]
+}</pre>
+            <p class="decl-doc">A dense, append-only store, which is how the module keeps types, constants, globals, functions, expressions and statements addressable. Nothing is ever removed: the front end appends, and a later pass rewrites entries in place. Order is insertion order, and it is load-bearing — the writers walk the arenas in that order, so a module that has been compacted writes out differently from one that has not.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::add(Self[T], T) -&gt; Handle</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::compact(Self[T], (Handle, T) -&gt; Bool) -&gt; (Self[T], Array[Int32])</pre>
+            <p class="decl-doc">Rebuilds the arena from the entries `keep` selects, remapping handles. The writers name temporaries after handle indices, so a module that still holds entries nobody refers to writes out with gaps in those names. A compaction pass drops the unreachable entries first; this is the mechanism it uses, and the remap table it returns is how the caller rewrites its own references.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::each(Self[T], (Handle, T) -&gt; Unit) -&gt; Unit</pre>
+            <p class="decl-doc">Walks the arena in index order, handing out the handle and the entry.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::find(Self[T], (T) -&gt; Bool) -&gt; Handle?</pre>
+            <p class="decl-doc">The index of the first entry for which `pred` holds.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::get(Self[T], Handle) -&gt; T</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::get_or(Self[T], Handle, T) -&gt; T</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::is_empty(Self[T]) -&gt; Bool</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::iter(Self[T]) -&gt; Iter[T]</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::len(Self[T]) -&gt; Int32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::new() -&gt; Self[T]</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn[T] Arena::set(Self[T], Handle, T) -&gt; Unit</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub impl[T : @debug.Debug] @debug.Debug for Arena[T]</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum ArraySize {
+  Fixed(Int32)
+  Override
+  Dynamic
+}</pre>
+            <p class="decl-doc">The length of an array.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ArrayType {
+  base : Handle
+  size : ArraySize
+  stride : Int32
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct AsExpr {
+  expr : Handle
+  kind : ScalarKind
+  convert : Int32?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct AsType {
+  kind : ScalarKind
+  convert : Int32?
+}</pre>
+            <p class="decl-doc">A conversion from one scalar kind or width to another.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum AtomicFunction {
+  AtomicAdd
+  AtomicSubtract
+  AtomicAnd
+  AtomicExclusiveOr
+  AtomicInclusiveOr
+  AtomicMin
+  AtomicMax
+  AtomicExchange
+  AtomicCompareExchangeWeak
+}</pre>
+            <p class="decl-doc">What an atomic operation does to the memory it addresses.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct AtomicResultExpr {
+  ty : Handle
+  comparison : Bool
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct AtomicStatement {
+  fun : AtomicFunction
+  pointer : Handle
+  value : Handle
+  result : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum BarrierKind {
+  Workgroup
+  Storage
+  Texture
+}</pre>
+            <p class="decl-doc">Which memories a barrier orders.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct BinaryExpr {
+  op : BinaryOperator
+  left : Handle
+  right : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum BinaryOperator {
+  Add
+  Subtract
+  Multiply
+  Divide
+  Modulo
+  Equal
+  NotEqual
+  Less
+  LessEqual
+  Greater
+  GreaterEqual
+  And
+  ExclusiveOr
+  InclusiveOr
+  LogicalAnd
+  LogicalOr
+  ShiftLeft
+  ShiftRight
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Binding {
+  BuiltIn(BuiltIn)
+  Location(Int32)
+}</pre>
+            <p class="decl-doc">What a struct member or an entry point argument is bound to.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct BindingArrayType {
+  base : Handle
+  size : ArraySize
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum BuiltIn {
+  Position(Bool)
+  ViewIndex
+  BaseInstance
+  BaseVertex
+  ClipDistance
+  CullDistance
+  InstanceIndex
+  PointSize
+  VertexIndex
+  DrawId
+  FragDepth
+  PointCoord
+  FrontFacing
+  PrimitiveIndex
+  SampleIndex
+  SampleMask
+  GlobalInvocationId
+  LocalInvocationId
+  LocalInvocationIndex
+  WorkgroupId
+  WorkgroupSize
+  NumWorkgroups
+  NumSubgroups
+  SubgroupId
+  SubgroupSize
+  SubgroupInvocationId
+}</pre>
+            <p class="decl-doc">A built-in input or output, named by the WebGPU specification.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct CallStatement {
+  function : Handle
+  arguments : Array[Handle]
+  result : Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ComposeExpr {
+  ty : Handle
+  components : Array[Handle]
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum ConservativeDepth {
+  GreaterEqual
+  LessEqual
+  Unchanged
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Constant {
+  name : String?
+  ty : Handle
+  init : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum DerivativeAxis {
+  X
+  Y
+  Width
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum DerivativeControl {
+  Coarse
+  Fine
+  None
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct DerivativeExpr {
+  axis : DerivativeAxis
+  ctrl : DerivativeControl
+  expr : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct EarlyDepthTest {
+  conservative : ConservativeDepth?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct EntryPoint {
+  name : String
+  stage : ShaderStage
+  early_depth_test : EarlyDepthTest?
+  workgroup_size : Array[Int32]
+  workgroup_size_overrides : Array[Handle?]
+  function : Handle
+}</pre>
+            <p class="decl-doc">The interface of one entry point, and the function that implements it.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Expression {
+  Literal(Literal)
+  Constant(Handle)
+  Override(Handle)
+  ZeroValue(Handle)
+  Compose(ComposeExpr)
+  Access(AccessExpr)
+  AccessIndex(AccessIndexExpr)
+  Splat(SplatExpr)
+  Swizzle(SwizzleExpr)
+  FunctionArgument(Int32)
+  GlobalVariable(Handle)
+  LocalVariable(Handle)
+  Load(Handle)
+  ImageSample(ImageSampleExpr)
+  ImageLoad(ImageLoadExpr)
+  ImageQuery(ImageQueryExpr)
+  Unary(UnaryExpr)
+  Binary(BinaryExpr)
+  Select(SelectExpr)
+  Derivative(DerivativeExpr)
+  Relational(RelationalExpr)
+  Math(MathExpr)
+  As(AsExpr)
+  CallResult(Handle)
+  AtomicResult(AtomicResultExpr)
+  WorkGroupUniformLoadResult(Handle)
+  ArrayLength(Handle)
+}</pre>
+            <p class="decl-doc">One expression of a function or of a constant initialiser. Expressions are a flat arena rather than a tree: a node refers to its operands by handle, and the front end appends in evaluation order. That is what lets a writer decide where a temporary is needed without walking the same subtree twice.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Function {
+  name : String?
+  arguments : Array[FunctionArgument]
+  result : FunctionResult
+  local_variables : Arena[LocalVariable]
+  expressions : Arena[Expression]
+  named_expressions : Map[Int32, String]
+  expr_types : Array[Handle]
+  expr_spaces : Array[AddressSpace?]
+  body : Array[Statement]
+}</pre>
+            <p class="decl-doc">A function, its arena of expressions, and the names the source gave to some of them.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Function::new() -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct FunctionArgument {
+  name : String?
+  ty : Handle
+  binding : Binding?
+  interpolate : InterpolationBinding?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct FunctionResult {
+  ty : Handle?
+  binding : Binding?
+  interpolate : InterpolationBinding?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct GlobalVariable {
+  name : String?
+  space : AddressSpace
+  binding : ResourceBinding?
+  ty : Handle
+  init : Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Handle {
+  index : Int32
+}</pre>
+            <p class="decl-doc">A reference to one entry of an [`Arena`]. A handle carries nothing but a position, so it says nothing about which arena issued it. Every use that hands a handle to an arena of another kind is a compiler bug rather than a diagnostic, and is reported as one.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Handle::new(Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Handle::to_int(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct IfStatement {
+  condition : Handle
+  accept : Array[Statement]
+  reject : Array[Statement]
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum ImageClass {
+  Sampling
+  Depth
+  Storage(StorageAccess, String)
+}</pre>
+            <p class="decl-doc">The three ways a handle can reach a texture.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum ImageDimension {
+  D1
+  D2
+  D3
+  Cube
+}</pre>
+            <p class="decl-doc">The dimensions of a texture.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ImageLoadExpr {
+  image : Handle
+  coordinate : Handle
+  array_index : Handle?
+  sample : Handle?
+  level : Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ImageQueryExpr {
+  image : Handle
+  query : ImageQueryKind
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum ImageQueryKind {
+  Size
+  NumLevels
+  NumLayers
+  NumSamples
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ImageSampleExpr {
+  image : Handle
+  sampler : Handle
+  gather : SwizzleComponent?
+  coordinate : Handle
+  array_index : Handle?
+  offset : Handle?
+  level : SampleLevel
+  depth_ref : Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ImageStoreStatement {
+  image : Handle
+  coordinate : Handle
+  array_index : Handle?
+  value : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ImageType {
+  dim : ImageDimension
+  arrayed : Bool
+  class : ImageClass
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Interpolation {
+  Perspective
+  Linear
+  Flat
+}</pre>
+            <p class="decl-doc">The interpolation a fragment input asks for.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct InterpolationBinding {
+  interpolation : Interpolation
+  sampling : Sampling?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Layout {
+  size : Int32
+  alignment : Int32
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Literal {
+  F64(Double)
+  F32(Float)
+  U32(UInt32)
+  I32(Int32)
+  U64(UInt64)
+  I64(Int64)
+  Bool(Bool)
+  AbstractInt(Int64)
+  AbstractFloat(Double)
+}</pre>
+            <p class="decl-doc">A literal as the front end read it. The abstract forms are the ones WGSL gives to an unsuffixed number literal before it is forced into a concrete type; they never survive validation.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct LocalVariable {
+  name : String?
+  ty : Handle
+  init : Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct LoopStatement {
+  body : Array[Statement]
+  continuing : Array[Statement]
+  break_if : Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct MathExpr {
+  fun : MathFunction
+  arg : Handle
+  arg1 : Handle?
+  arg2 : Handle?
+  arg3 : Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum MathFunction {
+  Abs
+  Min
+  Max
+  Clamp
+  Saturate
+  Cos
+  Cosh
+  Sin
+  Sinh
+  Tan
+  Tanh
+  Acos
+  Asin
+  Atan
+  Atan2
+  Asinh
+  Acosh
+  Atanh
+  Radians
+  Degrees
+  Ceil
+  Floor
+  Round
+  Fract
+  Trunc
+  Modf
+  Frexp
+  Ldexp
+  Exp
+  Exp2
+  Log
+  Log2
+  Pow
+  Dot
+  Dot4I8Packed
+  Dot4U8Packed
+  Outer
+  Cross
+  Distance
+  Length
+  Normalize
+  FaceForward
+  Reflect
+  Refract
+  Sign
+  Fma
+  Mix
+  Step
+  SmoothStep
+  Sqrt
+  InverseSqrt
+  Inverse
+  Transpose
+  Determinant
+  QuantizeToF16
+  CountTrailingZeros
+  CountLeadingZeros
+  CountOneBits
+  ReverseBits
+  ExtractBits
+  InsertBits
+  FirstTrailingBit
+  FirstLeadingBit
+  Pack4x8snorm
+  Pack4x8unorm
+  Pack2x16snorm
+  Pack2x16unorm
+  Pack2x16float
+  Pack4xI8
+  Pack4xU8
+  Pack4xI8Clamp
+  Pack4xU8Clamp
+  Unpack4x8snorm
+  Unpack4x8unorm
+  Unpack2x16snorm
+  Unpack2x16unorm
+  Unpack2x16float
+  Unpack4xI8
+  Unpack4xU8
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct MatrixType {
+  columns : VectorSize
+  rows : VectorSize
+  scalar : Scalar
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Module {
+  types : Arena[Type]
+  constants : Arena[Constant]
+  overrides : Arena[Override]
+  global_variables : Arena[GlobalVariable]
+  functions : Arena[Function]
+  entry_points : Array[EntryPoint]
+  const_expressions : Arena[Expression]
+  special_types : SpecialTypes
+}</pre>
+            <p class="decl-doc">A whole shader module: the types, the values at module scope, the functions and the entry points, all in the order the front end saw them.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Module::components_of(Self, Handle) -&gt; Int32?</pre>
+            <p class="decl-doc">How many components a scalar-or-vector type has: one for a scalar.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Module::is_sized(Self, Handle) -&gt; Bool</pre>
+            <p class="decl-doc">Whether every value of this type has one size, which decides whether it may be a local, an argument or a struct member that is not the last one.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Module::layout(Self, Handle, Int32) -&gt; Layout</pre>
+            <p class="decl-doc">The size and alignment of a type, following the uniform-buffer layout rules of the WGSL specification.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Module::new() -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Module::scalar_of(Self, Handle) -&gt; Scalar?</pre>
+            <p class="decl-doc">The scalar a scalar-or-vector type is made of.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Module::size_of(Self, Handle) -&gt; Int32</pre>
+            <p class="decl-doc">The number of bytes one value of this type occupies in a buffer, as an integer when the type has one.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Module::type_inner(Self, Handle) -&gt; TypeInner</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Module::type_name(Self, Handle) -&gt; String</pre>
+            <p class="decl-doc">The name of a type as WGSL writes it, which is what diagnostics quote.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Override {
+  name : String
+  ty : Handle
+  init : Handle?
+}</pre>
+            <p class="decl-doc">A pipeline-overridable constant: a value the module leaves open for the pipeline to fill in.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct PointerType {
+  base : Handle
+  space : AddressSpace
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct RayQueryType {
+  vertex_return : Bool
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct RelationalExpr {
+  fun : RelationalFunction
+  argument : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum RelationalFunction {
+  All
+  Any
+  IsNan
+  IsInf
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ResourceBinding {
+  group : Int32
+  binding : Int32
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum SampleLevel {
+  Auto
+  Zero
+  Exact(Handle)
+  Bias(Handle)
+  Gradient(Handle, Handle)
+}</pre>
+            <p class="decl-doc">How the level of detail of a sampling operation is chosen.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SamplerType {
+  comparison : Bool
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Sampling {
+  Center
+  Centroid
+  Sample
+  First
+  Either
+}</pre>
+            <p class="decl-doc">Where in the pixel an interpolated value is taken.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Scalar {
+  kind : ScalarKind
+  width : Int32
+}</pre>
+            <p class="decl-doc">A scalar type: a kind and a width in bytes.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::is_abstract(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Whether the width is still open, which is true of the abstract types only.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::is_bool(Self) -&gt; Bool</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::is_float(Self) -&gt; Bool</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::is_integer(Self) -&gt; Bool</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Scalar::new(ScalarKind, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum ScalarKind {
+  Sint
+  Uint
+  Float
+  Bool
+  AbstractInt
+  AbstractFloat
+}</pre>
+            <p class="decl-doc">The four kinds of scalar WGSL has.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SelectExpr {
+  condition : Handle
+  accept : Handle
+  reject : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum ShaderStage {
+  Vertex
+  Fragment
+  Compute
+  Task
+  Mesh
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SourceLocation {
+  line : Int32
+  column : Int32
+}</pre>
+            <p class="decl-doc">A position in the source text, counting from one, as a reader sees it.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Span {
+  start : Int32
+  end : Int32
+}</pre>
+            <p class="decl-doc">A half-open byte range into the source text. The offsets are bytes rather than characters because that is what the lexer tracks, and diagnostics convert them to a line and a column on the way out.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Span::new(Int32, Int32) -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SpecialTypes {
+  atomic_compare_exchange_result : Handle?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn SpecialTypes::empty() -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SplatExpr {
+  size : VectorSize
+  value : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum Statement {
+  Emit(Handle)
+  Block(Array[Statement])
+  If(IfStatement)
+  Switch(SwitchStatement)
+  Loop(LoopStatement)
+  Break
+  Continue
+  Return(Handle?)
+  Kill
+  ControlBarrier(BarrierKind)
+  MemoryBarrier(BarrierKind)
+  Store(StoreStatement)
+  ImageStore(ImageStoreStatement)
+  Atomic(AtomicStatement)
+  WorkGroupUniformLoad(WorkGroupUniformLoadStatement)
+  Call(CallStatement)
+}</pre>
+            <p class="decl-doc">One statement of a function body. Blocks are statement arrays rather than a nested statement, which keeps the flattening a writer does for `if` and `loop` bodies a matter of walking the array it already has.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum StorageAccess {
+  Read
+  Write
+  ReadWrite
+}</pre>
+            <p class="decl-doc">The access a storage buffer was declared with.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn StorageAccess::may_load(Self) -&gt; Bool</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn StorageAccess::may_store(Self) -&gt; Bool</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct StoreStatement {
+  pointer : Handle
+  value : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct StructMember {
+  name : String
+  ty : Handle
+  binding : Binding?
+  offset : Int32
+  interpolate : InterpolationBinding?
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct StructType {
+  members : Array[StructMember]
+  span : Int32
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SwitchCase {
+  value : SwitchValue
+  body : Array[Statement]
+  fall_through : Bool
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SwitchStatement {
+  selector : Handle
+  cases : Array[SwitchCase]
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum SwitchValue {
+  I32(Int32)
+  U32(UInt32)
+  I64(Int64)
+  U64(UInt64)
+  Default
+}</pre>
+            <p class="decl-doc">The value a `case` of a switch selects on.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum SwizzleComponent {
+  X
+  Y
+  Z
+  W
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn SwizzleComponent::to_int(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct SwizzleExpr {
+  size : VectorSize
+  vector : Handle
+  pattern : Array[SwizzleComponent]
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Type {
+  name : String?
+  inner : TypeInner
+}</pre>
+            <p class="decl-doc">A named type. A named entry is what WGSL can write down; an anonymous one is what the front end synthesises for images, matrices and the like.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn Type::new(String?, TypeInner) -&gt; Self</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum TypeInner {
+  Scalar(Scalar)
+  Vector(VectorType)
+  Matrix(MatrixType)
+  Atomic(Scalar)
+  Pointer(PointerType)
+  ValuePointer(ValuePointerType)
+  Array(ArrayType)
+  Struct(StructType)
+  Image(ImageType)
+  Sampler(SamplerType)
+  AccelerationStructure(AccelerationStructureType)
+  RayQuery(RayQueryType)
+  BindingArray(BindingArrayType)
+}</pre>
+            <p class="decl-doc">What a type is. A struct's name lives in its [`Type`] rather than here, so two structs are the same type only if they are the same entry.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeInner::is_data(Self) -&gt; Bool</pre>
+            <p class="decl-doc">Whether the value of this type can be held in a variable, passed by value or stored in a buffer. Opaque handles, pointers and unsized arrays cannot.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeInner::is_sized(Self) -&gt; Bool</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn TypeInner::name(Self) -&gt; String</pre>
+            <p class="decl-doc">The outermost type name a reader would recognise, for diagnostics.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct UnaryExpr {
+  op : UnaryOperator
+  expr : Handle
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum UnaryOperator {
+  Negate
+  LogicalNot
+  BitwiseNot
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ValuePointerType {
+  size : VectorSize?
+  scalar : Scalar
+  space : AddressSpace
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) enum VectorSize {
+  Bi
+  Tri
+  Quad
+}</pre>
+            <p class="decl-doc">How many components a vector has.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn VectorSize::from_int(Int32) -&gt; Self?</pre>
+            <p class="decl-doc">The vector size with that many components, if there is one.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn VectorSize::to_int(Self) -&gt; Int32</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct VectorType {
+  size : VectorSize
+  scalar : Scalar
+}</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct WorkGroupUniformLoadStatement {
+  pointer : Handle
+  result : Handle
+}</pre>
+          </div>
+        </section>
+        <section class="pass-panel" data-pkg="moonbitstack/moonnaga/valid" id="pkg-valid">
+          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">moonbitstack/moonnaga/valid</h2><span class="pass-num" style="margin:0">8 items</span></div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let capabilities_all : Capabilities</pre>
+            <p class="decl-doc">Everything this library can check for, which is what a test wants.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let capabilities_default : Capabilities</pre>
+            <p class="decl-doc">What a WebGPU device offers without asking for anything.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub fn validate(@moonnaga.Module, capabilities? : Capabilities, flags? : ValidationFlags) -&gt; Result[ModuleInfo, ValidationError]</pre>
+            <p class="decl-doc">Checks a module against the rules of the language and the capabilities the caller has.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub let validation_flags_all : ValidationFlags</pre>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct Capabilities {
+  f16 : Bool
+  f64 : Bool
+  int64 : Bool
+  push_constant : Bool
+  clip_distances : Bool
+  dual_source_blending : Bool
+}</pre>
+            <p class="decl-doc">The optional language features a validation run allows. Each one matches a WebGPU feature: a module that needs one is refused unless it is asked for, which is what keeps a shader from being accepted here and refused by the device that has to run it.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ModuleInfo {
+  entry_points : Array[@moonnaga.EntryPoint]
+}</pre>
+            <p class="decl-doc">What a valid module gives a back end: the entry points, and how many calls each function can reach, which is what tells a back end whether a function is dead.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ValidationError {
+  message : String
+  subject : String
+}</pre>
+            <p class="decl-doc">A rule the module breaks.</p>
+          </div>
+          <div class="decl-block">
+            <pre class="decl-sig" data-nocheck>pub(all) struct ValidationFlags {
+  types : Bool
+  entry_points : Bool
+  resources : Bool
+}</pre>
+            <p class="decl-doc">Which rules to run. A back end that trusts its input runs them all; a tool that only wants the module shape can turn the type rules off.</p>
+          </div>
+        </section>
+      </div>
+    </div>
+
+    <footer class="arcade-footer">
+      <span>moonnaga · v0.0.1 · Apache-2.0</span>
+      <div class="arcade-footer-links">
+        <a href="./" data-en="Colonnade" data-zh="光影柱廊">Colonnade</a>
+        <a href="./guide.html" data-en="Four-Pass Guide" data-zh="四阶指南">Four-Pass Guide</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonnaga">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonnaga">GitHub</a>
+      </div>
+    </footer>
+  </main>
+</body>
+</html>

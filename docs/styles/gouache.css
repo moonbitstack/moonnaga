@@ -1,0 +1,760 @@
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Serif+SC:wght@400;600;700&family=Playfair+Display:ital,wght@0,600;0,700;1,400;1,600&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap');
+
+:root {
+  --paper: #f5f1e7;
+  --paper-warm: #fbf8f1;
+  --cobalt-deep: #0b337e;
+  --cobalt: #1348a8;
+  --cobalt-bright: #2262cc;
+  --sky-wash: #bfd3f6;
+  --cadmium: #f5a312;
+  --cadmium-light: #ffcb47;
+  --cadmium-wash: #fff4d6;
+  --ink: #0c1d3e;
+  --ink-soft: #3d5278;
+  --ink-faint: #6f82a3;
+  --rule: #cbd5e6;
+  --rule-strong: #1348a8;
+  --code-light: #fffdf7;
+  --code-dark: #081e4a;
+  --code-dark-ink: #eef4ff;
+  --font-serif: "Playfair Display", "Noto Serif SC", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", "Noto Serif SC", sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, monospace;
+}
+
+html[data-resolved-theme="dark"] {
+  --paper: #061024;
+  --paper-warm: #0b1a38;
+  --cobalt-deep: #040b1a;
+  --cobalt: #133c8a;
+  --cobalt-bright: #3b7be8;
+  --sky-wash: #1b3870;
+  --cadmium: #f7ad1e;
+  --cadmium-light: #ffd463;
+  --cadmium-wash: #1a243b;
+  --ink: #f1f5fc;
+  --ink-soft: #b2c4e4;
+  --ink-faint: #7890b8;
+  --rule: #1e335c;
+  --rule-strong: #f7ad1e;
+  --code-light: #0d1e40;
+  --code-dark: #040c1d;
+  --code-dark-ink: #f8fbff;
+}
+
+*, *::before, *::after {
+  box-sizing: border-box;
+}
+
+html, button, input, textarea, select {
+  font-variant-ligatures: no-contextual;
+}
+
+@supports selector(::-webkit-scrollbar) {
+  html::-webkit-scrollbar { width: 10px; height: 10px; }
+  html::-webkit-scrollbar-track { background: transparent; }
+  html::-webkit-scrollbar-thumb {
+    border: 3px solid transparent;
+    background-clip: content-box;
+    background-color: color-mix(in srgb, var(--cobalt-bright) 42%, transparent);
+  }
+  html.at-top::-webkit-scrollbar-thumb { background-color: transparent; }
+  pre::-webkit-scrollbar, textarea::-webkit-scrollbar { width: 6px; height: 6px; }
+  pre::-webkit-scrollbar-track, textarea::-webkit-scrollbar-track { background: transparent; }
+  pre::-webkit-scrollbar-thumb, textarea::-webkit-scrollbar-thumb {
+    background-color: color-mix(in srgb, var(--cadmium) 45%, transparent);
+  }
+}
+
+@supports not selector(::-webkit-scrollbar) {
+  html {
+    scrollbar-width: thin;
+    scrollbar-color: color-mix(in srgb, var(--cobalt-bright) 42%, transparent) transparent;
+  }
+  html.at-top { scrollbar-color: transparent transparent; }
+}
+
+html {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-sans);
+  font-size: 16px;
+  line-height: 1.62;
+}
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  overflow-x: hidden;
+  background: var(--paper);
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.arcade-bar,
+.pass-num,
+.preset-btn,
+.bar-ctl,
+.wing-tag {
+  user-select: none;
+}
+
+/* Sharp Gallery Masthead — Zero Rounded Pills */
+.arcade-bar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  background: color-mix(in srgb, var(--paper) 92%, transparent);
+  backdrop-filter: blur(10px);
+  border-bottom: 2px solid var(--cobalt);
+}
+
+.arcade-bar-inner {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0.72rem 1.75rem;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+}
+
+.arcade-brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+}
+
+.arcade-brand img {
+  width: 30px;
+  height: 30px;
+  display: block;
+}
+
+.arcade-brand-word {
+  font-family: var(--font-serif);
+  font-size: 1.25rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.arcade-nav {
+  display: flex;
+  align-items: center;
+  gap: 1.8rem;
+}
+
+.arcade-nav a {
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  padding: 0.25rem 0;
+  border-bottom: 2px solid transparent;
+}
+
+.arcade-nav a:hover,
+.arcade-nav a[aria-current="page"] {
+  color: var(--ink);
+  border-bottom-color: var(--cadmium);
+}
+
+.arcade-controls {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  position: relative;
+}
+
+.bar-ctl {
+  font-family: var(--font-sans);
+  font-size: 0.72rem;
+  font-weight: 600;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  background: var(--paper-warm);
+  color: var(--ink);
+  border: 1.5px solid var(--cobalt);
+  padding: calc(0.32rem + 0.05em) 0.68rem calc(0.32rem - 0.05em);
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.bar-ctl:hover {
+  background: var(--cadmium);
+  color: #0b1d3d;
+  border-color: var(--cadmium);
+}
+
+.bar-ctl svg {
+  width: 14px;
+  height: 14px;
+}
+
+.palette-menu {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.5rem);
+  width: 244px;
+  background: var(--paper-warm);
+  border: 2px solid var(--cobalt);
+  padding: 0.85rem;
+  box-shadow: 8px 8px 0 var(--cobalt-deep);
+  display: none;
+  z-index: 50;
+}
+
+.palette-menu.is-open {
+  display: block;
+}
+
+.menu-kicker {
+  font-size: 0.66rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  margin-bottom: 0.45rem;
+}
+
+.menu-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.35rem;
+  margin-bottom: 0.7rem;
+}
+
+.menu-opt {
+  font-size: 0.72rem;
+  font-weight: 600;
+  padding: 0.34rem 0.4rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink-soft);
+  cursor: pointer;
+}
+
+.menu-opt[aria-pressed="true"] {
+  background: var(--cadmium);
+  color: #091a3a;
+  border-color: var(--cobalt-deep);
+}
+
+.tz-box {
+  width: 100%;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: 0.35rem 0.45rem;
+  border: 1px solid var(--rule);
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.canvas-shell {
+  max-width: 1240px;
+  margin: 0 auto;
+  padding: 0 1.75rem 4.5rem;
+}
+
+/* Impressionist Gouache Colonnade Poster (Ref Image 4) */
+.gouache-poster {
+  margin-top: 1.6rem;
+  border: 2px solid var(--cobalt-deep);
+  background: var(--cobalt-deep);
+  box-shadow: 10px 10px 0 color-mix(in srgb, var(--cadmium) 82%, transparent);
+  overflow: hidden;
+}
+
+.colonnade-painting {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+.poster-plaque {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 0.65fr);
+  background: var(--paper-warm);
+  border-top: 3px solid var(--cadmium);
+}
+
+.plaque-main {
+  padding: 2rem 2.2rem;
+}
+
+.plaque-eyebrow {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--cobalt);
+  margin: 0 0 0.55rem;
+}
+
+html[data-resolved-theme="dark"] .plaque-eyebrow {
+  color: var(--cadmium-light);
+}
+
+.plaque-title {
+  font-family: var(--font-serif);
+  font-size: clamp(2.1rem, 4.2vw, 3.35rem);
+  line-height: 1.08;
+  margin: 0 0 0.9rem;
+}
+
+.plaque-title em {
+  font-style: italic;
+  color: var(--cobalt);
+}
+
+html[data-resolved-theme="dark"] .plaque-title em {
+  color: var(--cadmium);
+}
+
+.plaque-lede {
+  margin: 0;
+  color: var(--ink-soft);
+  font-size: 1.04rem;
+  max-width: 620px;
+}
+
+.plaque-side {
+  background: var(--cobalt-deep);
+  color: #f8fbff;
+  padding: 2rem 1.8rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  gap: 1.2rem;
+}
+
+.sun-install {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.6rem;
+  padding: 0.55rem 0.75rem;
+  background: rgba(255, 255, 255, 0.08);
+  border: 1px solid var(--cadmium);
+}
+
+.sun-install code {
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  color: var(--cadmium-light);
+  overflow-wrap: anywhere;
+}
+
+.sun-copy {
+  font-size: 0.68rem;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  background: var(--cadmium);
+  color: #081836;
+  border: 0;
+  padding: calc(0.28rem + 0.04em) 0.6rem calc(0.28rem - 0.04em);
+  cursor: pointer;
+}
+
+.plaque-stats {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.75rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.18);
+  padding-top: 1rem;
+}
+
+.plaque-stats strong {
+  display: block;
+  font-family: var(--font-serif);
+  font-size: 1.5rem;
+  color: var(--cadmium-light);
+  line-height: 1.1;
+}
+
+.plaque-stats span {
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: #bfd3f6;
+}
+
+/* Live Sun & Shadow Compiler Studio */
+.studio-band {
+  margin-top: 3.4rem;
+}
+
+.band-header {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1.2rem;
+}
+
+.band-header h2 {
+  font-family: var(--font-serif);
+  font-size: clamp(1.65rem, 2.8vw, 2.25rem);
+  margin: 0.2rem 0 0;
+}
+
+.preset-strip {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.45rem;
+}
+
+.preset-btn {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  padding: calc(0.38rem + 0.04em) 0.72rem calc(0.38rem - 0.04em);
+  border: 1.5px solid var(--cobalt);
+  background: var(--paper-warm);
+  color: var(--ink);
+  cursor: pointer;
+}
+
+.preset-btn.is-active,
+.preset-btn:hover {
+  background: var(--cadmium);
+  color: #081836;
+  border-color: var(--cobalt-deep);
+}
+
+.warm-cool-split {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  border: 2px solid var(--cobalt-deep);
+}
+
+/* Left Wing: Sunlit Cadmium Source Plane */
+.sunlit-wing {
+  background: var(--cadmium-wash);
+  border-right: 2px solid var(--cobalt-deep);
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+.wing-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  padding-bottom: 0.65rem;
+  margin-bottom: 0.75rem;
+  border-bottom: 2px solid var(--cadmium);
+}
+
+.wing-tag {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.wgsl-editor {
+  width: 100%;
+  min-height: 276px;
+  resize: vertical;
+  padding: 0.9rem;
+  background: var(--code-light);
+  color: var(--ink);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.78rem;
+  line-height: 1.52;
+}
+
+/* Right Wing: Cobalt Shadow Binary Vault */
+.shadow-wing {
+  background: var(--code-dark);
+  color: var(--code-dark-ink);
+  padding: 1.25rem;
+  min-width: 0;
+}
+
+.shadow-wing .wing-head {
+  border-bottom-color: var(--cobalt-bright);
+}
+
+.spirv-readout {
+  margin: 0;
+  min-height: 276px;
+  padding: 0.9rem;
+  background: rgba(0, 0, 0, 0.26);
+  border: 1px solid rgba(191, 211, 246, 0.22);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  white-space: pre;
+  overflow-x: auto;
+  color: #dbeafe;
+}
+
+.spirv-readout.is-error {
+  color: #ffd166;
+  white-space: pre-wrap;
+}
+
+/* Four-Pass Colonnade Bays (Zero Rounded Cards, Zero Curved Left Bars!) */
+.colonnade-bays {
+  margin-top: 3.4rem;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  border: 2px solid var(--cobalt-deep);
+  background: var(--paper-warm);
+}
+
+.bay-cell {
+  padding: 1.6rem 1.35rem;
+  border-right: 1px solid var(--rule);
+  position: relative;
+  min-width: 0;
+}
+
+.bay-cell:last-child {
+  border-right: 0;
+}
+
+.bay-cell:nth-child(odd) {
+  border-top: 5px solid var(--cadmium);
+}
+
+.bay-cell:nth-child(even) {
+  border-top: 5px solid var(--cobalt);
+}
+
+.pass-num {
+  display: block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--cobalt-bright);
+  margin-bottom: 0.45rem;
+}
+
+.bay-cell h3 {
+  font-family: var(--font-serif);
+  font-size: 1.2rem;
+  margin: 0 0 0.55rem;
+}
+
+.bay-cell p {
+  margin: 0;
+  font-size: 0.93rem;
+  color: var(--ink-soft);
+}
+
+p code, li code {
+  font-family: var(--font-mono);
+  font-size: 0.82em;
+  background: var(--paper-warm);
+  padding: 0.08em 0.35em;
+  border: 1px solid var(--rule);
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+
+/* Guide & API */
+.sub-poster {
+  margin-top: 1.6rem;
+  padding: 2.2rem 2rem;
+  background: var(--cobalt-deep);
+  color: #f8fbff;
+  border-bottom: 5px solid var(--cadmium);
+}
+
+.sub-poster h1 {
+  font-family: var(--font-serif);
+  font-size: clamp(2rem, 3.6vw, 2.9rem);
+  margin: 0.3rem 0 0.6rem;
+}
+
+.sub-poster p {
+  margin: 0;
+  color: #cfe0fc;
+  max-width: 680px;
+}
+
+.arcade-columns {
+  display: grid;
+  grid-template-columns: 220px minmax(0, 1fr);
+  gap: 2rem;
+  margin-top: 2rem;
+  align-items: start;
+}
+
+.arcade-side {
+  position: sticky;
+  top: 4.8rem;
+  background: var(--paper-warm);
+  border: 2px solid var(--cobalt-deep);
+  padding: 1rem;
+}
+
+.arcade-side h4 {
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--cobalt-bright);
+  margin: 0 0 0.6rem;
+}
+
+.arcade-side a {
+  display: block;
+  padding: 0.3rem 0;
+  font-size: 0.88rem;
+  color: var(--ink-soft);
+  border-bottom: 1px solid var(--rule);
+}
+
+.arcade-side a:last-child {
+  border-bottom: 0;
+}
+
+.pass-panel {
+  background: var(--paper-warm);
+  border: 2px solid var(--cobalt-deep);
+  padding: 1.6rem 1.8rem;
+  margin-bottom: 1.5rem;
+  min-width: 0;
+}
+
+.pass-panel h2 {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  margin: 0 0 0.55rem;
+}
+
+pre.shader-code {
+  margin: 1rem 0;
+  padding: 0.95rem 1.1rem;
+  background: var(--code-dark);
+  color: var(--code-dark-ink);
+  border-left: 4px solid var(--cadmium);
+  font-family: var(--font-mono);
+  font-size: 0.77rem;
+  line-height: 1.55;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.api-search-bar {
+  width: 100%;
+  padding: 0.65rem 0.9rem;
+  font-family: var(--font-mono);
+  font-size: 0.82rem;
+  background: var(--paper-warm);
+  color: var(--ink);
+  border: 2px solid var(--cobalt-deep);
+  margin-bottom: 1.4rem;
+}
+
+.decl-block {
+  padding: 0.85rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+
+.decl-block:last-child {
+  border-bottom: 0;
+}
+
+.decl-sig {
+  margin: 0;
+  padding: 0.55rem 0.8rem;
+  background: var(--paper);
+  border: 1px solid var(--rule);
+  font-family: var(--font-mono);
+  font-size: 0.76rem;
+  white-space: pre;
+  overflow-x: auto;
+}
+
+.decl-doc {
+  margin: 0.45rem 0 0;
+  font-size: 0.92rem;
+  color: var(--ink-soft);
+}
+
+.arcade-footer {
+  margin-top: 3.5rem;
+  padding-top: 1.4rem;
+  border-top: 2px solid var(--cobalt);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 1rem;
+  font-size: 0.76rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+}
+
+.arcade-footer-links {
+  display: flex;
+  gap: 1.3rem;
+}
+
+@media (width <= 980px) {
+  .poster-plaque,
+  .warm-cool-split,
+  .arcade-columns {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .sunlit-wing {
+    border-right: 0;
+    border-bottom: 2px solid var(--cobalt-deep);
+  }
+  .colonnade-bays {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .arcade-side {
+    position: static;
+  }
+}
+
+@media (width <= 680px) {
+  .arcade-bar-inner {
+    padding: 0.65rem 1rem;
+    flex-wrap: wrap;
+  }
+  .arcade-nav {
+    order: 3;
+    width: 100%;
+    gap: 1.1rem;
+    padding-top: 0.45rem;
+    border-top: 1px solid var(--rule);
+  }
+  .canvas-shell {
+    padding: 0 1rem 3.2rem;
+  }
+  .colonnade-bays {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .bay-cell {
+    border-right: 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  .plaque-main,
+  .plaque-side,
+  .pass-panel {
+    padding: 1.2rem 1rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

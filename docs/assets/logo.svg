@@ -1,7 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="moonnaga">
-  <rect x="8" y="8" width="104" height="104" rx="18" fill="#09389c"/>
-  <path d="M26 104 L26 52 A34 34 0 0 1 94 52 L94 104 Z" fill="#f7b500"/>
-  <path d="M42 104 L42 58 A18 18 0 0 1 78 58 L78 104 Z" fill="#0b46b8"/>
-  <path d="M60 18 L60 104" stroke="#fff3c4" stroke-width="2" opacity="0.65"/>
-  <circle cx="60" cy="52" r="7" fill="#ffd23f"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moonnaga">
+  <title>moonnaga</title>
+  <defs>
+    <linearGradient id="naga-sun" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#ffd24c"/>
+      <stop offset="55%" stop-color="#f6a312"/>
+      <stop offset="100%" stop-color="#d97706"/>
+    </linearGradient>
+    <linearGradient id="naga-cobalt" x1="0.1" y1="0" x2="0.9" y2="1">
+      <stop offset="0%" stop-color="#2b6cb0"/>
+      <stop offset="50%" stop-color="#13459c"/>
+      <stop offset="100%" stop-color="#09255e"/>
+    </linearGradient>
+  </defs>
+  <!-- Ultramarine cobalt shadow arch-wing sweeping upward -->
+  <path d="M20 96 C12 56 34 18 72 12 C50 24 38 48 44 74 C49 94 68 106 92 104 C74 118 40 120 20 96 Z" fill="url(#naga-cobalt)"/>
+  <!-- Blazing cadmium-gold sunlight ribbon sweeping counter-clockwise -->
+  <path d="M108 32 C116 72 94 110 56 116 C78 104 90 80 84 54 C79 34 60 22 36 24 C54 10 88 8 108 32 Z" fill="url(#naga-sun)"/>
+  <!-- Luminous central dove-spark in the sunlit colonnade aperture -->
+  <path d="M64 46 C67 56 72 61 82 64 C72 67 67 72 64 82 C61 72 56 67 46 64 C56 61 61 56 64 46 Z" fill="#13459c"/>
+  <circle cx="64" cy="64" r="5" fill="#f6a312"/>
 </svg>

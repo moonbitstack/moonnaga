@@ -1,73 +1,277 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="en">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>moonnaga</title>
+  <title>moonnaga — WGSL Shader Frontend, Validator &amp; SPIR-V Compiler for MoonBit</title>
+  <meta name="description" content="Pure MoonBit WGSL parser, arena IR, validator, and SPIR-V 1.3 / WGSL code generator across all four targets." />
   <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/theme.css" />
+  <link rel="stylesheet" href="./styles/gouache.css" />
+  <script src="./scripts/colonnade.js"></script>
 </head>
 <body>
-  <div class="wrap">
-    <header class="topbar">
-      <a class="brand" href="#">
-        <img src="./assets/logo.svg" alt="moonnaga" />
-        <span>moonnaga</span>
+  <header class="arcade-bar">
+    <div class="arcade-bar-inner">
+      <a class="arcade-brand" href="./" aria-label="moonnaga home">
+        <img src="./assets/logo.svg" alt="" width="30" height="30" />
+        <span class="arcade-brand-word">moonnaga</span>
       </a>
-      <div class="controls">
-        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
-        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
-        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
-        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
-        <button class="pill" data-lang-btn="zh">中文</button>
-        <button class="pill" data-lang-btn="en">EN</button>
+      <nav class="arcade-nav" aria-label="Primary">
+        <a href="./" aria-current="page" data-en="Colonnade" data-zh="光影柱廊">Colonnade</a>
+        <a href="./guide.html" data-en="Four Passes" data-zh="四阶指南">Four Passes</a>
+        <a href="./api.html" data-en="API Reference" data-zh="接口索引">API Reference</a>
+      </nav>
+      <div class="arcade-controls">
+        <button class="bar-ctl" id="palette-trigger" type="button" aria-label="Light and shadow theme">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"/><polygon points="2,2 14,2 2,14" fill="currentColor"/></svg>
+          <span id="theme-label">Auto</span>
+        </button>
+        <div class="palette-menu" id="palette-menu" role="dialog" aria-label="Theme and timezone">
+          <div class="menu-kicker" data-en="Light &amp; Shadow" data-zh="冷暖四态">Light &amp; Shadow</div>
+          <div class="menu-grid">
+            <button class="menu-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+            <button class="menu-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="晴昼暖光">Daylight</button>
+            <button class="menu-opt" type="button" data-theme-opt="dark" data-en="Nocturne" data-zh="群青暗夜">Nocturne</button>
+            <button class="menu-opt" type="button" data-theme-opt="scheduled" data-en="Scheduled" data-zh="按时切换">Scheduled</button>
+          </div>
+          <div class="menu-kicker" data-en="Timezone" data-zh="时区">Timezone</div>
+          <select class="tz-box" id="tz-box" aria-label="Timezone"></select>
+        </div>
+        <button class="bar-ctl" id="lang-toggle" type="button">中文</button>
+        <a class="bar-ctl" href="https://github.com/moonbitstack/moonnaga" aria-label="GitHub repository" title="GitHub">
+          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+        </a>
       </div>
-    </header>
+    </div>
+  </header>
 
-    <section class="hero">
-      <div class="hero-copy">
-        <h1>moonnaga</h1>
-        <p data-zh="纯 MoonBit 着色器编译器：WGSL 词法语法前端、类型与一致性校验、IR 降级与 SPIR-V 1.3 字节码写出（通过 spirv-val）。" data-en="Pure MoonBit shader translator: WGSL front-end, type & uniformity validation, IR lowering, and SPIR-V 1.3 emission.">纯 MoonBit 着色器编译器：WGSL 词法语法前端、类型与一致性校验、IR 降级与 SPIR-V 1.3 字节码写出（通过 spirv-val）。</p>
-        <div class="stats">
-          <span class="stat"><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
-          <span class="stat"><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
-          <span class="stat"><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+  <main class="canvas-shell">
+    <!-- Impressionist Gouache Colonnade Poster (Ref Image 4: Cobalt Blue Shadow vs Cadmium Yellow Sun) -->
+    <section class="gouache-poster">
+      <svg class="colonnade-painting" viewBox="0 0 1200 330" role="img" aria-label="Impressionist gouache painting of classical arches in cobalt shadow and cadmium sunlight">
+        <defs>
+          <linearGradient id="sky-grad" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#0b3b8c"/>
+            <stop offset="52%" stop-color="#2a68cc"/>
+            <stop offset="100%" stop-color="#b8cef5"/>
+          </linearGradient>
+          <linearGradient id="floor-wash" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0%" stop-color="#092d72"/>
+            <stop offset="65%" stop-color="#1552b5"/>
+            <stop offset="100%" stop-color="#6da2ea"/>
+          </linearGradient>
+        </defs>
+        <!-- Sky & distant luminous periwinkle clouds -->
+        <rect width="1200" height="330" fill="url(#sky-grad)"/>
+        <path d="M540 260 C600 185 720 135 880 110 C980 94 1090 55 1200 20 L1200 295 L540 295 Z" fill="#c7daf8" opacity="0.9"/>
+        <path d="M710 270 C770 212 900 168 1060 132 L1200 98 L1200 295 L710 295 Z" fill="#eef4fe" opacity="0.88"/>
+
+        <!-- Receding Classical Perspective Colonnade: Cobalt Shadow Facades + Blazing Cadmium Sunlit Intrados -->
+        <!-- Arch Bay 5 (Far right sunlit pier) -->
+        <polygon points="1030,0 1135,0 1135,286 1030,286" fill="#0d3d92"/>
+        <polygon points="1086,0 1138,0 1138,286 1086,286" fill="#f7a818"/>
+        <!-- Arch Bay 4 -->
+        <path d="M820 0 H1048 V286 H958 V138 C958 76 912 46 868 68 V286 H820 Z" fill="#0d3d92"/>
+        <path d="M902 56 C944 48 978 82 978 138 V286 H942 V138 C942 94 922 68 902 56 Z" fill="#f7a818"/>
+        <rect x="936" y="132" width="52" height="12" fill="#ffcb42"/>
+        <!-- Arch Bay 3 (Central monumental pier) -->
+        <path d="M560 0 H838 V292 H714 V126 C714 52 652 22 598 56 V292 H560 Z" fill="#0a337f"/>
+        <polygon points="698,0 772,0 772,292 698,292" fill="#f5a312"/>
+        <polygon points="682,118 784,118 776,138 688,138" fill="#0a337f"/>
+        <polygon points="712,122 780,122 774,134 712,134" fill="#ffd04d"/>
+        <!-- Arch Bay 2 -->
+        <path d="M330 0 H576 V296 H472 V146 C472 86 420 62 378 92 V296 H330 Z" fill="#0b3685"/>
+        <path d="M424 72 C466 64 494 96 494 146 V296 H456 V148 C456 106 440 84 424 72 Z" fill="#f6a616"/>
+        <polygon points="452,148 504,148 498,162 452,162" fill="#ffcb42"/>
+        <!-- Arch Bay 1 (Foreground deep cobalt shadow + warm amber reflection) -->
+        <path d="M0 0 H348 V302 H256 V168 C256 118 214 98 180 124 V302 H0 Z" fill="#082a6b"/>
+        <path d="M214 108 C248 102 272 128 272 168 V302 H242 V170 C242 136 228 118 214 108 Z" fill="#f5a312"/>
+        <path d="M34 176 C58 152 92 168 98 218 L112 296 H22 Z" fill="#e99a15" opacity="0.86"/>
+
+        <!-- Sunlit Cobalt & White Foam Ground Plane -->
+        <rect x="0" y="284" width="1200" height="46" fill="url(#floor-wash)"/>
+        <path d="M240 294 L660 282 L880 294 L510 306 Z" fill="#eef5ff" opacity="0.85"/>
+        <polygon points="698,284 860,298 764,312 664,292" fill="#082866"/>
+
+        <!-- Soaring White Doves Catching Sunlight -->
+        <path d="M188 124 C194 104 208 96 218 98 C210 112 214 122 232 118 C218 130 198 134 188 124 Z" fill="#f8fbff"/>
+        <path d="M358 106 C366 88 380 82 392 86 C382 98 386 106 404 104 C388 114 368 116 358 106 Z" fill="#ffffff"/>
+        <path d="M976 92 C986 72 1004 66 1018 72 C1006 84 1010 94 1030 92 C1012 104 988 104 976 92 Z" fill="#ffffff"/>
+        <!-- Foreground perched cobalt silhouettes -->
+        <path d="M912 276 C918 262 930 264 936 276 L952 288 H914 Z" fill="#061d4d"/>
+        <path d="M982 278 C988 266 1000 268 1006 278 L1022 290 H984 Z" fill="#061d4d"/>
+      </svg>
+
+      <div class="poster-plaque">
+        <div class="plaque-main">
+          <p class="plaque-eyebrow" data-en="Pure MoonBit Shader Compiler · Four Passes" data-zh="纯 MoonBit 着色器编译器 · 四遍管线">Pure MoonBit Shader Compiler · Four Passes</p>
+          <h1 class="plaque-title"><span data-en="Where Source Light Meets" data-zh="源码暖光，直抵">Where Source Light Meets</span> <em data-en="Binary Shadow." data-zh="字节冷影。">Binary Shadow.</em></h1>
+          <p class="plaque-lede" data-en="moonnaga reads WebGPU Shading Language (WGSL) into an arena-allocated intermediate representation, validates every type, capability, and address space, and emits canonical WGSL or SPIR-V 1.3 binary words — with zero C/C++ dependencies." data-zh="moonnaga 将 WGSL 着色器源码解析至紧凑 Arena 中间表示，完整校验类型、地址空间与控制流一致性，并直出规范 WGSL 或标准 SPIR-V 1.3 二进制字流，零 C/C++ 依赖。">moonnaga reads WebGPU Shading Language (WGSL) into an arena-allocated intermediate representation, validates every type, capability, and address space, and emits canonical WGSL or SPIR-V 1.3 binary words — with zero C/C++ dependencies.</p>
+        </div>
+
+        <aside class="plaque-side">
+          <div class="sun-install">
+            <code id="install-cmd">moon add moonbitstack/moonnaga</code>
+            <button class="sun-copy" type="button" data-copy="#install-cmd" data-en="Copy" data-zh="复制">Copy</button>
+          </div>
+          <div class="plaque-stats">
+            <div>
+              <strong id="m-ver">v0.0.1</strong>
+              <span data-en="Edition" data-zh="版本">Edition</span>
+            </div>
+            <div>
+              <strong id="m-pkgs">8</strong>
+              <span data-en="Packages" data-zh="子包">Packages</span>
+            </div>
+            <div>
+              <strong>SPIR-V 1.3</strong>
+              <span data-en="Target Spec" data-zh="目标规范">Target Spec</span>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- Live Sun & Shadow Compiler Studio -->
+    <section class="studio-band" id="studio">
+      <div class="band-header">
+        <div>
+          <p class="plaque-eyebrow" data-en="Live In-Browser Compiler" data-zh="浏览器内实编演武">Live In-Browser Compiler</p>
+          <h2 data-en="Sunlit WGSL In → Cobalt SPIR-V 1.3 Out" data-zh="左侧暖光输入 WGSL → 右侧冷影直出 SPIR-V 1.3">Sunlit WGSL In → Cobalt SPIR-V 1.3 Out</h2>
+        </div>
+        <div class="preset-strip" role="group" aria-label="Shader presets">
+          <button class="preset-btn is-active" type="button" data-preset="compute" data-en="Compute Kernel" data-zh="计算核">Compute Kernel</button>
+          <button class="preset-btn" type="button" data-preset="vertex" data-en="Vertex Arch" data-zh="顶点变换">Vertex Arch</button>
+          <button class="preset-btn" type="button" data-preset="fragment" data-en="Warm/Cool Fragment" data-zh="冷暖片元">Warm/Cool Fragment</button>
+          <button class="preset-btn" type="button" data-preset="invalid" data-en="Diagnostic Proof" data-zh="错误诊断">Diagnostic Proof</button>
         </div>
       </div>
-      <div style="text-align:center;">
-        <svg viewBox="0 0 220 150" width="220" height="150" aria-label="Sunlit colonnade">
-          <rect x="6" y="6" width="208" height="138" rx="14" fill="#082f7d"/>
-          <path d="M24 144 L24 64 A34 34 0 0 1 92 64 L92 144 Z" fill="#f7b500"/>
-          <path d="M40 144 L40 70 A18 18 0 0 1 76 70 L76 144 Z" fill="#0b46b8"/>
-          <path d="M116 144 L116 64 A34 34 0 0 1 184 64 L184 144 Z" fill="#ffcb2b"/>
-          <path d="M132 144 L132 70 A18 18 0 0 1 168 70 L168 144 Z" fill="#082f7d"/>
-        </svg>
+
+      <div class="warm-cool-split">
+        <div class="sunlit-wing">
+          <div class="wing-head">
+            <span class="wing-tag" data-en="Sunlit Studio · WGSL Source" data-zh="暖光画室 · WGSL 源码">Sunlit Studio · WGSL Source</span>
+            <span class="wing-tag" id="pass-badge">front/wgsl</span>
+          </div>
+          <textarea class="wgsl-editor" id="wgsl-editor" spellcheck="false" aria-label="WGSL shader source"></textarea>
+        </div>
+
+        <div class="shadow-wing">
+          <div class="wing-head">
+            <span class="wing-tag" data-en="Cobalt Vault · SPIR-V 1.3 Word Stream" data-zh="群青暗拱 · SPIR-V 1.3 字流">Cobalt Vault · SPIR-V 1.3 Word Stream</span>
+            <span class="wing-tag" id="spv-metrics">— words</span>
+          </div>
+          <pre class="spirv-readout" id="spirv-readout" aria-live="polite"></pre>
+        </div>
       </div>
     </section>
 
-    <section class="grid">
-      <article class="card">
-        <h3 data-zh="WGSL 前端与校验" data-en="WGSL Front & Validator">WGSL 前端与校验</h3>
-        <p data-zh="解析顶点/片元/计算着色器，检查地址空间、绑定属性与控制流一致性。" data-en="Parses vertex/fragment/compute shaders with address-space, binding, and uniformity checks.">解析顶点/片元/计算着色器，检查地址空间、绑定属性与控制流一致性。</p>
+    <!-- Four Colonnade Bays -->
+    <section class="colonnade-bays" aria-label="Four compiler stages">
+      <article class="bay-cell">
+        <span class="pass-num">PASS 01 · FRONT/WGSL</span>
+        <h3 data-en="Lex, Parse &amp; Span" data-zh="词法、语法与源码定位">Lex, Parse &amp; Span</h3>
+        <p data-en="Reads WGSL declarations, attributes, swizzles, and control flow with exact line and column diagnostics on malformed tokens." data-zh="精确解析 WGSL 属性、向量重排与控制流，并在语法错误处报告精确到行列的诊断坐标。">Reads WGSL declarations, attributes, swizzles, and control flow with exact line and column diagnostics on malformed tokens.</p>
       </article>
-      <article class="card">
-        <h3 data-zh="IR 与 SPIR-V 1.3" data-en="IR & SPIR-V 1.3">IR 与 SPIR-V 1.3</h3>
-        <p data-zh="紧凑型中间表示直出标准 SPIR-V 1.3 二进制字流，通过 Vulkan 1.1 spirv-val。" data-en="Compact IR emitting validated SPIR-V 1.3 words verified against Vulkan 1.1 spirv-val.">紧凑型中间表示直出标准 SPIR-V 1.3 二进制字流，通过 Vulkan 1.1 spirv-val。</p>
+      <article class="bay-cell">
+        <span class="pass-num">PASS 02 · ARENA IR</span>
+        <h3 data-en="Compact Handle Arenas" data-zh="紧凑句柄中间表示">Compact Handle Arenas</h3>
+        <p data-en="Lowers types, constants, globals, expressions, and statements into typed index arenas with deterministic layout." data-zh="将类型、常量、全局变量、表达式与语句归入强类型索引池，内存紧凑且顺序确定。">Lowers types, constants, globals, expressions, and statements into typed index arenas with deterministic layout.</p>
       </article>
-      <article class="card">
-        <h3 data-zh="四目标零依赖" data-en="Zero-Dep Multi-Target">四目标零依赖</h3>
-        <p data-zh="不依赖任何 C/C++ 库即可在 wasm、wasm-gc、js 与 native 上编译与验证着色器。" data-en="Zero C/C++ dependencies; compiles and validates shaders across wasm, wasm-gc, js, and native.">不依赖任何 C/C++ 库即可在 wasm、wasm-gc、js 与 native 上编译与验证着色器。</p>
+      <article class="bay-cell">
+        <span class="pass-num">PASS 03 · VALID</span>
+        <h3 data-en="Uniformity &amp; Type Proof" data-zh="类型与一致性校验">Uniformity &amp; Type Proof</h3>
+        <p data-en="Verifies binding layouts, address spaces, workgroup barriers, and capability gates before any backend sees the module." data-zh="在进入后端前严格核验绑定布局、地址空间、工作组屏障与特性门控。">Verifies binding layouts, address spaces, workgroup barriers, and capability gates before any backend sees the module.</p>
+      </article>
+      <article class="bay-cell">
+        <span class="pass-num">PASS 04 · BACK/SPV &amp; WGSL</span>
+        <h3 data-en="SPIR-V 1.3 &amp; Canonical WGSL" data-zh="SPIR-V 1.3 与规范源码写出">SPIR-V 1.3 &amp; Canonical WGSL</h3>
+        <p data-en="Emits binary SPIR-V 1.3 streams starting with magic 0x07230203 or round-trips validated IR back into clean WGSL." data-zh="直出以 0x07230203 魔数开头的标准 SPIR-V 1.3 字节流，或将校验后的 IR 还原为规范 WGSL。">Emits binary SPIR-V 1.3 streams starting with magic <code>0x07230203</code> or round-trips validated IR back into clean WGSL.</p>
       </article>
     </section>
 
-    <section class="workshop">
-      <h2 data-zh="API 索引" data-en="API Reference">API 索引</h2>
-      <div class="api-controls">
-        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
+    <footer class="arcade-footer">
+      <span>moonnaga · Apache-2.0</span>
+      <div class="arcade-footer-links">
+        <a href="./guide.html" data-en="Four-Pass Guide" data-zh="四阶指南">Four-Pass Guide</a>
+        <a href="./api.html" data-en="API Reference" data-zh="接口索引">API Reference</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonnaga">mooncakes.io</a>
+        <a href="https://github.com/moonbitstack/moonnaga">GitHub</a>
       </div>
-      <div id="api-list" class="api-list"></div>
-    </section>
-  </div>
-  <script src="./scripts/site.js"></script>
+    </footer>
+  </main>
+
+  <script type="module">
+    const PRESETS = {
+      compute: `@group(0) @binding(0) var<storage, read_write> data: array<f32>;
+
+@compute @workgroup_size(64)
+fn scale(@builtin(global_invocation_id) id: vec3<u32>) {
+  let i = id.x;
+  data[i] = data[i] * 2.0 + 1.0;
+}`,
+      vertex: `struct ArchOut {
+  @builtin(position) clip: vec4<f32>,
+  @location(0) uv: vec2<f32>,
+}
+
+@vertex
+fn arch_vs(@builtin(vertex_index) idx: u32) -> ArchOut {
+  let x = f32(i32(idx) - 1);
+  let y = f32(i32(idx & 1u) * 2 - 1);
+  var out: ArchOut;
+  out.clip = vec4<f32>(x, y, 0.0, 1.0);
+  out.uv = vec2<f32>(x * 0.5 + 0.5, y * 0.5 + 0.5);
+  return out;
+}`,
+      fragment: `@fragment
+fn gouache_fs(@location(0) uv: vec2<f32>) -> @location(0) vec4<f32> {
+  let cobalt = vec3<f32>(0.05, 0.23, 0.56);
+  let cadmium = vec3<f32>(0.96, 0.64, 0.07);
+  let mix_rgb = cobalt * (1.0 - uv.x) + cadmium * uv.x;
+  return vec4<f32>(mix_rgb, 1.0);
+}`,
+      invalid: `@compute @workgroup_size(64)
+fn broken() {
+  let bad: u32 = 3.14159;
+}`
+    };
+
+    const editor = document.getElementById("wgsl-editor");
+    const readout = document.getElementById("spirv-readout");
+    const badge = document.getElementById("pass-badge");
+    const metrics = document.getElementById("spv-metrics");
+
+    if (editor) editor.value = PRESETS.compute;
+
+    try {
+      const mod = await import("./engine/moonnaga.js");
+      function runCompile() {
+        const res = JSON.parse(mod.compile_shader(editor.value));
+        badge.textContent = res.stage;
+        if (res.ok) {
+          readout.classList.remove("is-error");
+          metrics.textContent = `${res.wordLen} words · ${res.byteLen} B`;
+          readout.textContent = `// SPIR-V 1.3 Binary Stream (${res.wordLen} words)\n` + res.spirvDump + `\n\n// Canonical WGSL Round-Trip:\n` + res.wgsl;
+        } else {
+          readout.classList.add("is-error");
+          metrics.textContent = "Refused";
+          readout.textContent = `Diagnostic [${res.stage}]:\n${res.error}`;
+        }
+      }
+      editor.addEventListener("input", runCompile);
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-preset]").forEach((b) => b.classList.remove("is-active"));
+          btn.classList.add("is-active");
+          editor.value = PRESETS[btn.dataset.preset] || PRESETS.compute;
+          runCompile();
+        });
+      });
+      runCompile();
+    } catch (_) {
+      if (readout) readout.textContent = "Build docs/engine/moonnaga.js to run the live WGSL → SPIR-V compiler.";
+    }
+  </script>
 </body>
 </html>
