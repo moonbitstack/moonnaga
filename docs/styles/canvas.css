@@ -74,7 +74,7 @@ html[data-resolved-theme="dark"] .shaft {
 }
 
 .arch-ground--lit {
-  --arch-fill: #fff8e6;
+  --arch-fill: #fffdf6;
   background-image: var(--streaks), var(--grain), radial-gradient(120% 70% at 50% 8%, #fffdf6 0%, transparent 62%);
   background-blend-mode: soft-light, overlay, normal;
 }

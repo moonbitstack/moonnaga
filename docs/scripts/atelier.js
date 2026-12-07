@@ -30,14 +30,13 @@ fn gouache_fs(@location(0) uv: vec2<f32>) -> @location(0) vec4<f32> {
   return vec4<f32>(mixed, 1.0);
 }`,
   refusal: `@compute @workgroup_size(8)
-fn lit() {
-  let overexposed: u32 = 3.14159;
+fn overexposed() {
+  let stop = ;
 }`,
 };
 
 const editor = document.getElementById("wgsl-editor");
 const readout = document.getElementById("spirv-readout");
-const badge = document.getElementById("pass-badge");
 const counter = document.getElementById("word-count");
 
 function write(lines) {
@@ -70,7 +69,6 @@ function render(result) {
     return;
   }
   readout.classList.remove("is-refused");
-  badge.textContent = result.stage;
   counter.textContent = `${result.wordLen} words · ${result.byteLen} B`;
   write([
     [`; SPIR-V 1.3 · ${result.wordLen} words · ${result.byteLen} bytes`, "rid-note"],
@@ -84,8 +82,7 @@ function render(result) {
 
 function botch(result) {
   readout.classList.add("is-refused");
-  badge.textContent = result.stage;
-  counter.textContent = "refused";
+  counter.textContent = `refused in ${result.stage}`;
   const lines = [
     [`; refused in ${result.stage}`, "rid-note"],
     "",
