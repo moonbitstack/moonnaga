@@ -109,7 +109,7 @@ def check_page(name):
         if not icon.endswith("logo.svg"):
             fail(name, f"favicon is {icon}, want ./assets/logo.svg")
 
-    for dest in ["./", "./guide.html", "./api.html"]:
+    for dest in ["./", "./guide.html", "./api.html", "./#atelier"]:
         if dest not in page.hrefs:
             fail(name, f"no link to {dest}")
     if REPO not in page.hrefs:

@@ -1155,6 +1155,10 @@ html[data-resolved-theme="dark"] .passes::before {
     margin-left: -46%;
   }
 
+  .colonnade-art::after {
+    background: linear-gradient(to top, #040d21 0%, rgb(4 13 33 / 0.92) 30%, rgb(4 13 33 / 0.6) 56%, transparent 80%);
+  }
+
   .colonnade-caption {
     display: none;
   }
