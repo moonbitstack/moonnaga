@@ -341,24 +341,43 @@
         <h3 data-en="Lex, parse, span" data-zh="词法、语法与定位">Lex, parse, span</h3>
         <p data-en="Attributes, swizzles, address spaces and control flow, read into a module. A malformed token stops the pass with the line and column a reader would point at." data-zh="属性、重排、地址空间与控制流读成模块；畸形记号让本遍停下，并给出读者会用手指着的行号与列号。">Attributes, swizzles, address spaces and control flow, read into a module. A malformed token stops the pass with the line and column a reader would point at.</p>
         <p class="bay-stamp">front/wgsl</p>
+        <svg class="bay-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M5 27h30" />
+          <path d="M9 27v-6" /><path d="M15 27v-9" /><path d="M21 27v-4" />
+          <path d="M27 27v-8" /><path d="M33 27v-5" />
+        </svg>
       </li>
       <li class="bay bay--2">
         <span class="bay-num numeral">02</span>
         <h3 data-en="Lower into arenas" data-zh="降级为分区">Lower into arenas</h3>
         <p data-en="Types, constants, globals, expressions and statements take handles in typed arenas. Expressions stay flat, so a writer knows where a temporary is needed without walking a subtree twice." data-zh="类型、常量、全局、表达式与语句在强类型分区里取句柄。表达式保持扁平，写出端不必二次遍历子树就知道临时量放在哪里。">Types, constants, globals, expressions and statements take handles in typed arenas. Expressions stay flat, so a writer knows where a temporary is needed without walking a subtree twice.</p>
         <p class="bay-stamp">arena</p>
+        <svg class="bay-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <rect x="4" y="9" width="4" height="5" /><rect x="11" y="9" width="24" height="5" />
+          <rect x="4" y="18" width="4" height="5" /><rect x="11" y="18" width="16" height="5" />
+          <rect x="4" y="27" width="4" height="5" /><rect x="11" y="27" width="20" height="5" />
+        </svg>
       </li>
       <li class="bay bay--3">
         <span class="bay-num numeral">03</span>
         <h3 data-en="Prove the module" data-zh="证明模块">Prove the module</h3>
         <p data-en="Bindings, address spaces, workgroup barriers and capability gates, checked before any back end sees the module. What fails names the declaration at fault and the rule it broke." data-zh="绑定、地址空间、工作组屏障与特性门控，都在任何后端看到模块之前核验。失败时点名出错的声明与它违反的规则。">Bindings, address spaces, workgroup barriers and capability gates, checked before any back end sees the module. What fails names the declaration at fault and the rule it broke.</p>
         <p class="bay-stamp">valid</p>
+        <svg class="bay-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <circle cx="20" cy="20" r="12.5" />
+          <path d="M14 20.5l4.5 4.5 8-10" />
+        </svg>
       </li>
       <li class="bay bay--4">
         <span class="bay-num numeral">04</span>
         <h3 data-en="Write the binary" data-zh="写出二进制">Write the binary</h3>
         <p data-en="SPIR-V 1.3 starting at magic 0x07230203, or the module back as canonical WGSL. What the writer cannot represent it refuses by name rather than guessing." data-zh="以魔数 0x07230203 开头的 SPIR-V 1.3，或把模块还原成规范 WGSL。写不出的构造按名字拒绝，不猜。">SPIR-V 1.3 starting at magic <code>0x07230203</code>, or the module back as canonical WGSL. What the writer cannot represent it refuses by name rather than guessing.</p>
         <p class="bay-stamp">back/spv · back/wgsl</p>
+        <svg class="bay-mark" viewBox="0 0 40 40" aria-hidden="true">
+          <path d="M6 7v26" />
+          <rect x="11" y="9" width="23" height="22" />
+          <path d="M16.7 9v22" /><path d="M22.4 9v22" /><path d="M28.1 9v22" />
+        </svg>
       </li>
     </ol>
   </section>

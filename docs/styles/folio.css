@@ -133,16 +133,38 @@ html[data-resolved-theme="dark"] .toc-num {
   right: clamp(1.15rem, 6vw, 7rem);
   top: 0;
   height: 1px;
-  background: linear-gradient(90deg, color-mix(in srgb, var(--u-700) 24%, transparent), transparent 70%);
+  background: linear-gradient(90deg, color-mix(in srgb, var(--u-700) 26%, transparent), transparent 72%);
+}
+
+/* the mark that closes the rule: a small diamond, set like a chapter number */
+.stage + .stage::after {
+  content: "";
+  position: absolute;
+  left: calc(clamp(1.15rem, 6vw, 7rem) + 0.1rem);
+  top: -3px;
+  width: 7px;
+  height: 7px;
+  background: var(--c-600);
+  transform: rotate(45deg);
 }
 
 .stage-margin {
   padding-top: 0.4rem;
+  padding-right: clamp(0.6rem, 1.4vw, 1.1rem);
+  border-right: 1px solid var(--hair);
 }
 
 .stage-margin .numeral {
   font-size: clamp(3rem, 6vw, 5rem);
   display: block;
+  /* the figure is printed, not pencilled: a firm stroke and a hint of cadmium inside */
+  -webkit-text-stroke: 1.5px color-mix(in srgb, var(--c-700) 82%, transparent);
+  color: color-mix(in srgb, var(--c-500) 12%, transparent);
+}
+
+html[data-resolved-theme="dark"] .stage-margin .numeral {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--c-400) 78%, transparent);
+  color: color-mix(in srgb, var(--c-400) 12%, transparent);
 }
 
 .stage-body {
@@ -283,6 +305,10 @@ html[data-resolved-theme="dark"] .spec-index a.is-current {
   gap: 0.1rem;
 }
 
+.spec-index nav {
+  counter-reset: pkg;
+}
+
 .spec-index a {
   display: flex;
   justify-content: space-between;
@@ -290,9 +316,25 @@ html[data-resolved-theme="dark"] .spec-index a.is-current {
   align-items: baseline;
   font-family: var(--mono);
   font-size: 0.72rem;
-  padding: 0.4rem 0.5rem 0.42rem;
+  padding: 0.4rem 0.5rem 0.42rem 2rem;
   color: var(--ink-soft);
   overflow-wrap: anywhere;
+  position: relative;
+}
+
+.spec-index a::before {
+  counter-increment: pkg;
+  content: counter(pkg, decimal-leading-zero);
+  position: absolute;
+  left: 0.5rem;
+  top: 0.4rem;
+  font-size: 0.58rem;
+  letter-spacing: 0.16em;
+  color: var(--c-800);
+}
+
+html[data-resolved-theme="dark"] .spec-index a::before {
+  color: var(--c-400);
 }
 
 .spec-index a:hover,
