@@ -93,3 +93,10 @@ jobs:
       - name: the code in the docs compiles
         if: runner.os == 'Linux'
         run: python3 scripts/check_snippets.py
+
+      # The pages are held to rules a compiler cannot see: the language of the document,
+      # the way one page reaches another, the scrollbars, and that the demo runs this
+      # library rather than a second copy of it.
+      - name: the pages are the site we ship
+        if: runner.os == 'Linux'
+        run: python3 scripts/check_site.py
