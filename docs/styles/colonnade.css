@@ -336,7 +336,8 @@ html[data-resolved-theme="dark"] .painting {
   line-height: 1.18;
   color: var(--on-paint-hot);
   margin: 0.5rem 0 0;
-  max-width: 22ch;
+  max-width: 26ch;
+  text-wrap: balance;
 }
 
 .hero-install {
