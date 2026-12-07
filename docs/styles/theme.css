@@ -1,0 +1,93 @@
+/* Impressionist Warm-vs-Cool High-Contrast Light & Shadow Theme */
+:root {
+  --bg: #f6f4ef;
+  --surface: #ffffff;
+  --cobalt: #0b46b8;
+  --cobalt-deep: #072b75;
+  --amber: #f5a600;
+  --amber-bright: #ffd23f;
+  --ink: #0a2458;
+  --muted: #395588;
+  --line: #0b46b8;
+  --radius: 16px;
+}
+
+:root[data-resolved-theme="dark"] {
+  --bg: #071940;
+  --surface: #0b2661;
+  --cobalt: #1348b5;
+  --cobalt-deep: #051230;
+  --amber: #f5a600;
+  --amber-bright: #ffd64f;
+  --ink: #f8fafc;
+  --muted: #b7ccf2;
+  --line: #f5a600;
+}
+
+* { box-sizing: border-box; }
+html, button, input, textarea, select { font-variant-ligatures: no-contextual; }
+html, body {
+  margin: 0; padding: 0; background: var(--bg); color: var(--ink);
+  font-family: "Inter", "Segoe UI", system-ui, sans-serif;
+  line-height: 1.6; overflow-x: hidden;
+}
+
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: var(--cobalt-deep); }
+::-webkit-scrollbar-thumb { background: var(--amber); border-radius: 999px; }
+@supports not selector(::-webkit-scrollbar) {
+  html { scrollbar-width: thin; scrollbar-color: var(--amber) var(--cobalt-deep); }
+}
+
+.wrap { max-width: 1100px; margin: 0 auto; padding: 20px 18px 64px; }
+.topbar {
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between;
+  gap: 12px; padding: 12px 18px; border-radius: var(--radius);
+  background: var(--surface); border: 2px solid var(--line);
+}
+.brand { display: flex; align-items: center; gap: 10px; text-decoration: none; color: inherit; font-weight: 800; }
+.brand img { width: 34px; height: 34px; }
+.controls { display: flex; flex-wrap: wrap; gap: 8px; }
+.pill {
+  border: 2px solid var(--cobalt); background: var(--surface); color: var(--ink);
+  border-radius: 999px; padding: 6px 12px; font-size: 13px; font-weight: 700; cursor: pointer;
+}
+.pill[aria-pressed="true"], .pill.active { background: var(--amber); color: #071940; border-color: var(--amber); }
+
+.hero {
+  margin-top: 22px; padding: 30px 26px; border-radius: 22px;
+  background: linear-gradient(118deg, var(--cobalt) 0%, var(--cobalt-deep) 56%, var(--amber) 56.4%, var(--amber-bright) 100%);
+  color: #ffffff;
+  display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.9fr); gap: 22px; align-items: center;
+  box-shadow: 0 18px 40px rgba(7, 25, 64, 0.25);
+}
+.hero-copy { background: rgba(7, 25, 64, 0.82); padding: 22px; border-radius: 16px; border: 1px solid rgba(255, 210, 63, 0.45); }
+.hero h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 42px); color: var(--amber-bright); }
+.hero p { margin: 0 0 16px; color: #e2ecff; }
+.stats { display: flex; flex-wrap: wrap; gap: 10px; }
+.stat { padding: 6px 12px; border-radius: 999px; background: rgba(255, 255, 255, 0.14); font-size: 13px; }
+
+.grid { margin-top: 22px; display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 16px; }
+.card {
+  min-width: 0; padding: 20px; border-radius: var(--radius); background: var(--surface);
+  border-left: 6px solid var(--amber); border-top: 2px solid var(--cobalt);
+  border-right: 2px solid var(--cobalt); border-bottom: 2px solid var(--cobalt);
+}
+.card h3 { margin: 0 0 6px; font-size: 18px; }
+.card p { margin: 0; color: var(--muted); font-size: 14px; }
+
+.workshop {
+  margin-top: 22px; padding: 22px; border-radius: var(--radius);
+  background: var(--surface); border: 2px solid var(--line);
+}
+.api-controls { display: flex; flex-wrap: wrap; gap: 10px; margin: 12px 0; }
+.api-search { flex: 1 1 220px; min-width: 0; padding: 9px 14px; border-radius: 999px; border: 2px solid var(--line); background: var(--bg); color: var(--ink); }
+.api-list { display: grid; gap: 8px; }
+.api-item { min-width: 0; padding: 10px 14px; border-radius: 10px; background: var(--bg); border-left: 4px solid var(--amber); font-size: 13px; }
+.api-kind { font-weight: 800; color: var(--cobalt); margin-right: 8px; }
+:root[data-resolved-theme="dark"] .api-kind { color: var(--amber-bright); }
+pre, code { font-family: ui-monospace, "Cascadia Mono", Consolas, monospace; white-space: pre-wrap; overflow-wrap: anywhere; }
+
+@media (width <= 760px) {
+  .hero { grid-template-columns: 1fr; background: var(--cobalt-deep); }
+}

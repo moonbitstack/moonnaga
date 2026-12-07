@@ -1,0 +1,73 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>moonnaga</title>
+  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="./styles/theme.css" />
+</head>
+<body>
+  <div class="wrap">
+    <header class="topbar">
+      <a class="brand" href="#">
+        <img src="./assets/logo.svg" alt="moonnaga" />
+        <span>moonnaga</span>
+      </a>
+      <div class="controls">
+        <button class="pill" data-theme-btn="system" data-zh="跟随系统" data-en="System">跟随系统</button>
+        <button class="pill" data-theme-btn="light" data-zh="浅色" data-en="Light">浅色</button>
+        <button class="pill" data-theme-btn="dark" data-zh="暗色" data-en="Dark">暗色</button>
+        <button class="pill" data-theme-btn="scheduled" data-zh="定时" data-en="Scheduled">定时</button>
+        <button class="pill" data-lang-btn="zh">中文</button>
+        <button class="pill" data-lang-btn="en">EN</button>
+      </div>
+    </header>
+
+    <section class="hero">
+      <div class="hero-copy">
+        <h1>moonnaga</h1>
+        <p data-zh="纯 MoonBit 着色器编译器：WGSL 词法语法前端、类型与一致性校验、IR 降级与 SPIR-V 1.3 字节码写出（通过 spirv-val）。" data-en="Pure MoonBit shader translator: WGSL front-end, type & uniformity validation, IR lowering, and SPIR-V 1.3 emission.">纯 MoonBit 着色器编译器：WGSL 词法语法前端、类型与一致性校验、IR 降级与 SPIR-V 1.3 字节码写出（通过 spirv-val）。</p>
+        <div class="stats">
+          <span class="stat"><span data-zh="版本：" data-en="Version: ">版本：</span><strong id="mod-version">-</strong></span>
+          <span class="stat"><span data-zh="子包：" data-en="Packages: ">子包：</span><strong id="pkg-count">-</strong></span>
+          <span class="stat"><span data-zh="公开项：" data-en="API: ">公开项：</span><strong id="api-count">-</strong></span>
+        </div>
+      </div>
+      <div style="text-align:center;">
+        <svg viewBox="0 0 220 150" width="220" height="150" aria-label="Sunlit colonnade">
+          <rect x="6" y="6" width="208" height="138" rx="14" fill="#082f7d"/>
+          <path d="M24 144 L24 64 A34 34 0 0 1 92 64 L92 144 Z" fill="#f7b500"/>
+          <path d="M40 144 L40 70 A18 18 0 0 1 76 70 L76 144 Z" fill="#0b46b8"/>
+          <path d="M116 144 L116 64 A34 34 0 0 1 184 64 L184 144 Z" fill="#ffcb2b"/>
+          <path d="M132 144 L132 70 A18 18 0 0 1 168 70 L168 144 Z" fill="#082f7d"/>
+        </svg>
+      </div>
+    </section>
+
+    <section class="grid">
+      <article class="card">
+        <h3 data-zh="WGSL 前端与校验" data-en="WGSL Front & Validator">WGSL 前端与校验</h3>
+        <p data-zh="解析顶点/片元/计算着色器，检查地址空间、绑定属性与控制流一致性。" data-en="Parses vertex/fragment/compute shaders with address-space, binding, and uniformity checks.">解析顶点/片元/计算着色器，检查地址空间、绑定属性与控制流一致性。</p>
+      </article>
+      <article class="card">
+        <h3 data-zh="IR 与 SPIR-V 1.3" data-en="IR & SPIR-V 1.3">IR 与 SPIR-V 1.3</h3>
+        <p data-zh="紧凑型中间表示直出标准 SPIR-V 1.3 二进制字流，通过 Vulkan 1.1 spirv-val。" data-en="Compact IR emitting validated SPIR-V 1.3 words verified against Vulkan 1.1 spirv-val.">紧凑型中间表示直出标准 SPIR-V 1.3 二进制字流，通过 Vulkan 1.1 spirv-val。</p>
+      </article>
+      <article class="card">
+        <h3 data-zh="四目标零依赖" data-en="Zero-Dep Multi-Target">四目标零依赖</h3>
+        <p data-zh="不依赖任何 C/C++ 库即可在 wasm、wasm-gc、js 与 native 上编译与验证着色器。" data-en="Zero C/C++ dependencies; compiles and validates shaders across wasm, wasm-gc, js, and native.">不依赖任何 C/C++ 库即可在 wasm、wasm-gc、js 与 native 上编译与验证着色器。</p>
+      </article>
+    </section>
+
+    <section class="workshop">
+      <h2 data-zh="API 索引" data-en="API Reference">API 索引</h2>
+      <div class="api-controls">
+        <input id="api-search" class="api-search" type="search" placeholder="Filter symbols..." />
+      </div>
+      <div id="api-list" class="api-list"></div>
+    </section>
+  </div>
+  <script src="./scripts/site.js"></script>
+</body>
+</html>

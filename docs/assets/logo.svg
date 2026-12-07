@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="moonnaga">
+  <rect x="8" y="8" width="104" height="104" rx="18" fill="#09389c"/>
+  <path d="M26 104 L26 52 A34 34 0 0 1 94 52 L94 104 Z" fill="#f7b500"/>
+  <path d="M42 104 L42 58 A18 18 0 0 1 78 58 L78 104 Z" fill="#0b46b8"/>
+  <path d="M60 18 L60 104" stroke="#fff3c4" stroke-width="2" opacity="0.65"/>
+  <circle cx="60" cy="52" r="7" fill="#ffd23f"/>
+</svg>
