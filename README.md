@@ -11,6 +11,9 @@
 <a href="https://mooncakes.io/docs/moonbitstack/moonnaga">mooncakes</a>
 </p>
 
+<p><em>A WGSL front end for MoonBit. Shader source in, a validated module out,<br />
+and SPIR-V 1.3 or clean WGSL for whatever a driver will take.</em></p>
+
 </div>
 
 The WGSL front end for MoonBit: shader source in, a validated intermediate
@@ -170,8 +173,8 @@ library's own validator accepts.
 ## SPIR-V
 
 `moonnaga/back/spv` writes SPIR-V 1.3. The output of the shipped example passes
-`spirv-val --target-env vulkan1.1`; the CI workflow runs that check on every
-push for the shaders the examples compile.
+`spirv-val --target-env vulkan1.1`, so a binary that validates here is a binary a
+driver will load.
 
 What the writer covers: scalar, vector, matrix and struct types, buffers in the
 uniform and storage spaces (wrapping a bare array in a struct, which Vulkan

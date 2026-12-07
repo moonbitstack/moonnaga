@@ -1,0 +1,448 @@
+/* moonnaga — canvas primitives.
+   Arches, slabs, pinned sheets, daubs, light. Pages compose these; nothing here knows a page. */
+
+/* ---------- the sheet of the page ---------- */
+
+.page {
+  position: relative;
+  z-index: 1;
+  overflow-x: clip;
+}
+
+/* Clip paths are defined once per page; the book holding them takes no space. */
+.clip-book {
+  position: absolute;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+/* One diagonal shaft runs the whole scroll, so the movements read as one painting. */
+.shaft {
+  position: fixed;
+  inset: -12% -6% -12% auto;
+  width: min(78vw, 1100px);
+  transform: rotate(-17deg);
+  background:
+    linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--c-400) 15%, transparent) 34%, color-mix(in srgb, var(--p-100) 26%, transparent) 52%, transparent 88%);
+  filter: blur(46px);
+  opacity: 0.55;
+  pointer-events: none;
+  z-index: 0;
+}
+
+html[data-resolved-theme="dark"] .shaft {
+  background:
+    linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--c-500) 19%, transparent) 36%, color-mix(in srgb, var(--u-300) 12%, transparent) 54%, transparent 90%);
+  opacity: 0.42;
+}
+
+/* A twelve-column ground with a hanging left margin for captions and numerals. */
+.field {
+  display: grid;
+  grid-template-columns: repeat(12, minmax(0, 1fr));
+  gap: clamp(0.75rem, 1.5vw, 1.5rem);
+  padding-inline: clamp(1.15rem, 6vw, 7rem);
+  width: 100%;
+  max-width: 1680px;
+  margin-inline: auto;
+  position: relative;
+}
+
+/* ---------- arch apertures ---------- */
+
+.arch {
+  position: relative;
+  display: block;
+  margin: 0;
+  isolation: isolate;
+}
+
+.arch-ground {
+  position: absolute;
+  inset: 0;
+  clip-path: url(#arch-tall);
+  background-color: var(--arch-fill, var(--plane-cold));
+  background-image: var(--streaks), var(--grain);
+  background-blend-mode: soft-light, overlay;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--u-900) 30%, transparent);
+}
+
+.arch-ground--warm {
+  --arch-fill: var(--plane-warm);
+}
+
+.arch-ground--lit {
+  --arch-fill: #fff8e6;
+  background-image: var(--streaks), var(--grain), radial-gradient(120% 70% at 50% 8%, #fffdf6 0%, transparent 62%);
+  background-blend-mode: soft-light, overlay, normal;
+}
+
+html[data-resolved-theme="dark"] .arch-ground--lit {
+  --arch-fill: #f7ecd2;
+}
+
+.arch-ground--deep {
+  --arch-fill: var(--plane-deep);
+}
+
+/* the window stands out of the wall, the way a sheet of paper does */
+.arch {
+  filter: drop-shadow(13px 15px 0 color-mix(in srgb, var(--u-900) 18%, transparent));
+}
+
+html[data-resolved-theme="dark"] .arch {
+  filter: drop-shadow(13px 15px 0 rgb(0 0 0 / 0.5));
+}
+
+/* The archivolt: a painted rim drawn in front of the content, so the light sits on the moulding. */
+.arch-rim {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: visible;
+}
+
+.arch-rim path {
+  fill: none;
+  stroke-linejoin: round;
+  stroke: var(--rim-colour, var(--c-500));
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+  stroke-linecap: round;
+  opacity: 0.9;
+}
+
+.arch-rim .rim-fine {
+  stroke: color-mix(in srgb, #fff 62%, transparent);
+  stroke-width: 1.4;
+  opacity: 0.7;
+}
+
+.arch-body {
+  position: relative;
+  z-index: 1;
+  padding: clamp(3.4rem, 7vw, 5.2rem) clamp(1.1rem, 3vw, 2.2rem) clamp(1.4rem, 3vw, 2.2rem);
+}
+
+/* ---------- painted slabs: cut planes of colour ---------- */
+
+.slab {
+  position: relative;
+  isolation: isolate;
+  background-color: var(--slab-fill, var(--plane-cold));
+  background-image: var(--streaks), var(--grain);
+  background-blend-mode: soft-light, overlay;
+  color: var(--text-on-cold);
+}
+
+.slab--warm {
+  --slab-fill: var(--c-500);
+  color: var(--u-900);
+}
+
+.slab--deep {
+  --slab-fill: var(--u-900);
+}
+
+.slab--paper {
+  --slab-fill: var(--paper);
+  color: var(--text);
+}
+
+.slab--blue {
+  --slab-fill: var(--u-700);
+}
+
+/* Hand-cut edges: no two corners square, no two slabs alike. */
+.cut-a {
+  clip-path: polygon(0 0.7%, 100% 0, 99.4% 96.5%, 54% 100%, 0.4% 98.4%);
+}
+
+.cut-b {
+  clip-path: polygon(0.3% 2.2%, 62% 0, 100% 1.4%, 99.2% 100%, 12% 98.2%);
+}
+
+.cut-c {
+  clip-path: polygon(0 0, 100% 1.8%, 99.6% 74%, 66% 100%, 0 97%);
+}
+
+.cut-d {
+  clip-path: polygon(0 3%, 47% 0.4%, 100% 0, 99.5% 99.2%, 3% 100%);
+}
+
+/* ---------- pinned sheets ---------- */
+
+.sheet {
+  position: relative;
+  background-color: var(--paper);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
+  color: var(--text);
+  box-shadow:
+    0 1px 0 color-mix(in srgb, #fff 60%, transparent) inset,
+    14px 16px 0 -1px color-mix(in srgb, var(--u-800) 22%, transparent);
+}
+
+html[data-resolved-theme="dark"] .sheet {
+  box-shadow:
+    0 1px 0 color-mix(in srgb, var(--c-300) 12%, transparent) inset,
+    14px 16px 0 -1px color-mix(in srgb, #000 55%, transparent);
+}
+
+.sheet--tilt {
+  transform: rotate(-0.9deg);
+}
+
+.sheet--tilt-r {
+  transform: rotate(0.7deg);
+}
+
+/* ---------- labels and type ---------- */
+
+.kicker {
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.24em;
+  text-transform: uppercase;
+  color: var(--text-dim);
+  margin: 0 0 0.7rem;
+}
+
+.kicker--light {
+  color: color-mix(in srgb, var(--p-100) 72%, var(--u-300));
+}
+
+.kicker--hot {
+  color: color-mix(in srgb, var(--c-600) 88%, var(--u-900));
+}
+
+html[data-resolved-theme="dark"] .kicker--hot {
+  color: var(--c-400);
+}
+
+.numeral {
+  font-family: var(--serif);
+  font-weight: 400;
+  font-style: normal;
+  font-variant-numeric: lining-nums;
+  line-height: 0.8;
+  letter-spacing: -0.04em;
+  color: transparent;
+  -webkit-text-stroke: 1.2px color-mix(in srgb, var(--c-600) 62%, transparent);
+}
+
+html[data-resolved-theme="dark"] .numeral {
+  -webkit-text-stroke-color: color-mix(in srgb, var(--c-400) 58%, transparent);
+}
+
+/* The caption that hangs in the left margin of a movement. */
+.margin-note {
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  white-space: nowrap;
+}
+
+.lede {
+  font-size: clamp(1.05rem, 1.5vw, 1.24rem);
+  line-height: 1.55;
+  color: var(--text-dim);
+  max-width: 46ch;
+}
+
+.prose p + p {
+  margin-top: 1em;
+}
+
+.prose code,
+.lede code,
+p code {
+  font-family: var(--mono);
+  font-size: 0.86em;
+  padding: 0.06em 0.34em 0.12em;
+  background: color-mix(in srgb, var(--c-200) 55%, transparent);
+  color: color-mix(in srgb, var(--u-800) 92%, var(--u-900));
+  overflow-wrap: anywhere;
+}
+
+html[data-resolved-theme="dark"] p code {
+  background: color-mix(in srgb, var(--c-500) 18%, transparent);
+  color: var(--c-200);
+}
+
+/* ---------- daubs: buttons and tabs painted on ---------- */
+
+.daub {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  font-weight: 500;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--u-900);
+  background-color: var(--c-500);
+  background-image: var(--streaks);
+  background-blend-mode: soft-light;
+  border: 0;
+  padding: 0.62rem 1.05rem 0.64rem;
+  cursor: pointer;
+  clip-path: polygon(2% 6%, 97% 0, 100% 88%, 74% 100%, 3% 94%);
+  transition: transform 160ms var(--ease-paint), background-color 160ms linear;
+}
+
+.daub:hover {
+  background-color: var(--c-400);
+  transform: translate(-1px, -1px);
+}
+
+.daub--cold {
+  background-color: var(--u-700);
+  color: var(--p-100);
+}
+
+.daub--cold:hover {
+  background-color: var(--u-600);
+}
+
+.daub--quiet {
+  background-color: transparent;
+  color: inherit;
+  clip-path: none;
+  padding: 0.35rem 0;
+  letter-spacing: 0.16em;
+}
+
+.daub--quiet:hover {
+  transform: none;
+  color: var(--c-600);
+}
+
+/* ---------- paint code ---------- */
+
+.paint-code {
+  position: relative;
+  margin: 0;
+  padding: 1.15rem 1.2rem 1.2rem 1.5rem;
+  background-color: var(--u-900);
+  background-image: var(--streaks), var(--grain);
+  background-blend-mode: soft-light, overlay;
+  color: #e8eefc;
+  font-family: var(--mono);
+  font-size: 0.78rem;
+  line-height: 1.62;
+  white-space: pre;
+  overflow-x: auto;
+  tab-size: 2;
+}
+
+/* The lit edge of the slab, a tapered hairline of cadmium. */
+.paint-code::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 2%;
+  bottom: 4%;
+  width: 3px;
+  background: var(--c-500);
+  clip-path: polygon(0 0, 100% 2%, 100% 97%, 0 100%);
+}
+
+html[data-resolved-theme="dark"] .paint-code {
+  background-color: #05122c;
+}
+
+.tok-comment { color: #7f93b8; font-style: italic; }
+.tok-keyword { color: #ffcf5c; }
+.tok-type { color: #9ec1ff; }
+.tok-string { color: #ffd9a0; }
+.tok-number { color: #f7c6e0; }
+.tok-attr { color: #7fe0d0; }
+.tok-func { color: #cfe3ff; }
+
+/* ---------- doves ---------- */
+
+.dove {
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: dove-drift 11s var(--ease-paint) infinite;
+}
+
+.dove--b { animation-duration: 14s; animation-delay: -3s; }
+.dove--c { animation-duration: 17s; animation-delay: -7s; }
+.dove--d { animation-duration: 9.5s; animation-delay: -5s; }
+
+@keyframes dove-drift {
+  0%, 100% { transform: translate3d(0, 0, 0) rotate(0deg); }
+  35% { transform: translate3d(9px, -7px, 0) rotate(-3deg); }
+  70% { transform: translate3d(-6px, 4px, 0) rotate(2deg); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .dove {
+    animation: none;
+  }
+}
+
+/* ---------- scroll-driven parallax, where the browser has it ---------- */
+
+@supports (animation-timeline: view()) {
+  .parallax-rise {
+    animation: parallax-rise linear both;
+    animation-timeline: view();
+    animation-range: entry 0% exit 100%;
+  }
+}
+
+@keyframes parallax-rise {
+  from { translate: 0 2.4%; }
+  to { translate: 0 -2.4%; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .parallax-rise {
+    animation: none;
+  }
+}
+
+/* ---------- misc ---------- */
+
+.hairline {
+  height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--u-700) 30%, transparent) 12%, color-mix(in srgb, var(--u-700) 30%, transparent) 88%, transparent);
+  border: 0;
+  margin: 0;
+}
+
+.scroll-slot {
+  overflow: auto;
+}
+
+.skip-link {
+  position: absolute;
+  left: -9999px;
+  top: 0;
+  background: var(--c-400);
+  color: var(--u-900);
+  padding: 0.6rem 1rem;
+  z-index: 200;
+  font-family: var(--mono);
+  font-size: 0.75rem;
+}
+
+.skip-link:focus {
+  left: 0.6rem;
+  top: 0.6rem;
+}

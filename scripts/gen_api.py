@@ -91,7 +91,7 @@ def main():
 
     total_items = sum(len(e) for _, _, e, _ in packages)
     nav_html = "\n        ".join(
-        f'<a href="#{slug}">{html.escape(pkg_name.split("moonbitstack/")[-1])} <small>({len(entries)})</small></a>'
+        f'<a href="#{slug}"><span>{html.escape(pkg_name.split("moonbitstack/")[-1])}</span> <small>{len(entries)}</small></a>'
         for pkg_name, slug, entries, _ in packages
     )
 
@@ -101,15 +101,15 @@ def main():
         for item in entries:
             sig = html.escape("\n".join(item["lines"]), quote=False)
             doc = docs.get(item["key"], "")
-            doc_html = f'\n            <p class="decl-doc">{html.escape(doc, quote=False)}</p>' if doc else ""
+            doc_html = f'\n              <p class="spec-doc">{html.escape(doc, quote=False)}</p>' if doc else ""
             rows.append(
-                f'          <div class="decl-block">\n'
-                f'            <pre class="decl-sig" data-nocheck>{sig}</pre>{doc_html}\n'
-                f"          </div>"
+                f'          <article class="spec">\n'
+                f'            <pre class="spec-sig" data-nocheck>{sig}</pre>{doc_html}\n'
+                f"          </article>"
             )
         sec_parts.append(
-            f'        <section class="pass-panel" data-pkg="{html.escape(pkg_name)}" id="{slug}">\n'
-            f'          <div class="wing-head"><h2 style="margin:0;font-size:1.12rem">{html.escape(pkg_name)}</h2><span class="pass-num" style="margin:0">{len(entries)} items</span></div>\n'
+            f'        <section class="spec-pkg" data-pkg="{html.escape(pkg_name)}" id="{slug}">\n'
+            f'          <header class="spec-head"><h2>{html.escape(pkg_name)}</h2><span class="spec-count">{len(entries)} items</span></header>\n'
             + "\n".join(rows)
             + "\n        </section>"
         )

@@ -1,0 +1,1265 @@
+/* moonnaga — the compositions. Four movements on one scroll, plus the cornice that holds them. */
+
+/* ---------- cornice ---------- */
+
+.cornice {
+  position: sticky;
+  top: 0;
+  z-index: 60;
+  background-color: var(--p-100);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--u-800) 12%, transparent);
+}
+
+html[data-resolved-theme="dark"] .cornice {
+  background-color: #06122c;
+  box-shadow: 0 1px 0 color-mix(in srgb, var(--c-400) 18%, transparent);
+}
+
+/* the gilded edge: a cadmium hairline that runs the whole width of the frieze */
+.cornice::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  height: 2px;
+  background: linear-gradient(90deg, var(--c-600), var(--c-300) 22%, var(--c-500) 54%, var(--c-200) 78%, var(--c-600));
+  opacity: 0.9;
+}
+
+.cornice-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  max-width: 1680px;
+  margin-inline: auto;
+  padding: 0.55rem clamp(1rem, 3vw, 2.4rem);
+  min-height: 68px;
+}
+
+.brand {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.62rem;
+  flex: none;
+}
+
+.brand-mark {
+  display: block;
+  width: 32px;
+  height: 32px;
+}
+
+html[data-resolved-theme="dark"] .brand-mark {
+  filter: brightness(1.16) saturate(1.06);
+}
+
+.brand-word {
+  font-family: var(--serif);
+  font-size: 1.32rem;
+  font-weight: 500;
+  letter-spacing: 0.015em;
+  color: var(--text);
+}
+
+.arches {
+  display: flex;
+  align-items: stretch;
+  gap: clamp(0.2rem, 0.9vw, 0.8rem);
+}
+
+.arch-tab {
+  position: relative;
+  display: inline-flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 0.95rem 0.95rem 0.62rem;
+  min-height: 46px;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  clip-path: url(#arch-tab);
+  transition: color 160ms linear;
+}
+
+/* the niche fills with light on hover and stays lit on the current page */
+.arch-tab::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: var(--c-500);
+  clip-path: url(#arch-tab);
+  opacity: 0;
+  transition: opacity 200ms var(--ease-paint);
+}
+
+.arch-tab:hover {
+  color: var(--u-900);
+}
+
+.arch-tab:hover::before,
+.arch-tab[aria-current="page"]::before {
+  opacity: 1;
+}
+
+.arch-tab[aria-current="page"] {
+  color: var(--u-900);
+  font-weight: 600;
+}
+
+html[data-resolved-theme="dark"] .arch-tab {
+  color: color-mix(in srgb, var(--p-100) 74%, var(--u-300));
+}
+
+html[data-resolved-theme="dark"] .arch-tab:hover,
+html[data-resolved-theme="dark"] .arch-tab[aria-current="page"] {
+  color: var(--u-900);
+}
+
+.tools {
+  display: flex;
+  align-items: center;
+  gap: 0.25rem;
+  flex: none;
+  position: relative;
+}
+
+.tool {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.34rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--ink-soft);
+  background: transparent;
+  border: 0;
+  padding: 0.5rem 0.6rem;
+  cursor: pointer;
+  position: relative;
+}
+
+.tool::after {
+  content: "";
+  position: absolute;
+  left: 0.6rem;
+  right: 0.6rem;
+  bottom: 0.28rem;
+  height: 2px;
+  background: var(--c-500);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-paint);
+}
+
+.tool:hover::after,
+.tool[aria-expanded="true"]::after {
+  transform: scaleX(1);
+}
+
+.tool svg {
+  width: 16px;
+  height: 16px;
+}
+
+.tool--gh {
+  padding-inline: 0.45rem;
+}
+
+.palette {
+  position: absolute;
+  right: 0;
+  top: calc(100% + 0.7rem);
+  width: 262px;
+  padding: 1.05rem 1.1rem 1.15rem;
+  background-color: var(--p-050);
+  background-image: var(--grain);
+  background-blend-mode: multiply;
+  color: var(--text);
+  clip-path: polygon(0 2.5%, 46% 0, 100% 1.6%, 99.4% 100%, 2% 98.6%);
+  box-shadow: 12px 14px 0 -2px color-mix(in srgb, var(--u-900) 34%, transparent);
+  z-index: 70;
+}
+
+html[data-resolved-theme="dark"] .palette {
+  background-color: #0a1b3f;
+  color: var(--p-100);
+  box-shadow: 12px 14px 0 -2px #000;
+}
+
+.palette-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.32rem;
+  margin-bottom: 0.9rem;
+}
+
+.palette-opt {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  padding: 0.42rem 0.3rem;
+  background: transparent;
+  border: 0;
+  color: var(--ink-soft);
+  cursor: pointer;
+  clip-path: url(#arch-tab);
+  position: relative;
+}
+
+.palette-opt[aria-pressed="true"] {
+  background: var(--c-500);
+  color: var(--u-900);
+}
+
+html[data-resolved-theme="dark"] .palette-opt {
+  color: var(--p-200);
+}
+
+.tz {
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  padding: 0.42rem 0.4rem;
+  background: color-mix(in srgb, var(--u-700) 8%, transparent);
+  color: inherit;
+  border: 0;
+  border-bottom: 2px solid color-mix(in srgb, var(--c-500) 70%, transparent);
+}
+
+/* the scroll trace: light advances along the cornice as the painting is read */
+.cornice-trace {
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 3px;
+  background: color-mix(in srgb, var(--u-800) 12%, transparent);
+  overflow: hidden;
+}
+
+.cornice-trace i {
+  display: block;
+  height: 100%;
+  width: 100%;
+  transform: scaleX(0);
+  transform-origin: left;
+  background: linear-gradient(90deg, var(--c-600), var(--c-300));
+  will-change: transform;
+}
+
+/* ---------- movement I: the colonnade ---------- */
+
+.colonnade {
+  position: relative;
+  min-height: clamp(600px, 94svh, 1000px);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  isolation: isolate;
+}
+
+.colonnade-art {
+  position: absolute;
+  inset: 0 0 -140px 0;
+  z-index: 0;
+  overflow: hidden;
+}
+
+.painting {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+/* at night the same colonnade is read by the last of the light */
+html[data-resolved-theme="dark"] .painting {
+  filter: brightness(0.82) saturate(1.08) contrast(1.04);
+}
+
+/* a glaze of shadow at the foot, the way a painter sinks the foreground */
+.colonnade-art::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, #040d21 0%, rgb(4 13 33 / 0.82) 16%, rgb(4 13 33 / 0.28) 38%, transparent 62%);
+  pointer-events: none;
+}
+
+.colonnade-field {
+  grid-template-rows: 1fr auto;
+  align-items: end;
+  padding-block: clamp(2.4rem, 7vh, 5rem) clamp(5rem, 9vh, 7rem);
+  z-index: 1;
+}
+
+.colonnade-caption {
+  position: absolute;
+  left: 0.35rem;
+  top: clamp(1.6rem, 5vh, 3rem);
+  color: color-mix(in srgb, var(--p-100) 52%, var(--u-300));
+  letter-spacing: 0.34em;
+}
+
+.hero {
+  grid-column: 1 / span 8;
+  align-self: end;
+  color: var(--on-paint);
+}
+
+.hero .kicker {
+  color: color-mix(in srgb, var(--c-300) 88%, #fff);
+  margin-bottom: clamp(0.8rem, 2vh, 1.4rem);
+}
+
+.hero-word {
+  font-size: clamp(3.4rem, 8.6vw, 8.2rem);
+  line-height: 0.86;
+  letter-spacing: -0.028em;
+  font-weight: 500;
+  color: var(--on-paint);
+  text-shadow: 0 2px 0 color-mix(in srgb, var(--u-900) 40%, transparent);
+  margin-left: -0.055em;
+}
+
+/* the second line is set in italic, hung under the wordmark like a caption on a poster */
+.hero-line {
+  font-family: var(--serif);
+  font-style: italic;
+  font-size: clamp(1.25rem, 2.5vw, 2.05rem);
+  line-height: 1.18;
+  color: var(--on-paint-hot);
+  margin: 0.5rem 0 0;
+  max-width: 22ch;
+}
+
+.hero-install {
+  margin-top: clamp(1.5rem, 3.4vh, 2.6rem);
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.9rem 1.3rem;
+}
+
+.install-plate {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.7rem;
+  padding: 0.52rem 0.55rem 0.52rem 0.95rem;
+  background-color: var(--c-500);
+  background-image: var(--streaks);
+  background-blend-mode: soft-light;
+  clip-path: polygon(1.5% 8%, 98% 0, 100% 84%, 62% 100%, 2% 92%);
+}
+
+.install-plate code {
+  font-family: var(--mono);
+  font-size: 0.82rem;
+  color: var(--u-900);
+  white-space: nowrap;
+}
+
+.install-copy {
+  font-family: var(--mono);
+  font-size: 0.66rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.34rem 0.6rem 0.36rem;
+  background: var(--u-900);
+  color: var(--c-200);
+  border: 0;
+  cursor: pointer;
+}
+
+.install-copy:hover {
+  background: var(--u-700);
+}
+
+.install-note {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.08em;
+  color: var(--on-paint-faint);
+  margin: 0;
+  max-width: 30ch;
+}
+
+.hero-foot {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 1.5rem);
+  align-items: end;
+  margin-top: clamp(1.8rem, 4vh, 3rem);
+}
+
+.hero-lede {
+  color: color-mix(in srgb, var(--on-paint) 82%, var(--u-300));
+  font-size: clamp(0.98rem, 1.3vw, 1.1rem);
+  line-height: 1.6;
+  max-width: 62ch;
+  margin: 0;
+  order: 1;
+}
+
+.ledger {
+  color: var(--on-paint);
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.6rem 1rem;
+  margin: 0;
+  order: 2;
+  max-width: 720px;
+}
+
+.ledger dt {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--on-paint-faint);
+}
+
+.ledger dd {
+  font-family: var(--serif);
+  font-size: clamp(1.15rem, 1.9vw, 1.55rem);
+  line-height: 1.15;
+  margin: 0.18rem 0 0;
+  color: var(--on-paint-hot);
+}
+
+/* ---------- movement II: the atelier ---------- */
+
+.atelier {
+  position: relative;
+  z-index: 2;
+  margin-top: -4.5rem;
+  padding-block: 0 clamp(3.5rem, 7vw, 6rem);
+}
+
+/* the studio wall is a warm sheet laid over the bottom of the painting, torn at the edge */
+.atelier::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: #fdf6e4;
+  background-image:
+    var(--grain),
+    linear-gradient(176deg, #ffeec6 0%, #fdf6e4 34%, #f8eeda 72%, #f3e6cd 100%);
+  background-blend-mode: multiply, normal;
+  clip-path: polygon(0.00% 4.29px,1.11% 5.21px,2.22% 8.35px,3.33% 4.40px,4.44% 4.77px,5.56% 5.45px,6.67% 1.99px,7.78% 4.80px,8.89% 5.82px,10.00% 7.22px,11.11% 1.21px,12.22% 3.01px,13.33% 1.18px,14.44% 7.36px,15.56% 6.36px,16.67% 0.76px,17.78% 8.85px,18.89% 8.70px,20.00% 6.02px,21.11% 5.69px,22.22% 1.75px,23.33% 0.53px,24.44% 4.94px,25.56% 0.91px,26.67% 2.04px,27.78% 2.48px,28.89% 0.66px,30.00% 4.39px,31.11% 4.19px,32.22% 7.64px,33.33% 4.86px,34.44% 5.91px,35.56% 4.70px,36.67% 6.10px,37.78% 4.33px,38.89% 2.79px,40.00% 8.98px,41.11% 8.96px,42.22% 7.63px,43.33% 6.49px,44.44% 3.11px,45.56% 2.38px,46.67% 2.89px,47.78% 1.00px,48.89% 6.99px,50.00% 3.84px,51.11% 7.68px,52.22% 3.72px,53.33% 8.64px,54.44% 7.69px,55.56% 0.40px,56.67% 2.20px,57.78% 8.23px,58.89% 4.44px,60.00% 8.83px,61.11% 3.82px,62.22% 1.03px,63.33% 5.81px,64.44% 7.10px,65.56% 2.72px,66.67% 1.15px,67.78% 3.26px,68.89% 8.69px,70.00% 6.92px,71.11% 1.41px,72.22% 2.52px,73.33% 1.27px,74.44% 0.92px,75.56% 7.25px,76.67% 1.93px,77.78% 5.21px,78.89% 4.25px,80.00% 2.04px,81.11% 6.69px,82.22% 1.53px,83.33% 5.94px,84.44% 1.40px,85.56% 4.02px,86.67% 2.23px,87.78% 2.72px,88.89% 8.75px,90.00% 7.31px,91.11% 3.02px,92.22% 8.01px,93.33% 2.21px,94.44% 3.79px,95.56% 7.75px,96.67% 5.92px,97.78% 1.26px,98.89% 8.91px,100.00% 2.23px, 100% 100%, 0 100%);
+}
+
+html[data-resolved-theme="dark"] .atelier::before {
+  background-color: #0a1a3a;
+  background-image:
+    var(--grain),
+    linear-gradient(176deg, #12274f 0%, #0a1a3a 40%, #06122c 100%);
+}
+
+.atelier > .field:first-of-type {
+  padding-top: clamp(4.5rem, 8vw, 7rem);
+}
+
+.movement-head {
+  grid-column: 1 / span 7;
+}
+
+.movement-head h2 {
+  font-size: clamp(2rem, 4.6vw, 3.6rem);
+  letter-spacing: -0.015em;
+  margin: 0 0 0.7rem;
+  color: var(--text);
+}
+
+.movement-head .lede {
+  margin: 0;
+}
+
+.movement-head--left {
+  grid-column: 1 / span 7;
+  margin-bottom: clamp(1.8rem, 4vw, 3rem);
+}
+
+.atelier-field {
+  margin-top: clamp(1.6rem, 3vw, 2.6rem);
+  row-gap: 1.2rem;
+}
+
+.presets {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  justify-content: flex-end;
+  align-items: center;
+}
+
+.preset {
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  padding: 0.46rem 0.85rem 0.48rem;
+  color: var(--ink-soft);
+  background: color-mix(in srgb, var(--c-200) 42%, transparent);
+  border: 0;
+  cursor: pointer;
+  clip-path: polygon(4% 10%, 96% 0, 100% 86%, 70% 100%, 3% 94%);
+}
+
+.preset:hover {
+  color: var(--u-900);
+  background: color-mix(in srgb, var(--c-300) 78%, transparent);
+}
+
+.preset.is-on {
+  background-color: var(--c-500);
+  background-image: var(--streaks);
+  background-blend-mode: soft-light;
+  color: var(--u-900);
+  font-weight: 600;
+}
+
+.arches-stage {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) clamp(56px, 5vw, 86px) minmax(0, 1.06fr);
+  align-items: stretch;
+}
+
+.arch {
+  height: clamp(430px, 38vw, 545px);
+  position: relative;
+}
+
+.arch--source {
+  margin-top: -3.2rem;
+  --rim-colour: var(--c-600);
+}
+
+.arch-body {
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+.arch-head {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.42rem;
+  padding: 0 clamp(0.6rem, 4vw, 2.4rem);
+  margin-bottom: 1rem;
+  text-align: center;
+}
+
+.arch-head .kicker {
+  margin: 0;
+}
+
+.stage-badge {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  padding: 0.3rem 0.75rem 0.28rem;
+  background: color-mix(in srgb, var(--c-400) 34%, transparent);
+  color: color-mix(in srgb, var(--u-900) 92%, var(--c-700));
+  white-space: nowrap;
+  clip-path: url(#arch-tab);
+}
+
+.stage-badge--cold {
+  background: color-mix(in srgb, var(--u-500) 46%, transparent);
+  color: var(--c-200);
+}
+
+.editor,
+.readout {
+  flex: 1 1 0;
+  min-height: 0;
+  margin: 0;
+  padding: 0.35rem clamp(0.2rem, 1.6vw, 1rem) 0.2rem;
+  background: transparent;
+  border: 0;
+  font-family: var(--mono);
+  font-size: 0.775rem;
+  line-height: 1.66;
+  tab-size: 2;
+  caret-color: var(--c-600);
+}
+
+.editor {
+  color: var(--ink);
+  resize: vertical;
+  width: 100%;
+}
+
+.editor:focus {
+  outline: none;
+}
+
+.readout {
+  color: #dbe7fb;
+  white-space: pre;
+  overflow: auto;
+  font-size: 0.74rem;
+}
+
+.readout.is-refused {
+  white-space: pre-wrap;
+}
+
+.rid-addr {
+  color: color-mix(in srgb, var(--u-300) 62%, transparent);
+}
+
+.rid-word {
+  color: #eaf1ff;
+}
+
+.rid-note {
+  color: color-mix(in srgb, var(--c-300) 74%, transparent);
+  font-style: italic;
+}
+
+.rid-wgsl {
+  color: color-mix(in srgb, #dbe7fb 76%, transparent);
+}
+
+.rid-error {
+  color: var(--c-200);
+}
+
+/* the pier between the two windows, with the light passing through it */
+.keystone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  color: color-mix(in srgb, var(--u-700) 46%, transparent);
+}
+
+.keystone::before {
+  content: "";
+  position: absolute;
+  top: 8%;
+  bottom: 6%;
+  left: 50%;
+  width: 3px;
+  transform: translateX(-50%);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c-500) 62%, transparent) 22%, color-mix(in srgb, var(--c-500) 62%, transparent) 78%, transparent);
+  clip-path: polygon(0 0, 100% 1.4%, 78% 50%, 100% 98.6%, 0 100%, 22% 50%);
+}
+
+.keystone-dot {
+  width: 13px;
+  height: 13px;
+  background: var(--c-400);
+  clip-path: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  position: relative;
+  z-index: 1;
+}
+
+.keystone-text {
+  writing-mode: vertical-rl;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.36em;
+  text-transform: uppercase;
+  background: var(--p-100);
+  padding: 0.55rem 0.24rem;
+  position: relative;
+  z-index: 1;
+}
+
+html[data-resolved-theme="dark"] .keystone-text {
+  background: var(--canvas);
+}
+
+.atelier-note {
+  grid-column: 1 / -1;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.04em;
+  color: var(--ink-faint);
+  margin: 0.6rem 0 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  align-items: baseline;
+}
+
+/* ---------- movement III: four bays ---------- */
+
+.passes {
+  position: relative;
+  margin-top: -3.5rem;
+  padding-block: clamp(6rem, 10vw, 9rem) clamp(4rem, 7vw, 6rem);
+  color: var(--p-100);
+  z-index: 3;
+}
+
+/* the second movement turns the page over: a cold wall, cut across the warm one */
+.passes::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background-color: var(--u-800);
+  background-image: var(--streaks), var(--grain), linear-gradient(180deg, #123a7d 0%, #0a2352 42%, #061531 100%);
+  background-blend-mode: soft-light, overlay, normal;
+  clip-path: polygon(0.00% 8.35px,1.14% 8.56px,2.27% 8.07px,3.41% 1.12px,4.55% 5.49px,5.68% 4.04px,6.82% 4.96px,7.95% 1.52px,9.09% 2.05px,10.23% 4.22px,11.36% 2.30px,12.50% 4.31px,13.64% 0.61px,14.77% 1.14px,15.91% 6.51px,17.05% 4.02px,18.18% 4.81px,19.32% 6.71px,20.45% 3.49px,21.59% 0.89px,22.73% 7.13px,23.86% 5.47px,25.00% 6.06px,26.14% 5.74px,27.27% 8.75px,28.41% 3.52px,29.55% 6.93px,30.68% 3.57px,31.82% 5.32px,32.95% 6.08px,34.09% 3.10px,35.23% 1.14px,36.36% 4.48px,37.50% 6.57px,38.64% 5.48px,39.77% 4.25px,40.91% 5.92px,42.05% 1.97px,43.18% 1.94px,44.32% 3.18px,45.45% 7.42px,46.59% 2.08px,47.73% 1.38px,48.86% 1.25px,50.00% 0.73px,51.14% 2.77px,52.27% 5.33px,53.41% 7.46px,54.55% 3.24px,55.68% 3.58px,56.82% 2.88px,57.95% 3.02px,59.09% 7.09px,60.23% 5.12px,61.36% 2.62px,62.50% 1.32px,63.64% 7.14px,64.77% 6.48px,65.91% 7.53px,67.05% 2.45px,68.18% 5.09px,69.32% 8.30px,70.45% 5.50px,71.59% 8.53px,72.73% 1.84px,73.86% 8.79px,75.00% 0.88px,76.14% 3.98px,77.27% 0.60px,78.41% 7.36px,79.55% 6.31px,80.68% 8.77px,81.82% 7.32px,82.95% 8.56px,84.09% 5.03px,85.23% 8.90px,86.36% 6.84px,87.50% 3.38px,88.64% 8.78px,89.77% 3.64px,90.91% 2.06px,92.05% 1.05px,93.18% 4.41px,94.32% 2.09px,95.45% 8.43px,96.59% 8.57px,97.73% 2.26px,98.86% 1.29px,100.00% 4.95px, 100% 100%, 0 100%);
+}
+
+html[data-resolved-theme="dark"] .passes::before {
+  background-color: #030b1c;
+  background-image: var(--streaks), var(--grain), linear-gradient(180deg, #071634 0%, #030b1c 60%, #020713 100%);
+}
+
+.passes .movement-head h2 {
+  color: var(--p-050);
+}
+
+.passes .kicker {
+  color: color-mix(in srgb, var(--c-300) 86%, #fff);
+}
+
+.bays {
+  list-style: none;
+  margin: clamp(1rem, 3vw, 2rem) 0 0;
+  padding: 0;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  align-items: start;
+}
+
+.bay {
+  position: relative;
+  padding: clamp(5.4rem, 8vw, 6.4rem) clamp(1.1rem, 2.4vw, 2.1rem) clamp(1.6rem, 3vw, 2.4rem);
+  min-height: clamp(340px, 32vw, 420px);
+}
+
+/* each pass sits in a niche cut into the cold wall: a warm halo at the crown, light pooling at the sill */
+.bay::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  clip-path: url(#arch-tall);
+  background-color: var(--u-700);
+  background-image:
+    var(--grain),
+    radial-gradient(96% 34% at 50% -6%, color-mix(in srgb, var(--c-400) 58%, transparent) 0%, transparent 72%),
+    linear-gradient(180deg, #23599f 0%, #174690 30%, #0a2352 74%, #061531 100%);
+  background-blend-mode: overlay, screen, normal;
+}
+
+.bay + .bay::after {
+  content: "";
+  position: absolute;
+  left: -1px;
+  top: 24%;
+  bottom: 6%;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c-300) 54%, transparent) 18%, color-mix(in srgb, var(--c-300) 54%, transparent) 82%, transparent);
+  clip-path: polygon(0 0, 100% 2%, 55% 50%, 100% 98%, 0 100%);
+}
+
+.bay--2::before {
+  background-image:
+    var(--grain),
+    radial-gradient(88% 30% at 44% -4%, color-mix(in srgb, var(--c-300) 54%, transparent) 0%, transparent 70%),
+    linear-gradient(182deg, #2a63ad 0%, #1a4d9a 32%, #0b2658 76%, #061531 100%);
+}
+
+.bay--3::before {
+  background-image:
+    var(--grain),
+    radial-gradient(100% 36% at 54% -8%, color-mix(in srgb, var(--c-500) 56%, transparent) 0%, transparent 74%),
+    linear-gradient(178deg, #1f5499 0%, #16428a 28%, #092050 72%, #05122c 100%);
+}
+
+.bay--4::before {
+  background-image:
+    var(--grain),
+    radial-gradient(92% 32% at 50% -4%, color-mix(in srgb, var(--c-400) 50%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, #2760ad 0%, #184691 30%, #0a2352 74%, #05122c 100%);
+}
+
+.bay h3 {
+  font-size: clamp(1.28rem, 1.9vw, 1.62rem);
+  letter-spacing: -0.01em;
+  margin: 0 0 0.6rem;
+  color: var(--p-050);
+  position: relative;
+}
+
+.bay p {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  color: color-mix(in srgb, var(--p-100) 74%, var(--u-300));
+  margin: 0;
+  position: relative;
+}
+
+.bay p code {
+  background: color-mix(in srgb, var(--c-500) 26%, transparent);
+  color: var(--c-200);
+}
+
+.bay-stamp {
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: color-mix(in srgb, var(--c-300) 62%, transparent);
+  margin-top: 1.1rem;
+}
+
+.bay--2,
+.bay--4 {
+  margin-top: 0;
+}
+
+/* ---------- movement IV: the ledger ---------- */
+
+.ledger-band {
+  position: relative;
+  margin-top: -3rem;
+  padding-block: clamp(5.5rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem);
+  background-color: #eda40f;
+  background-image:
+    var(--streaks),
+    var(--grain),
+    linear-gradient(172deg, #ffc94f 0%, #f2a30d 44%, #d98706 100%);
+  background-blend-mode: soft-light, overlay, normal;
+  color: #2b1a03;
+  clip-path: polygon(0 2.6%, 28% 0, 64% 1.4%, 100% 0, 99.6% 99%, 52% 100%, 0 98.4%);
+  z-index: 2;
+}
+
+.ledger-band .movement-head h2 {
+  color: #241505;
+}
+
+.ledger-band .kicker {
+  color: color-mix(in srgb, #5a3503 86%, #000);
+}
+
+.ledger-band .lede {
+  color: color-mix(in srgb, #3b2202 78%, #7a4a03);
+}
+
+.plates {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0;
+  margin: clamp(1.6rem, 4vw, 2.8rem) 0 0;
+}
+
+.plate {
+  padding: 1.15rem 1.2rem 1.25rem;
+  position: relative;
+  min-width: 0;
+}
+
+.plate::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  top: 10%;
+  bottom: 10%;
+  width: 2px;
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, #6b4003 34%, transparent), transparent);
+  clip-path: polygon(0 0, 100% 3%, 100% 97%, 0 100%);
+}
+
+.plate:nth-child(4n + 1)::before {
+  display: none;
+}
+
+.plate--more {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding-bottom: 1.3rem;
+}
+
+.plate--more a {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.08em;
+  color: #3a2102;
+  border-bottom: 2px solid color-mix(in srgb, #6b4003 46%, transparent);
+  align-self: flex-start;
+  padding-bottom: 0.16rem;
+}
+
+.plate dt {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.06em;
+  color: #3a2102;
+  overflow-wrap: anywhere;
+}
+
+.plate dd {
+  margin: 0.4rem 0 0;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  color: color-mix(in srgb, #3b2202 74%, #7a4a03);
+}
+
+/* ---------- colophon ---------- */
+
+.colophon {
+  position: relative;
+  margin-top: 0;
+  padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
+  color: var(--on-paint);
+  background-color: var(--u-900);
+  overflow: hidden;
+}
+
+.colophon-art {
+  position: absolute;
+  inset: 0;
+  color: var(--c-400);
+  pointer-events: none;
+}
+
+.colophon-art svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.2;
+  vector-effect: non-scaling-stroke;
+}
+
+.colophon-art svg path {
+  vector-effect: non-scaling-stroke;
+}
+
+.colophon-inner {
+  align-items: end;
+  row-gap: 2rem;
+}
+
+.colophon-mark {
+  grid-column: 1 / span 5;
+}
+
+.colophon-mark img {
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin-bottom: 0.7rem;
+  filter: brightness(1.14);
+}
+
+.colophon-name {
+  font-family: var(--serif);
+  font-size: clamp(1.6rem, 3vw, 2.4rem);
+  line-height: 1;
+  margin: 0 0 0.5rem;
+  color: var(--on-paint);
+}
+
+.colophon-note {
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.05em;
+  color: var(--on-paint-faint);
+  margin: 0;
+}
+
+.colophon-links {
+  grid-column: 7 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 1.6rem;
+  justify-content: flex-end;
+  font-family: var(--mono);
+  font-size: 0.72rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+}
+
+.colophon-links a {
+  padding-bottom: 0.2rem;
+  border-bottom: 1px solid color-mix(in srgb, var(--c-400) 40%, transparent);
+  color: var(--on-paint-dim);
+}
+
+.colophon-links a:hover {
+  color: var(--c-300);
+  border-bottom-color: var(--c-300);
+}
+
+/* ---------- widths ---------- */
+
+@media (width <= 1100px) {
+  .hero {
+    grid-column: 1 / span 10;
+  }
+
+  .hero-foot {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.4rem;
+  }
+
+  .ledger {
+    order: 1;
+  }
+
+  .bays {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .bay {
+    min-height: 0;
+  }
+
+  .bay--2,
+  .bay--4 {
+    margin-top: 0;
+  }
+
+  .plate:nth-child(4n + 1)::before {
+    display: block;
+  }
+
+  .plate:nth-child(2n + 1)::before {
+    display: none;
+  }
+}
+
+@media (width <= 860px) {
+  .arches-stage {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.8rem;
+  }
+
+  .keystone {
+    flex-direction: row;
+    gap: 0.7rem;
+    height: auto;
+  }
+
+  .keystone::before {
+    top: 50%;
+    bottom: auto;
+    left: 3%;
+    right: 3%;
+    width: auto;
+    height: 3px;
+    transform: translateY(-50%);
+    background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--c-500) 62%, transparent) 22%, color-mix(in srgb, var(--c-500) 62%, transparent) 78%, transparent);
+  }
+
+  .keystone-text {
+    writing-mode: horizontal-tb;
+    padding: 0.34rem 0.6rem;
+  }
+
+  .arch--source {
+    margin-top: 0;
+  }
+
+  .arch {
+    height: auto;
+  }
+
+  .arch-body {
+    display: block;
+    overflow: visible;
+  }
+
+  .editor,
+  .readout {
+    flex: none;
+    min-height: 300px;
+  }
+
+  .movement-head,
+  .movement-head--left {
+    grid-column: 1 / -1;
+  }
+}
+
+@media (width <= 760px) {
+  .cornice-inner {
+    min-height: 58px;
+    padding-inline: 0.8rem;
+    gap: 0.4rem;
+  }
+
+  .brand-word {
+    font-size: 1.06rem;
+  }
+
+  .brand-mark {
+    width: 26px;
+    height: 26px;
+  }
+
+  .arch-tab {
+    padding: 0.72rem 0.5rem 0.5rem;
+    font-size: 0.6rem;
+    letter-spacing: 0.1em;
+    min-height: 40px;
+  }
+
+  .tool {
+    padding: 0.4rem 0.35rem;
+    font-size: 0.6rem;
+  }
+
+  .tool::after {
+    left: 0.35rem;
+    right: 0.35rem;
+  }
+
+  #theme-label {
+    display: none;
+  }
+
+  .hero {
+    grid-column: 1 / -1;
+  }
+
+  .colonnade {
+    min-height: clamp(560px, 88svh, 760px);
+  }
+
+  .colonnade-art {
+    inset: 0 0 -80px 0;
+  }
+
+  .painting {
+    width: 172%;
+    margin-left: -46%;
+  }
+
+  .colonnade-caption {
+    display: none;
+  }
+
+  /* the painting is at its busiest behind the text here: a soft shadow keeps the words on top */
+  .hero-word,
+  .hero-line,
+  .hero .kicker {
+    text-shadow: 0 1px 2px rgb(4 13 33 / 0.9), 0 6px 22px rgb(4 13 33 / 0.6);
+  }
+
+  .hero-foot {
+    border-top-color: color-mix(in srgb, var(--p-100) 20%, transparent);
+  }
+
+  .ledger {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 1rem;
+  }
+
+  .bays {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .bay {
+    padding-top: 3.6rem;
+  }
+
+  .bay + .bay {
+    margin-top: 0.4rem;
+  }
+
+  .colophon-mark,
+  .colophon-links {
+    grid-column: 1 / -1;
+  }
+
+  .colophon-links {
+    justify-content: flex-start;
+  }
+
+  .palette {
+    right: -0.4rem;
+    width: min(84vw, 262px);
+  }
+
+  .presets {
+    justify-content: flex-start;
+  }
+
+  .bay-num {
+    font-size: 2.9rem;
+  }
+}
+
+@media (width <= 620px) {
+  .cornice-inner {
+    flex-wrap: wrap;
+    row-gap: 0;
+    padding-block: 0.4rem 0.1rem;
+    column-gap: 0.5rem;
+  }
+
+  .brand {
+    order: 1;
+  }
+
+  .tools {
+    order: 2;
+    margin-left: auto;
+  }
+
+  .arches {
+    order: 3;
+    width: 100%;
+    justify-content: center;
+    gap: 0.15rem;
+  }
+
+  .arch-tab {
+    padding: 0.55rem 0.85rem 0.4rem;
+    min-height: 36px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .arch-tab::before,
+  .tool::after {
+    transition: none;
+  }
+}
+
+/* the foot of a window: a hairline of light and the chain of passes */
+.arch-rail {
+  margin: 0.7rem 0 0;
+  padding: 0.55rem clamp(0.2rem, 1.6vw, 1rem) 0;
+  font-family: var(--mono);
+  font-size: 0.6rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--ink-faint);
+  border-top: 1px solid color-mix(in srgb, var(--c-600) 30%, transparent);
+}
+
+.arch-rail--cold {
+  color: color-mix(in srgb, var(--p-100) 42%, var(--u-300));
+  border-top-color: color-mix(in srgb, var(--c-400) 26%, transparent);
+}

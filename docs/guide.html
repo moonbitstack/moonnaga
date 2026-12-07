@@ -1,136 +1,237 @@
 <!doctype html>
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Four-Pass Guide — moonnaga</title>
-  <meta name="description" content="Progressive guide to parsing WGSL, inspecting the arena IR, validating modules, and emitting SPIR-V 1.3 or WGSL in MoonBit." />
-  <link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="./styles/gouache.css" />
-  <script src="./scripts/colonnade.js"></script>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>Four-pass guide — moonnaga</title>
+<meta name="description" content="A progressive guide to reading WGSL into an arena intermediate representation, validating it, and writing SPIR-V 1.3 or canonical WGSL." />
+<meta name="color-scheme" content="light dark" />
+<link rel="icon" href="./assets/logo.svg" type="image/svg+xml" />
+<link rel="stylesheet" href="./styles/palette.css" />
+<link rel="stylesheet" href="./styles/canvas.css" />
+<link rel="stylesheet" href="./styles/colonnade.css" />
+<link rel="stylesheet" href="./styles/folio.css" />
+<script src="./scripts/arcade.js"></script>
 </head>
 <body>
-  <header class="arcade-bar">
-    <div class="arcade-bar-inner">
-      <a class="arcade-brand" href="./" aria-label="moonnaga home">
-        <img src="./assets/logo.svg" alt="" width="30" height="30" />
-        <span class="arcade-brand-word">moonnaga</span>
-      </a>
-      <nav class="arcade-nav" aria-label="Primary">
-        <a href="./" data-en="Colonnade" data-zh="光影柱廊">Colonnade</a>
-        <a href="./guide.html" aria-current="page" data-en="Four Passes" data-zh="四阶指南">Four Passes</a>
-        <a href="./api.html" data-en="API Reference" data-zh="接口索引">API Reference</a>
-      </nav>
-      <div class="arcade-controls">
-        <button class="bar-ctl" id="palette-trigger" type="button" aria-label="Light and shadow theme">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><rect x="2" y="2" width="12" height="12" fill="none" stroke="currentColor" stroke-width="1.4"/><polygon points="2,2 14,2 2,14" fill="currentColor"/></svg>
-          <span id="theme-label">Auto</span>
-        </button>
-        <div class="palette-menu" id="palette-menu" role="dialog" aria-label="Theme and timezone">
-          <div class="menu-kicker" data-en="Light &amp; Shadow" data-zh="冷暖四态">Light &amp; Shadow</div>
-          <div class="menu-grid">
-            <button class="menu-opt" type="button" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-            <button class="menu-opt" type="button" data-theme-opt="light" data-en="Daylight" data-zh="晴昼暖光">Daylight</button>
-            <button class="menu-opt" type="button" data-theme-opt="dark" data-en="Nocturne" data-zh="群青暗夜">Nocturne</button>
-            <button class="menu-opt" type="button" data-theme-opt="scheduled" data-en="Scheduled" data-zh="按时切换">Scheduled</button>
-          </div>
-          <div class="menu-kicker" data-en="Timezone" data-zh="时区">Timezone</div>
-          <select class="tz-box" id="tz-box" aria-label="Timezone"></select>
+<a class="skip-link" href="#guide">Skip to the guide</a>
+
+<svg class="clip-book" aria-hidden="true" focusable="false" width="0" height="0">
+  <defs>
+    <clipPath id="arch-tall" clipPathUnits="objectBoundingBox">
+      <path d="M0,1 L0,0.44 C0,0.17 0.21,0 0.5,0 C0.79,0 1,0.17 1,0.44 L1,1 Z" />
+    </clipPath>
+    <clipPath id="arch-low" clipPathUnits="objectBoundingBox">
+      <path d="M0,1 L0,0.66 C0,0.29 0.21,0 0.5,0 C0.79,0 1,0.29 1,0.66 L1,1 Z" />
+    </clipPath>
+    <clipPath id="arch-tab" clipPathUnits="objectBoundingBox">
+      <path d="M0,1 L0,0.52 C0,0.2 0.19,0 0.5,0 C0.81,0 1,0.2 1,0.52 L1,1 Z" />
+    </clipPath>
+  </defs>
+</svg>
+
+<header class="cornice" id="cornice">
+  <div class="cornice-inner">
+    <a class="brand" href="./" aria-label="moonnaga, home">
+      <img class="brand-mark" src="./assets/logo.svg" alt="" width="34" height="34" />
+      <span class="brand-word">moonnaga</span>
+    </a>
+    <nav class="arches" aria-label="Primary">
+      <a class="arch-tab" href="./" data-en="Colonnade" data-zh="光影柱廊">Colonnade</a>
+      <a class="arch-tab" href="./guide.html" aria-current="page" data-en="Guide" data-zh="四阶指南">Guide</a>
+      <a class="arch-tab" href="./api.html" data-en="API" data-zh="接口索引">API</a>
+    </nav>
+    <div class="tools">
+      <button class="tool" id="palette-trigger" type="button" aria-expanded="false" aria-controls="palette">
+        <svg viewBox="0 0 18 18" aria-hidden="true"><path d="M3 15V9a6 6 0 0 1 12 0v6" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="8" r="2.4" fill="currentColor"/></svg>
+        <span id="theme-label">Auto</span>
+      </button>
+      <div class="palette" id="palette" hidden>
+        <p class="kicker">Light &amp; shadow</p>
+        <div class="palette-grid" role="group" aria-label="Theme">
+          <button type="button" class="palette-opt" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
+          <button type="button" class="palette-opt" data-theme-opt="light" data-en="Daylight" data-zh="晴昼">Daylight</button>
+          <button type="button" class="palette-opt" data-theme-opt="dark" data-en="Nocturne" data-zh="群青夜">Nocturne</button>
+          <button type="button" class="palette-opt" data-theme-opt="scheduled" data-en="Timed" data-zh="按时">Timed</button>
         </div>
-        <button class="bar-ctl" id="lang-toggle" type="button">中文</button>
-        <a class="bar-ctl" href="https://github.com/moonbitstack/moonnaga" aria-label="GitHub repository" title="GitHub">
-          <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
-        </a>
+        <p class="kicker">Timezone</p>
+        <select class="tz" id="tz-box" aria-label="Timezone"></select>
       </div>
+      <button class="tool tool--lang" id="lang-toggle" type="button">中文</button>
+      <a class="tool tool--gh" href="https://github.com/moonbitstack/moonnaga" aria-label="moonnaga on GitHub">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path fill="currentColor" d="M8 0C3.58 0 0 3.58 0 8a8 8 0 0 0 5.47 7.59c.4.07.55-.17.55-.38v-1.33c-2.23.48-2.7-1.07-2.7-1.07-.36-.92-.89-1.17-.89-1.17-.73-.5.06-.49.06-.49.8.06 1.23.83 1.23.83.72 1.22 1.88.87 2.34.66.07-.52.28-.87.5-1.07-1.78-.2-3.65-.89-3.65-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82a7.6 7.6 0 0 1 4 0c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48v2.2c0 .21.15.46.55.38A8 8 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></svg>
+      </a>
     </div>
-  </header>
+  </div>
+  <div class="cornice-trace" aria-hidden="true"><i></i></div>
+</header>
 
-  <main class="canvas-shell">
-    <section class="sub-poster">
-      <span class="wing-tag" style="color:var(--cadmium-light)" data-en="Compiler Pipeline Guide" data-zh="四阶编译指南">Compiler Pipeline Guide</span>
-      <h1 data-en="Parse, Lower, Validate, Emit." data-zh="解析、降级、校验、写出。">Parse, Lower, Validate, Emit.</h1>
-      <p data-en="Use moonnaga/compile for the end-to-end pipeline, or import individual stages when you only need WGSL parsing or SPIR-V emission." data-zh="既可通过 moonnaga/compile 一站调用完整四遍流水线，也可按需单独引入前端或后端子包。">Use <code>moonnaga/compile</code> for the end-to-end pipeline, or import individual stages when you only need WGSL parsing or SPIR-V emission.</p>
-    </section>
+<main class="page" id="main">
+  <div class="shaft" aria-hidden="true"></div>
 
-    <div class="arcade-columns">
-      <aside class="arcade-side">
-        <h4 data-en="Stages" data-zh="章节">Stages</h4>
-        <a href="#s-parse" data-en="1. Parse &amp; Round-Trip WGSL" data-zh="1. 解析与规范回写">1. Parse &amp; Round-Trip WGSL</a>
-        <a href="#s-spirv" data-en="2. Validate &amp; Emit SPIR-V" data-zh="2. 校验并生成 SPIR-V">2. Validate &amp; Emit SPIR-V</a>
-        <a href="#s-diag" data-en="3. Line &amp; Column Diagnostics" data-zh="3. 行列级诊断定位">3. Line &amp; Column Diagnostics</a>
-      </aside>
+  <section class="folio-head">
+    <div class="folio-art" aria-hidden="true">
+      <svg viewBox="0 0 1200 460" preserveAspectRatio="xMidYMax slice">
+        <defs>
+          <linearGradient id="folio-sky" x1="0" y1="0" x2="0.4" y2="1">
+            <stop offset="0" stop-color="#0b2559" />
+            <stop offset="0.55" stop-color="#1c4fa5" />
+            <stop offset="1" stop-color="#7fabdf" />
+          </linearGradient>
+          <radialGradient id="folio-sun" cx="0.5" cy="0.5" r="0.5">
+            <stop offset="0" stop-color="#ffe08a" stop-opacity="0.85" />
+            <stop offset="1" stop-color="#ffb424" stop-opacity="0" />
+          </radialGradient>
+        </defs>
+        <rect width="1200" height="460" fill="url(#folio-sky)" />
+        <circle cx="985" cy="180" r="230" fill="url(#folio-sun)" />
+        <circle cx="985" cy="180" r="96" fill="#ffcb53" opacity="0.82" />
+        <g fill="#102f6b" opacity="0.92">
+          <path d="M700 460V210c0-92 66-160 148-160s148 68 148 160v250h-64V210c0-56-38-100-84-100s-84 44-84 100v250Z" />
+          <path d="M1040 460V250c0-70 44-120 100-120s100 50 100 120v210h-52V250c0-40-22-70-48-70s-48 30-48 70v210Z" opacity="0.7" />
+        </g>
+        <g fill="#f2a30d" opacity="0.9">
+          <path d="M654 460V208c0-94 68-164 152-164s152 70 152 164v252h-18V208c0-82-60-146-134-146s-134 64-134 146v252Z" />
+        </g>
+        <rect y="400" width="1200" height="60" fill="#0a2352" />
+        <path d="M0 460V430h1200v30Z" fill="#06142f" opacity="0.7" />
+      </svg>
+    </div>
+    <div class="field folio-head-field">
+      <div class="folio-title">
+        <p class="kicker kicker--light">Four passes · one module</p>
+        <h1>Parse, lower, prove, write.</h1>
+        <p class="lede folio-lede">Use <code>moonnaga/compile</code> for the whole pipeline, or import one stage when you only need to read WGSL or emit a binary.</p>
+      </div>
+      <nav class="folio-toc" aria-label="Stages">
+        <a class="toc-item" href="#s-install"><span class="toc-num">00</span><span data-en="Install" data-zh="安装">Install</span></a>
+        <a class="toc-item" href="#s-parse"><span class="toc-num">01</span><span data-en="Parse and round-trip" data-zh="解析与规范回写">Parse and round-trip</span></a>
+        <a class="toc-item" href="#s-emit"><span class="toc-num">02</span><span data-en="Validate and emit" data-zh="校验并写出">Validate and emit</span></a>
+        <a class="toc-item" href="#s-diagnose"><span class="toc-num">03</span><span data-en="Read a diagnostic" data-zh="读懂诊断">Read a diagnostic</span></a>
+        <a class="toc-item" href="#s-packages"><span class="toc-num">04</span><span data-en="Pick a package" data-zh="挑一个子包">Pick a package</span></a>
+      </nav>
+    </div>
+  </section>
 
-      <div>
-        <article class="pass-panel" id="s-parse">
-          <span class="pass-num">STAGE 01</span>
-          <h2 data-en="Parsing WGSL Into Arena IR" data-zh="将 WGSL 解析为紧凑中间表示">Parsing WGSL Into Arena IR</h2>
-          <p data-en="@compile.parse reads WGSL text into a Module and @compile.write_wgsl prints canonical source back out." data-zh="@compile.parse 将 WGSL 源码解析并降级为 Module，@compile.write_wgsl 则将其还原为规范格式源码。"><code>@compile.parse</code> reads WGSL text into a <code>Module</code> and <code>@compile.write_wgsl</code> prints canonical source back out.</p>
-          <pre class="shader-code" data-nocheck>moon add moonbitstack/moonnaga</pre>
-          <pre class="shader-code" data-lang="mbt">test {
+  <article class="stage" id="s-install">
+    <div class="stage-margin"><span class="numeral">00</span></div>
+    <div class="stage-body">
+      <p class="kicker kicker--hot">Install</p>
+      <h2>Add the module.</h2>
+      <p>The library is published on mooncakes. The examples below run in a test block, so <code>moon test</code> executes them as written.</p>
+      <pre class="paint-code" data-nocheck>moon add moonbitstack/moonnaga</pre>
+      <p>Everything lives behind one import: <code>moonbitstack/moonnaga/compile</code> re-exports the four stages.</p>
+    </div>
+  </article>
+
+  <article class="stage" id="s-parse">
+    <div class="stage-margin"><span class="numeral">01</span></div>
+    <div class="stage-body">
+      <p class="kicker kicker--hot">front/wgsl</p>
+      <h2>Read WGSL, write it back.</h2>
+      <p><code>parse</code> reads WGSL text into a <code>Module</code>; <code>write_wgsl</code> prints canonical source from it. A module that goes in and comes out is still the same module, with names disambiguated and attributes laid out in one order.</p>
+      <pre class="paint-code" data-lang="mbt">test {
   let source =
     #|@compute @workgroup_size(64)
     #|fn add(@builtin(global_invocation_id) id: vec3&lt;u32&gt;) {
     #|  let i = id.x;
     #|}
   let shader = match @compile.parse(source) {
-    Ok(s) => s
-    Err(e) => abort(e.message)
+    Ok(shader) => shader
+    Err(error) => abort(error.message)
   }
   let text = @compile.write_wgsl(shader)
   assert_true(text.contains("fn add("))
 }</pre>
-        </article>
+      <p class="stage-out">The returned text contains <code>fn add(</code> and the workgroup size written out as <code>(64, 1, 1)</code>.</p>
+    </div>
+  </article>
 
-        <article class="pass-panel" id="s-spirv">
-          <span class="pass-num">STAGE 02</span>
-          <h2 data-en="Validating &amp; Emitting Binary SPIR-V 1.3" data-zh="模块校验与 SPIR-V 1.3 二进制写出">Validating &amp; Emitting Binary SPIR-V 1.3</h2>
-          <p data-en="Once @compile.validate proves the module sound, @compile.write_spirv emits little-endian SPIR-V 1.3 words beginning with magic 0x07230203." data-zh="通过 @compile.validate 证明类型与能力合法后，@compile.write_spirv 输出标准小端序 SPIR-V 1.3 字节流。">Once <code>@compile.validate</code> proves the module sound, <code>@compile.write_spirv</code> emits little-endian SPIR-V 1.3 words beginning with magic <code>0x07230203</code>.</p>
-          <pre class="shader-code" data-lang="mbt">test {
+  <article class="stage" id="s-emit">
+    <div class="stage-margin"><span class="numeral">02</span></div>
+    <div class="stage-body">
+      <p class="kicker kicker--hot">valid · back/spv</p>
+      <h2>Prove it, then write the binary.</h2>
+      <p><code>validate</code> answers with a record of what the module declared, or with the declaration and rule that failed. <code>write_spirv</code> takes that record and emits little-endian SPIR-V 1.3 words; the first four bytes are the magic number, <code>0x07230203</code>, low byte first.</p>
+      <pre class="paint-code" data-lang="mbt">test {
   let source =
     #|@compute @workgroup_size(1)
     #|fn main() { }
   let shader = match @compile.parse(source) {
-    Ok(s) => s
-    Err(_) => abort("parse error")
+    Ok(shader) => shader
+    Err(_) => abort("the shader does not parse")
   }
   let info = match @compile.validate(shader) {
-    Ok(i) => i
-    Err(_) => abort("validation error")
+    Ok(info) => info
+    Err(_) => abort("the shader does not validate")
   }
   let bytes = @compile.write_spirv(shader, info) catch {
-    _ => abort("spirv error")
+    _ => abort("the shader is not translatable")
   }
   assert_eq(bytes[0], 0x03)
   assert_eq(bytes[1], 0x02)
   assert_eq(bytes[2], 0x23)
   assert_eq(bytes[3], 0x07)
 }</pre>
-        </article>
+      <p class="stage-out">The four bytes read <code>0x03 0x02 0x23 0x07</code>: the magic number in little-endian order.</p>
+    </div>
+  </article>
 
-        <article class="pass-panel" id="s-diag">
-          <span class="pass-num">STAGE 03</span>
-          <h2 data-en="Structured Parse Errors With Coordinates" data-zh="携带精确行列号的结构化错误">Structured Parse Errors With Coordinates</h2>
-          <p data-en="Syntax and lowering refusals report the exact 1-based line and column where parsing stopped." data-zh="词法、语法与降级错误均直接给出从 1 起算的行号与列号。">Syntax and lowering refusals report the exact 1-based line and column where parsing stopped.</p>
-          <pre class="shader-code" data-lang="mbt">test {
+  <article class="stage" id="s-diagnose">
+    <div class="stage-margin"><span class="numeral">03</span></div>
+    <div class="stage-body">
+      <p class="kicker kicker--hot">span · line · column</p>
+      <h2>Read a refusal.</h2>
+      <p>A parse error carries the message, the span, and the 1-based line and column a reader would point at. Nothing half-built is returned alongside it.</p>
+      <pre class="paint-code" data-lang="mbt">test {
   let broken = "fn oops( { }"
   match @compile.parse(broken) {
-    Ok(_) => abort("expected syntax refusal")
-    Err(err) => assert_true(err.line >= 1 && err.column >= 1)
+    Ok(_) => abort("expected a syntax refusal")
+    Err(error) => assert_true(error.line >= 1 &amp;&amp; error.column >= 1)
   }
 }</pre>
-        </article>
-      </div>
+      <p class="stage-out">The refusal names the line and column of the token that stopped the parse.</p>
     </div>
+  </article>
 
-    <footer class="arcade-footer">
-      <span>moonnaga · Apache-2.0</span>
-      <div class="arcade-footer-links">
-        <a href="./" data-en="Colonnade" data-zh="光影柱廊">Colonnade</a>
-        <a href="./api.html" data-en="API Reference" data-zh="接口索引">API Reference</a>
-        <a href="https://mooncakes.io/docs/moonbitstack/moonnaga">mooncakes.io</a>
-        <a href="https://github.com/moonbitstack/moonnaga">GitHub</a>
+  <article class="stage" id="s-packages">
+    <div class="stage-margin"><span class="numeral">04</span></div>
+    <div class="stage-body">
+      <p class="kicker kicker--hot">Imports</p>
+      <h2>Pick the smallest package.</h2>
+      <p>One package per stage, so a build that only reads WGSL does not link a writer. <code>moonnaga/compile</code> is the four stages behind a single import; the pages of the <a class="inline-link" href="./api.html">API reference</a> follow the same split.</p>
+      <dl class="stage-list">
+        <div><dt>moonnaga</dt><dd>The representation, and the pass that builds it.</dd></div>
+        <div><dt>moonnaga/front/wgsl</dt><dd>Lexer, parser, lowering.</dd></div>
+        <div><dt>moonnaga/valid</dt><dd>The rules, and the capability record.</dd></div>
+        <div><dt>moonnaga/back/spv</dt><dd>The binary writer.</dd></div>
+        <div><dt>moonnaga/back/wgsl</dt><dd>The text writer.</dd></div>
+      </dl>
+    </div>
+  </article>
+
+  <footer class="colophon">
+    <div class="colophon-art" aria-hidden="true">
+      <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
+        <path d="M40 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M230 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M420 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M610 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M800 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M990 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M1180 300V190c0-34 28-62 62-62s62 28 62 62v110" />
+      </svg>
+    </div>
+    <div class="field colophon-inner">
+      <div class="colophon-mark">
+        <img src="./assets/logo.svg" alt="" width="42" height="42" />
+        <p class="colophon-name">moonnaga</p>
+        <p class="colophon-note">A WGSL front end for MoonBit. Apache-2.0.</p>
       </div>
-    </footer>
-  </main>
+      <nav class="colophon-links" aria-label="Elsewhere">
+        <a href="./">Colonnade</a>
+        <a href="./api.html">API reference</a>
+        <a href="https://mooncakes.io/docs/moonbitstack/moonnaga">mooncakes</a>
+        <a href="https://github.com/moonbitstack/moonnaga">GitHub</a>
+      </nav>
+    </div>
+  </footer>
+</main>
+
+<script type="module" src="./scripts/ink.js"></script>
 </body>
 </html>

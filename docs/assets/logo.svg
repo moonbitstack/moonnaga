@@ -1,22 +1,18 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-label="moonnaga">
-  <title>moonnaga</title>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-labelledby="naga-title">
+  <title id="naga-title">moonnaga</title>
   <defs>
-    <linearGradient id="naga-sun" x1="0" y1="0" x2="1" y2="1">
-      <stop offset="0%" stop-color="#ffd24c"/>
-      <stop offset="55%" stop-color="#f6a312"/>
-      <stop offset="100%" stop-color="#d97706"/>
+    <linearGradient id="naga-shade" x1="0" y1="1" x2="0.3" y2="0">
+      <stop offset="0" stop-color="#0d2a63"/>
+      <stop offset="0.55" stop-color="#1b4ca0"/>
+      <stop offset="1" stop-color="#2f6ccc"/>
     </linearGradient>
-    <linearGradient id="naga-cobalt" x1="0.1" y1="0" x2="0.9" y2="1">
-      <stop offset="0%" stop-color="#2b6cb0"/>
-      <stop offset="50%" stop-color="#13459c"/>
-      <stop offset="100%" stop-color="#09255e"/>
+    <linearGradient id="naga-sun" x1="0.2" y1="1" x2="0.8" y2="0">
+      <stop offset="0" stop-color="#e08a06"/>
+      <stop offset="0.62" stop-color="#f2a30d"/>
+      <stop offset="1" stop-color="#ffd058"/>
     </linearGradient>
   </defs>
-  <!-- Ultramarine cobalt shadow arch-wing sweeping upward -->
-  <path d="M20 96 C12 56 34 18 72 12 C50 24 38 48 44 74 C49 94 68 106 92 104 C74 118 40 120 20 96 Z" fill="url(#naga-cobalt)"/>
-  <!-- Blazing cadmium-gold sunlight ribbon sweeping counter-clockwise -->
-  <path d="M108 32 C116 72 94 110 56 116 C78 104 90 80 84 54 C79 34 60 22 36 24 C54 10 88 8 108 32 Z" fill="url(#naga-sun)"/>
-  <!-- Luminous central dove-spark in the sunlit colonnade aperture -->
-  <path d="M64 46 C67 56 72 61 82 64 C72 67 67 72 64 82 C61 72 56 67 46 64 C56 61 61 56 64 46 Z" fill="#13459c"/>
-  <circle cx="64" cy="64" r="5" fill="#f6a312"/>
+  <path d="M11.5 59.5C11.5 30 17.5 8.5 31.5 8.5c13.5 0 19 21.5 19 51" fill="none" stroke="url(#naga-shade)" stroke-width="8.6" stroke-linecap="round"/>
+  <path d="M26 56.5c0-12.5 3-20.5 9.2-21.5 6.2 1 9.3 9 9.3 21.5" fill="none" stroke="url(#naga-sun)" stroke-width="6" stroke-linecap="round"/>
+  <circle cx="36.2" cy="23.2" r="2.9" fill="#fbf3e2"/>
 </svg>
