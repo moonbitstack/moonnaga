@@ -75,7 +75,7 @@ html[data-resolved-theme="dark"] .folio-art svg {
   max-width: 1680px;
   margin-inline: auto;
   padding-inline: clamp(1.15rem, 6vw, 7rem);
-  border-bottom: 1px solid color-mix(in srgb, var(--u-700) 16%, transparent);
+  border-bottom: 1px solid var(--hair);
 }
 
 .toc-item {
@@ -87,7 +87,7 @@ html[data-resolved-theme="dark"] .folio-art svg {
   font-size: 0.72rem;
   letter-spacing: 0.05em;
   color: var(--ink-soft);
-  border-right: 1px solid color-mix(in srgb, var(--u-700) 12%, transparent);
+  border-right: 1px solid var(--hair-soft);
   transition: color 140ms linear, background-color 140ms linear;
 }
 
@@ -107,7 +107,7 @@ html[data-resolved-theme="dark"] .toc-item:hover {
 .toc-num {
   font-family: var(--mono);
   font-size: 0.64rem;
-  color: var(--c-700);
+  color: var(--c-800);
   min-width: 1.6em;
 }
 
@@ -171,7 +171,7 @@ html[data-resolved-theme="dark"] .toc-num {
 
 .stage-out {
   font-size: 0.92rem;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   padding-left: 1rem;
   position: relative;
 }
@@ -207,7 +207,7 @@ html[data-resolved-theme="dark"] .inline-link {
   grid-template-columns: minmax(0, 210px) minmax(0, 1fr);
   gap: 1rem;
   padding: 0.6rem 0;
-  border-bottom: 1px solid color-mix(in srgb, var(--u-700) 14%, transparent);
+  border-bottom: 1px solid var(--hair-soft);
 }
 
 .stage-list dt {
@@ -330,7 +330,7 @@ html[data-resolved-theme="dark"] .spec-index a.is-current {
   background-color: var(--u-800);
   background-image: var(--streaks);
   background-blend-mode: soft-light;
-  color: var(--p-050);
+  color: var(--on-paint);
   clip-path: polygon(0 8%, 96% 0, 100% 82%, 88% 100%, 2% 96%);
 }
 
@@ -359,7 +359,7 @@ html[data-resolved-theme="dark"] .spec-index a.is-current {
 
 .spec {
   padding: 0.5rem 0 0.58rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--u-700) 11%, transparent);
+  border-bottom: 1px solid var(--hair-soft);
 }
 
 .spec-sig {

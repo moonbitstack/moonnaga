@@ -113,7 +113,7 @@ html[data-resolved-theme="dark"] .brand-mark {
 }
 
 html[data-resolved-theme="dark"] .arch-tab {
-  color: color-mix(in srgb, var(--p-100) 74%, var(--u-300));
+  color: color-mix(in srgb, var(--on-paint) 74%, var(--u-300));
 }
 
 html[data-resolved-theme="dark"] .arch-tab:hover,
@@ -189,7 +189,7 @@ html[data-resolved-theme="dark"] .arch-tab[aria-current="page"] {
 
 html[data-resolved-theme="dark"] .palette {
   background-color: #0a1b3f;
-  color: var(--p-100);
+  color: var(--on-paint);
   box-shadow: 12px 14px 0 -2px #000;
 }
 
@@ -205,12 +205,12 @@ html[data-resolved-theme="dark"] .palette {
   font-size: 0.6875rem;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  padding: 0.42rem 0.3rem;
+  padding: 0.44rem 0.3rem 0.46rem;
   background: transparent;
   border: 0;
   color: var(--ink-soft);
   cursor: pointer;
-  clip-path: url(#arch-tab);
+  clip-path: var(--cut-daub);
   position: relative;
 }
 
@@ -220,7 +220,7 @@ html[data-resolved-theme="dark"] .palette {
 }
 
 html[data-resolved-theme="dark"] .palette-opt {
-  color: var(--p-200);
+  color: var(--on-paint-dim);
 }
 
 .tz {
@@ -295,7 +295,7 @@ html[data-resolved-theme="dark"] .painting {
 .colonnade-field {
   grid-template-rows: 1fr auto;
   align-items: end;
-  padding-block: clamp(2.4rem, 7vh, 5rem) clamp(5rem, 9vh, 7rem);
+  padding-block: clamp(2.4rem, 7vh, 5rem) clamp(6.4rem, 11vh, 8.6rem);
   z-index: 1;
 }
 
@@ -303,7 +303,7 @@ html[data-resolved-theme="dark"] .painting {
   position: absolute;
   left: 0.35rem;
   top: clamp(1.6rem, 5vh, 3rem);
-  color: color-mix(in srgb, var(--p-100) 52%, var(--u-300));
+  color: var(--on-paint-faint);
   letter-spacing: 0.34em;
 }
 
@@ -371,11 +371,12 @@ html[data-resolved-theme="dark"] .painting {
   font-size: 0.66rem;
   letter-spacing: 0.14em;
   text-transform: uppercase;
-  padding: 0.34rem 0.6rem 0.36rem;
+  padding: 0.36rem 0.68rem 0.38rem;
   background: var(--u-900);
   color: var(--c-200);
   border: 0;
   cursor: pointer;
+  clip-path: var(--cut-daub);
 }
 
 .install-copy:hover {
@@ -435,13 +436,78 @@ html[data-resolved-theme="dark"] .painting {
   color: var(--on-paint-hot);
 }
 
+/* ---------- the catalogue rail ---------- */
+
+.movements {
+  position: fixed;
+  left: clamp(0.55rem, 1.3vw, 1.25rem);
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 40;
+  display: grid;
+  gap: 0.62rem;
+  padding: 0.2rem 0;
+  transition: color 240ms linear;
+}
+
+.movement {
+  display: flex;
+  align-items: center;
+  gap: 0.45rem;
+  font-family: var(--serif);
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  padding: 0.1rem 0;
+}
+
+/* the dash grows out of the rail as a movement comes level with the eye */
+.movement::before {
+  content: "";
+  width: 0.7rem;
+  height: 1px;
+  background: currentColor;
+  transform: scaleX(0.35);
+  transform-origin: left;
+  transition: transform 220ms var(--ease-paint), width 220ms var(--ease-paint);
+  opacity: 0.6;
+}
+
+.movement:hover::before,
+.movement.is-here::before {
+  transform: scaleX(1);
+  width: 1.5rem;
+  opacity: 1;
+}
+
+.movements[data-tone="dark"] .movement {
+  color: color-mix(in srgb, var(--on-paint) 54%, transparent);
+}
+
+.movements[data-tone="dark"] .movement.is-here {
+  color: var(--c-300);
+}
+
+.movements[data-tone="light"] .movement {
+  color: color-mix(in srgb, var(--ink) 42%, transparent);
+}
+
+.movements[data-tone="light"] .movement.is-here {
+  color: var(--c-800);
+}
+
+@media (width <= 1000px) {
+  .movements {
+    display: none;
+  }
+}
+
 /* ---------- movement II: the atelier ---------- */
 
 .atelier {
   position: relative;
   z-index: 2;
   margin-top: -4.5rem;
-  padding-block: 0 clamp(3.5rem, 7vw, 6rem);
+  padding-block: 0 clamp(5.2rem, 9vw, 7.5rem);
 }
 
 /* the studio wall is a warm sheet laid over the bottom of the painting, torn at the edge */
@@ -495,11 +561,12 @@ html[data-resolved-theme="dark"] .atelier::before {
 }
 
 .presets {
-  grid-column: 1 / -1;
+  grid-column: 1 / span 6;
+  margin-bottom: 0.4rem;
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  justify-content: flex-end;
+  justify-content: flex-start;
   align-items: center;
 }
 
@@ -513,7 +580,7 @@ html[data-resolved-theme="dark"] .atelier::before {
   background: color-mix(in srgb, var(--c-200) 42%, transparent);
   border: 0;
   cursor: pointer;
-  clip-path: polygon(4% 10%, 96% 0, 100% 86%, 70% 100%, 3% 94%);
+  clip-path: var(--cut-daub);
 }
 
 .preset:hover {
@@ -529,6 +596,21 @@ html[data-resolved-theme="dark"] .atelier::before {
   font-weight: 600;
 }
 
+html[data-resolved-theme="dark"] .preset {
+  background: color-mix(in srgb, var(--u-600) 52%, transparent);
+  color: var(--on-paint-dim);
+}
+
+html[data-resolved-theme="dark"] .preset:hover {
+  background: color-mix(in srgb, var(--c-300) 82%, transparent);
+  color: var(--u-900);
+}
+
+html[data-resolved-theme="dark"] .preset.is-on {
+  background-color: var(--c-500);
+  color: var(--u-900);
+}
+
 .arches-stage {
   grid-column: 1 / -1;
   display: grid;
@@ -542,8 +624,23 @@ html[data-resolved-theme="dark"] .atelier::before {
 }
 
 .arch--source {
-  margin-top: -3.2rem;
+  margin-top: -0.9rem;
   --rim-colour: var(--c-600);
+}
+
+/* whatever stands in the lit window is printed on paper, in either theme */
+.arch--source .kicker,
+.arch--source .kicker--hot {
+  color: var(--on-lit-hot);
+}
+
+.arch--source .arch-rail {
+  color: var(--on-lit-faint);
+  border-top-color: color-mix(in srgb, var(--c-600) 30%, transparent);
+}
+
+.arch--source .stage-badge {
+  color: color-mix(in srgb, var(--u-900) 92%, var(--c-700));
 }
 
 .arch-body {
@@ -678,14 +775,17 @@ html[data-resolved-theme="dark"] .atelier::before {
   font-size: 0.6rem;
   letter-spacing: 0.36em;
   text-transform: uppercase;
-  background: var(--p-100);
-  padding: 0.55rem 0.24rem;
+  background: var(--p-050);
+  color: var(--ink-soft);
+  padding: 0.55rem 0.28rem;
   position: relative;
   z-index: 1;
+  clip-path: polygon(12% 0, 100% 2%, 92% 100%, 0 97%);
 }
 
 html[data-resolved-theme="dark"] .keystone-text {
-  background: var(--canvas);
+  background: #0a1b3f;
+  color: var(--on-paint-dim);
 }
 
 .atelier-note {
@@ -693,7 +793,7 @@ html[data-resolved-theme="dark"] .keystone-text {
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.04em;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   margin: 0.6rem 0 0;
   display: flex;
   flex-wrap: wrap;
@@ -705,10 +805,25 @@ html[data-resolved-theme="dark"] .keystone-text {
 
 .passes {
   position: relative;
-  margin-top: -3.5rem;
-  padding-block: clamp(6rem, 10vw, 9rem) clamp(4rem, 7vw, 6rem);
-  color: var(--p-100);
+  margin-top: -2.4rem;
+  padding-block: clamp(5.4rem, 9vw, 8rem) 0;
+  color: var(--on-paint-dim);
   z-index: 3;
+}
+
+/* the stylobate the niches stand on: lit at its edge, in shade under it */
+.passes::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: clamp(2.6rem, 3.6vw, 3.4rem);
+  background-color: #14397c;
+  background-image: var(--streaks), linear-gradient(180deg, #2b64b4 0%, #14397c 38%, #071a3e 100%);
+  background-blend-mode: soft-light, normal;
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--c-300) 52%, transparent);
+  z-index: -1;
 }
 
 /* the second movement turns the page over: a cold wall, cut across the warm one */
@@ -729,7 +844,7 @@ html[data-resolved-theme="dark"] .passes::before {
 }
 
 .passes .movement-head h2 {
-  color: var(--p-050);
+  color: var(--on-paint);
 }
 
 .passes .kicker {
@@ -742,12 +857,12 @@ html[data-resolved-theme="dark"] .passes::before {
   padding: 0;
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  align-items: start;
+  align-items: stretch;
 }
 
 .bay {
   position: relative;
-  padding: clamp(5.4rem, 8vw, 6.4rem) clamp(1.1rem, 2.4vw, 2.1rem) clamp(1.6rem, 3vw, 2.4rem);
+  padding: clamp(5.4rem, 8vw, 6.4rem) clamp(1.1rem, 2.4vw, 2.1rem) clamp(5rem, 7vw, 6.6rem);
   min-height: clamp(340px, 32vw, 420px);
 }
 
@@ -761,8 +876,8 @@ html[data-resolved-theme="dark"] .passes::before {
   background-color: var(--u-700);
   background-image:
     var(--grain),
-    radial-gradient(96% 34% at 50% -6%, color-mix(in srgb, var(--c-400) 58%, transparent) 0%, transparent 72%),
-    linear-gradient(180deg, #23599f 0%, #174690 30%, #0a2352 74%, #061531 100%);
+    radial-gradient(96% 30% at 50% -8%, color-mix(in srgb, var(--c-400) 46%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, #0b2352 0%, #10386f 34%, #1d5099 72%, #2f6ab6 100%);
   background-blend-mode: overlay, screen, normal;
 }
 
@@ -780,36 +895,36 @@ html[data-resolved-theme="dark"] .passes::before {
 .bay--2::before {
   background-image:
     var(--grain),
-    radial-gradient(88% 30% at 44% -4%, color-mix(in srgb, var(--c-300) 54%, transparent) 0%, transparent 70%),
-    linear-gradient(182deg, #2a63ad 0%, #1a4d9a 32%, #0b2658 76%, #061531 100%);
+    radial-gradient(88% 28% at 44% -6%, color-mix(in srgb, var(--c-300) 42%, transparent) 0%, transparent 68%),
+    linear-gradient(182deg, #0c2658 0%, #11396f 32%, #1d5096 74%, #336fb8 100%);
 }
 
 .bay--3::before {
   background-image:
     var(--grain),
-    radial-gradient(100% 36% at 54% -8%, color-mix(in srgb, var(--c-500) 56%, transparent) 0%, transparent 74%),
-    linear-gradient(178deg, #1f5499 0%, #16428a 28%, #092050 72%, #05122c 100%);
+    radial-gradient(100% 32% at 54% -10%, color-mix(in srgb, var(--c-500) 44%, transparent) 0%, transparent 72%),
+    linear-gradient(178deg, #0a2050 0%, #103468 28%, #1c4d92 72%, #2d68b2 100%);
 }
 
 .bay--4::before {
   background-image:
     var(--grain),
-    radial-gradient(92% 32% at 50% -4%, color-mix(in srgb, var(--c-400) 50%, transparent) 0%, transparent 70%),
-    linear-gradient(180deg, #2760ad 0%, #184691 30%, #0a2352 74%, #05122c 100%);
+    radial-gradient(92% 30% at 50% -6%, color-mix(in srgb, var(--c-400) 40%, transparent) 0%, transparent 68%),
+    linear-gradient(180deg, #0b2455 0%, #11396f 30%, #1d5096 74%, #326eb6 100%);
 }
 
 .bay h3 {
   font-size: clamp(1.28rem, 1.9vw, 1.62rem);
   letter-spacing: -0.01em;
   margin: 0 0 0.6rem;
-  color: var(--p-050);
+  color: var(--on-paint);
   position: relative;
 }
 
 .bay p {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: color-mix(in srgb, var(--p-100) 74%, var(--u-300));
+  color: color-mix(in srgb, var(--on-paint) 78%, var(--u-300));
   margin: 0;
   position: relative;
 }
@@ -817,6 +932,10 @@ html[data-resolved-theme="dark"] .passes::before {
 .bay p code {
   background: color-mix(in srgb, var(--c-500) 26%, transparent);
   color: var(--c-200);
+}
+
+.bay::before {
+  background-position: 0 0, 0 0, 0 0, 0 calc(100% - 7px);
 }
 
 .bay-stamp {
@@ -837,8 +956,9 @@ html[data-resolved-theme="dark"] .passes::before {
 
 .ledger-band {
   position: relative;
-  margin-top: -3rem;
-  padding-block: clamp(5.5rem, 9vw, 8rem) clamp(3rem, 6vw, 5rem);
+  /* the gold pours over the step, so its torn edge bites the wall and never the page */
+  margin-top: -0.95rem;
+  padding-block: clamp(5.2rem, 8vw, 7rem) clamp(3rem, 6vw, 5rem);
   background-color: #eda40f;
   background-image:
     var(--streaks),
@@ -846,7 +966,7 @@ html[data-resolved-theme="dark"] .passes::before {
     linear-gradient(172deg, #ffc94f 0%, #f2a30d 44%, #d98706 100%);
   background-blend-mode: soft-light, overlay, normal;
   color: #2b1a03;
-  clip-path: polygon(0 2.6%, 28% 0, 64% 1.4%, 100% 0, 99.6% 99%, 52% 100%, 0 98.4%);
+  clip-path: polygon(0.00% 5.20px,1.39% 3.31px,2.78% 2.49px,4.17% 11.91px,5.56% 7.68px,6.94% 9.10px,8.33% 7.37px,9.72% 5.23px,11.11% 9.62px,12.50% 7.66px,13.89% 10.24px,15.28% 8.74px,16.67% 10.98px,18.06% 5.94px,19.44% 2.35px,20.83% 2.29px,22.22% 9.51px,23.61% 2.51px,25.00% 8.65px,26.39% 8.22px,27.78% 1.15px,29.17% 10.28px,30.56% 0.82px,31.94% 11.32px,33.33% 11.00px,34.72% 3.12px,36.11% 9.55px,37.50% 9.63px,38.89% 1.98px,40.28% 8.84px,41.67% 1.96px,43.06% 11.91px,44.44% 9.08px,45.83% 12.75px,47.22% 1.07px,48.61% 4.40px,50.00% 8.21px,51.39% 8.06px,52.78% 2.69px,54.17% 11.59px,55.56% 11.07px,56.94% 4.20px,58.33% 2.24px,59.72% 8.81px,61.11% 5.53px,62.50% 8.76px,63.89% 6.62px,65.28% 5.37px,66.67% 0.67px,68.06% 2.10px,69.44% 6.18px,70.83% 9.58px,72.22% 5.76px,73.61% 9.78px,75.00% 7.20px,76.39% 11.49px,77.78% 8.65px,79.17% 4.46px,80.56% 2.15px,81.94% 1.23px,83.33% 0.90px,84.72% 11.27px,86.11% 11.42px,87.50% 9.87px,88.89% 1.78px,90.28% 8.72px,91.67% 2.01px,93.06% 11.60px,94.44% 8.66px,95.83% 9.85px,97.22% 8.07px,98.61% 5.67px,100.00% 11.09px, 100% 100%, 0 100%);
   z-index: 2;
 }
 
@@ -1260,11 +1380,11 @@ html[data-resolved-theme="dark"] .passes::before {
   font-size: 0.6rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--ink-faint);
+  color: var(--ink-soft);
   border-top: 1px solid color-mix(in srgb, var(--c-600) 30%, transparent);
 }
 
 .arch-rail--cold {
-  color: color-mix(in srgb, var(--p-100) 42%, var(--u-300));
+  color: color-mix(in srgb, var(--on-paint) 52%, var(--u-300));
   border-top-color: color-mix(in srgb, var(--c-400) 26%, transparent);
 }

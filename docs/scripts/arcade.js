@@ -206,6 +206,34 @@
       });
     });
 
+    /* the catalogue rail: which movement is level with the eye, and how dark the wall is there */
+    const rail = document.querySelector(".movements");
+    if (rail && "IntersectionObserver" in window) {
+      const links = [...rail.querySelectorAll(".movement")];
+      const sections = links
+        .map((link) => document.querySelector(link.getAttribute("href")))
+        .filter(Boolean);
+      const seen = new Map();
+      const watcher = new IntersectionObserver(
+        (entries) => {
+          for (const entry of entries) seen.set(entry.target.id, entry.isIntersecting ? entry.intersectionRatio : 0);
+          let best = null;
+          let ratio = 0;
+          for (const section of sections) {
+            const value = seen.get(section.id) || 0;
+            if (value > ratio) { ratio = value; best = section; }
+          }
+          if (!best) return;
+          rail.dataset.tone = best.dataset.tone || "dark";
+          for (const link of links) {
+            link.classList.toggle("is-here", link.getAttribute("href") === "#" + best.id);
+          }
+        },
+        { rootMargin: "-45% 0px -45% 0px", threshold: [0, 0.01, 0.25, 0.6, 1] }
+      );
+      sections.forEach((section) => watcher.observe(section));
+    }
+
     applyLang(initialLang, false);
     applyTheme(initialMode, false);
     paintScroll();

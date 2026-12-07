@@ -16,6 +16,7 @@
   --u-100: #d3e0f7;
 
   /* Cadmium, the lit side */
+  --c-800: #8a5102;
   --c-700: #b46905;
   --c-600: #dd8a06;
   --c-500: #f2a30d;
@@ -33,7 +34,7 @@
 
   --ink: #101d3a;
   --ink-soft: #3b4d72;
-  --ink-faint: #6d7c98;
+  --ink-faint: #5b6a84;
 
   /* Semantic */
   --canvas: var(--p-100);
@@ -46,6 +47,11 @@
   --text-dim: var(--ink-soft);
   --text-on-cold: var(--p-100);
   --rim: color-mix(in srgb, var(--u-800) 30%, transparent);
+
+  /* the lit window is paper in both themes, so its ink never follows the theme */
+  --on-lit-ink: #3b4d72;
+  --on-lit-hot: #8a5102;
+  --on-lit-faint: #5b6a84;
 
   /* text that stands on a painting stays light in both themes */
   --on-paint: #fbf3e2;
@@ -68,6 +74,13 @@
   --grain: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='220' height='220' filter='url(%23g)' opacity='0.5'/%3E%3C/svg%3E");
 
   --ease-paint: cubic-bezier(0.22, 0.61, 0.24, 1);
+
+  /* one cut for every small painted control, so buttons read as one family */
+  --cut-daub: polygon(2% 6%, 97% 0, 100% 88%, 74% 100%, 3% 94%);
+
+  /* two weights of rule on paper */
+  --hair: color-mix(in srgb, var(--u-700) 18%, transparent);
+  --hair-soft: color-mix(in srgb, var(--u-700) 10%, transparent);
 }
 
 html[data-resolved-theme="dark"] {
@@ -83,6 +96,8 @@ html[data-resolved-theme="dark"] {
   --ink-soft: #b7c6e0;
   --ink-faint: #7c8db0;
   --rim: color-mix(in srgb, var(--c-400) 26%, transparent);
+  --hair: color-mix(in srgb, var(--c-300) 16%, transparent);
+  --hair-soft: color-mix(in srgb, var(--c-300) 9%, transparent);
   --p-050: #0a1b3d;
   --p-100: #081638;
   --p-200: #0c1f47;

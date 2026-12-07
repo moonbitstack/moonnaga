@@ -72,7 +72,15 @@
   <div class="shaft" aria-hidden="true"></div>
 
   <!-- Movement I — the colonnade. Everything below the cornice is one painting. -->
-  <section class="colonnade" id="colonnade">
+  <nav class="movements" aria-label="Movements of the painting" data-tone="dark">
+    <a class="movement" href="#colonnade" title="I · Where the light comes in">I</a>
+    <a class="movement" href="#atelier" title="II · Two arches, one beam">II</a>
+    <a class="movement" href="#passes" title="III · Every shader walks the same arcade">III</a>
+    <a class="movement" href="#packages" title="IV · One package per stage">IV</a>
+    <a class="movement" href="#colophon" title="V · Colophon">V</a>
+  </nav>
+
+  <section class="colonnade" id="colonnade" data-tone="dark">
     <div class="colonnade-art" aria-hidden="true">
       <svg class="painting" viewBox="0 0 1600 980" preserveAspectRatio="xMidYMid slice">
         <defs>
@@ -214,8 +222,6 @@
     </div>
 
     <div class="field colonnade-field">
-      <p class="margin-note colonnade-caption" data-en="Movement I · Ultramarine &amp; cadmium" data-zh="第一乐章 · 群青与镉黄">Movement I · Ultramarine &amp; cadmium</p>
-
       <div class="hero">
         <p class="kicker kicker--light">
           <span data-en="WGSL front end · pure MoonBit" data-zh="WGSL 前端 · 纯 MoonBit">WGSL front end · pure MoonBit</span>
@@ -259,7 +265,7 @@
   </section>
 
   <!-- Movement II — the atelier: the compiler, running in the two arches. -->
-  <section class="atelier" id="atelier">
+  <section class="atelier" id="atelier" data-tone="light">
     <div class="field">
       <div class="movement-head">
         <p class="kicker kicker--hot" data-en="Live in the browser · the same compiler" data-zh="浏览器内实编 · 同一个编译器">Live in the browser · the same compiler</p>
@@ -321,7 +327,7 @@
   </section>
 
   <!-- Movement III — four bays, four passes. -->
-  <section class="passes" id="passes">
+  <section class="passes" id="passes" data-tone="dark">
     <div class="field">
       <div class="movement-head movement-head--left">
         <p class="kicker">The four passes</p>
@@ -358,7 +364,7 @@
   </section>
 
   <!-- Movement IV — the ledger of packages. -->
-  <section class="ledger-band" id="packages">
+  <section class="ledger-band" id="packages" data-tone="light">
     <div class="field">
       <div class="movement-head movement-head--left">
         <p class="kicker">What you import</p>
@@ -402,7 +408,7 @@
     </div>
   </section>
 
-  <footer class="colophon">
+  <footer class="colophon" id="colophon" data-tone="dark">
     <div class="colophon-art" aria-hidden="true">
       <svg viewBox="0 0 1200 300" preserveAspectRatio="none">
         <path d="M40 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M230 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M420 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M610 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M800 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M990 300V190c0-34 28-62 62-62s62 28 62 62v110" /><path d="M1180 300V190c0-34 28-62 62-62s62 28 62 62v110" />

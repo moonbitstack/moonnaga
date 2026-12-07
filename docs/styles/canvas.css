@@ -22,12 +22,12 @@
 .shaft {
   position: fixed;
   inset: -12% -6% -12% auto;
-  width: min(78vw, 1100px);
-  transform: rotate(-17deg);
+  width: min(54vw, 780px);
+  transform: rotate(-15deg);
   background:
     linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--c-400) 15%, transparent) 34%, color-mix(in srgb, var(--p-100) 26%, transparent) 52%, transparent 88%);
-  filter: blur(46px);
-  opacity: 0.55;
+  filter: blur(52px);
+  opacity: 0.34;
   pointer-events: none;
   z-index: 0;
 }
@@ -35,7 +35,7 @@
 html[data-resolved-theme="dark"] .shaft {
   background:
     linear-gradient(90deg, transparent 0%, color-mix(in srgb, var(--c-500) 19%, transparent) 36%, color-mix(in srgb, var(--u-300) 12%, transparent) 54%, transparent 90%);
-  opacity: 0.42;
+  opacity: 0.2;
 }
 
 /* A twelve-column ground with a hanging left margin for captions and numerals. */
@@ -80,7 +80,8 @@ html[data-resolved-theme="dark"] .shaft {
 }
 
 html[data-resolved-theme="dark"] .arch-ground--lit {
-  --arch-fill: #f7ecd2;
+  --arch-fill: #efe0c2;
+  background-image: var(--streaks), var(--grain), radial-gradient(120% 70% at 50% 8%, #fbf1da 0%, transparent 62%);
 }
 
 .arch-ground--deep {
@@ -215,11 +216,11 @@ html[data-resolved-theme="dark"] .sheet {
 }
 
 .kicker--light {
-  color: color-mix(in srgb, var(--p-100) 72%, var(--u-300));
+  color: var(--on-paint-dim);
 }
 
 .kicker--hot {
-  color: color-mix(in srgb, var(--c-600) 88%, var(--u-900));
+  color: var(--c-800);
 }
 
 html[data-resolved-theme="dark"] .kicker--hot {
@@ -299,7 +300,7 @@ html[data-resolved-theme="dark"] p code {
   border: 0;
   padding: 0.62rem 1.05rem 0.64rem;
   cursor: pointer;
-  clip-path: polygon(2% 6%, 97% 0, 100% 88%, 74% 100%, 3% 94%);
+  clip-path: var(--cut-daub);
   transition: transform 160ms var(--ease-paint), background-color 160ms linear;
 }
 
@@ -310,7 +311,7 @@ html[data-resolved-theme="dark"] p code {
 
 .daub--cold {
   background-color: var(--u-700);
-  color: var(--p-100);
+  color: var(--on-paint);
 }
 
 .daub--cold:hover {
@@ -319,6 +320,7 @@ html[data-resolved-theme="dark"] p code {
 
 .daub--quiet {
   background-color: transparent;
+  clip-path: none;
   color: inherit;
   clip-path: none;
   padding: 0.35rem 0;
@@ -421,7 +423,7 @@ html[data-resolved-theme="dark"] .paint-code {
 
 .hairline {
   height: 1px;
-  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--u-700) 30%, transparent) 12%, color-mix(in srgb, var(--u-700) 30%, transparent) 88%, transparent);
+  background: linear-gradient(90deg, transparent, var(--hair) 12%, var(--hair) 88%, transparent);
   border: 0;
   margin: 0;
 }
