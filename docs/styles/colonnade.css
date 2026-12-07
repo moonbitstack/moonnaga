@@ -520,8 +520,10 @@ html[data-resolved-theme="dark"] .painting {
   background-color: #f6e6c8;
   background-image:
     var(--grain),
+    repeating-linear-gradient(180deg, rgb(122 82 24 / 0.05) 0 1px, transparent 1px 108px),
+    radial-gradient(120% 82% at 6% -12%, #ffe9bd 0%, transparent 56%),
     linear-gradient(176deg, #ffedc4 0%, #f6e4c2 34%, #eedcb8 72%, #e6d0a8 100%);
-  background-blend-mode: multiply, normal;
+  background-blend-mode: multiply, normal, normal, normal;
   clip-path: polygon(0.00% 4.29px,1.11% 5.21px,2.22% 8.35px,3.33% 4.40px,4.44% 4.77px,5.56% 5.45px,6.67% 1.99px,7.78% 4.80px,8.89% 5.82px,10.00% 7.22px,11.11% 1.21px,12.22% 3.01px,13.33% 1.18px,14.44% 7.36px,15.56% 6.36px,16.67% 0.76px,17.78% 8.85px,18.89% 8.70px,20.00% 6.02px,21.11% 5.69px,22.22% 1.75px,23.33% 0.53px,24.44% 4.94px,25.56% 0.91px,26.67% 2.04px,27.78% 2.48px,28.89% 0.66px,30.00% 4.39px,31.11% 4.19px,32.22% 7.64px,33.33% 4.86px,34.44% 5.91px,35.56% 4.70px,36.67% 6.10px,37.78% 4.33px,38.89% 2.79px,40.00% 8.98px,41.11% 8.96px,42.22% 7.63px,43.33% 6.49px,44.44% 3.11px,45.56% 2.38px,46.67% 2.89px,47.78% 1.00px,48.89% 6.99px,50.00% 3.84px,51.11% 7.68px,52.22% 3.72px,53.33% 8.64px,54.44% 7.69px,55.56% 0.40px,56.67% 2.20px,57.78% 8.23px,58.89% 4.44px,60.00% 8.83px,61.11% 3.82px,62.22% 1.03px,63.33% 5.81px,64.44% 7.10px,65.56% 2.72px,66.67% 1.15px,67.78% 3.26px,68.89% 8.69px,70.00% 6.92px,71.11% 1.41px,72.22% 2.52px,73.33% 1.27px,74.44% 0.92px,75.56% 7.25px,76.67% 1.93px,77.78% 5.21px,78.89% 4.25px,80.00% 2.04px,81.11% 6.69px,82.22% 1.53px,83.33% 5.94px,84.44% 1.40px,85.56% 4.02px,86.67% 2.23px,87.78% 2.72px,88.89% 8.75px,90.00% 7.31px,91.11% 3.02px,92.22% 8.01px,93.33% 2.21px,94.44% 3.79px,95.56% 7.75px,96.67% 5.92px,97.78% 1.26px,98.89% 8.91px,100.00% 2.23px, 100% 100%, 0 100%);
 }
 
@@ -694,6 +696,10 @@ html[data-resolved-theme="dark"] .preset.is-on {
   line-height: 1.66;
   tab-size: 2;
   caret-color: var(--c-600);
+  /* the ruled paper a shader is written on, and the register the words land in */
+  background-image: linear-gradient(180deg, transparent calc(100% - 1px), color-mix(in srgb, var(--u-600) 8%, transparent) 0);
+  background-size: 100% 1.2865rem;
+  background-position: 0 0.28rem;
 }
 
 .editor {
@@ -834,8 +840,10 @@ html[data-resolved-theme="dark"] .keystone-text {
   inset: 0;
   z-index: -1;
   background-color: var(--u-800);
-  background-image: var(--streaks), var(--grain), linear-gradient(180deg, #123a7d 0%, #0a2352 42%, #061531 100%);
-  background-blend-mode: soft-light, overlay, normal;
+  background-image:
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 124px),
+    var(--streaks), var(--grain), linear-gradient(180deg, #123a7d 0%, #0a2352 42%, #061531 100%);
+  background-blend-mode: overlay, soft-light, overlay, normal;
   clip-path: polygon(0.00% 8.35px,1.14% 8.56px,2.27% 8.07px,3.41% 1.12px,4.55% 5.49px,5.68% 4.04px,6.82% 4.96px,7.95% 1.52px,9.09% 2.05px,10.23% 4.22px,11.36% 2.30px,12.50% 4.31px,13.64% 0.61px,14.77% 1.14px,15.91% 6.51px,17.05% 4.02px,18.18% 4.81px,19.32% 6.71px,20.45% 3.49px,21.59% 0.89px,22.73% 7.13px,23.86% 5.47px,25.00% 6.06px,26.14% 5.74px,27.27% 8.75px,28.41% 3.52px,29.55% 6.93px,30.68% 3.57px,31.82% 5.32px,32.95% 6.08px,34.09% 3.10px,35.23% 1.14px,36.36% 4.48px,37.50% 6.57px,38.64% 5.48px,39.77% 4.25px,40.91% 5.92px,42.05% 1.97px,43.18% 1.94px,44.32% 3.18px,45.45% 7.42px,46.59% 2.08px,47.73% 1.38px,48.86% 1.25px,50.00% 0.73px,51.14% 2.77px,52.27% 5.33px,53.41% 7.46px,54.55% 3.24px,55.68% 3.58px,56.82% 2.88px,57.95% 3.02px,59.09% 7.09px,60.23% 5.12px,61.36% 2.62px,62.50% 1.32px,63.64% 7.14px,64.77% 6.48px,65.91% 7.53px,67.05% 2.45px,68.18% 5.09px,69.32% 8.30px,70.45% 5.50px,71.59% 8.53px,72.73% 1.84px,73.86% 8.79px,75.00% 0.88px,76.14% 3.98px,77.27% 0.60px,78.41% 7.36px,79.55% 6.31px,80.68% 8.77px,81.82% 7.32px,82.95% 8.56px,84.09% 5.03px,85.23% 8.90px,86.36% 6.84px,87.50% 3.38px,88.64% 8.78px,89.77% 3.64px,90.91% 2.06px,92.05% 1.05px,93.18% 4.41px,94.32% 2.09px,95.45% 8.43px,96.59% 8.57px,97.73% 2.26px,98.86% 1.29px,100.00% 4.95px, 100% 100%, 0 100%);
 }
 
@@ -863,7 +871,7 @@ html[data-resolved-theme="dark"] .passes::before {
 
 .bay {
   position: relative;
-  padding: clamp(5.4rem, 8vw, 6.4rem) clamp(1.1rem, 2.4vw, 2.1rem) clamp(5rem, 7vw, 6.6rem);
+  padding: clamp(6rem, 8.4vw, 7rem) clamp(1.1rem, 2.4vw, 2.1rem) clamp(5rem, 7vw, 6.6rem);
   min-height: clamp(340px, 32vw, 420px);
 }
 
@@ -1057,9 +1065,14 @@ html[data-resolved-theme="dark"] .passes::before {
 
 .colophon-art {
   position: absolute;
-  inset: 0;
+  inset: auto 0 0 0;
+  height: clamp(104px, 12vw, 140px);
   color: var(--c-400);
   pointer-events: none;
+  opacity: 0.34;
+  /* the arcade fades in from the left, so the mark and the word stand on plain ground */
+  -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+  mask-image: linear-gradient(90deg, transparent 0, #000 18%);
 }
 
 .colophon-art svg {
@@ -1083,14 +1096,23 @@ html[data-resolved-theme="dark"] .passes::before {
 
 .colophon-mark {
   grid-column: 1 / span 5;
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr);
+  align-items: center;
+  column-gap: 0.75rem;
 }
 
+/* the mark sits on the same line as the name, the way a printer sets a device */
 .colophon-mark img {
   display: block;
-  width: 44px;
-  height: 44px;
-  margin-bottom: 0.7rem;
+  width: 54px;
+  height: 54px;
+  margin: 0;
   filter: brightness(1.14);
+}
+
+.colophon-note {
+  grid-column: 1 / -1;
 }
 
 .colophon-name {
@@ -1402,4 +1424,186 @@ html[data-resolved-theme="dark"] .passes::before {
 .arch-rail--cold {
   color: color-mix(in srgb, var(--on-paint) 52%, var(--u-300));
   border-top-color: color-mix(in srgb, var(--c-400) 26%, transparent);
+}
+
+
+/* ---------- finer details, painted last ----------
+   The wall, the niches and the ledger were each one flat field. These are the marks
+   that make them read as built things: courses in the plaster, a pale bay drawn on the
+   wall, a plaque at the keystone, a stamped seal on the gold, and figures on the plates. */
+
+/* a bay sketched on the plaster to the right of the two windows */
+.atelier::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  right: clamp(1rem, 3.2vw, 3.6rem);
+  top: 15%;
+  width: clamp(190px, 21vw, 340px);
+  height: 64%;
+  border: 1px solid color-mix(in srgb, #8a5102 22%, transparent);
+  border-radius: 50% 50% 0 0 / 32% 32% 0 0;
+  box-shadow:
+    inset 0 0 0 14px color-mix(in srgb, #8a5102 4%, transparent),
+    inset 0 0 70px color-mix(in srgb, #8a5102 7%, transparent);
+}
+
+/* the keystone is a cut stone, not a hairline with a label */
+.keystone-text {
+  background: var(--p-050);
+  color: var(--ink-soft);
+  padding: 0.62rem 0.3rem;
+  clip-path: polygon(14% 0, 100% 6%, 86% 100%, 0 94%);
+  box-shadow: 0 2px 0 color-mix(in srgb, #8a5102 24%, transparent);
+}
+
+html[data-resolved-theme="dark"] .keystone-text {
+  background: #0a1b3f;
+  color: var(--on-paint-dim);
+  box-shadow: 0 2px 0 rgb(0 0 0 / 0.45);
+}
+
+.keystone-dot {
+  box-shadow: 0 0 0 4px color-mix(in srgb, var(--c-400) 14%, transparent);
+}
+
+/* at night the bay sketched on the wall is drawn in moonlight, not in brown ink */
+html[data-resolved-theme="dark"] .atelier::after {
+  border-color: color-mix(in srgb, var(--c-400) 18%, transparent);
+  box-shadow:
+    inset 0 0 0 14px color-mix(in srgb, var(--c-300) 3%, transparent),
+    inset 0 0 70px color-mix(in srgb, var(--c-300) 6%, transparent);
+}
+
+/* the numbered passes: cadmium figures set into the crown of each niche */
+.bay-num {
+  position: absolute;
+  left: 50%;
+  top: clamp(1rem, 1.8vw, 1.5rem);
+  transform: translateX(-50%);
+  font-family: var(--serif);
+  font-size: clamp(1.9rem, 2.6vw, 2.5rem);
+  line-height: 0.8;
+  color: var(--c-400);
+  -webkit-text-stroke: 0;
+  text-shadow: 0 2px 0 rgb(3 10 26 / 0.45);
+  opacity: 0.92;
+}
+
+.bay:hover .bay-num {
+  color: var(--c-300);
+}
+
+/* a rule under the heading of a movement, held by a diamond at its left */
+.movement-head--left {
+  position: relative;
+  padding-bottom: clamp(1.3rem, 2.2vw, 1.9rem);
+}
+
+.movement-head--left::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: linear-gradient(90deg, currentColor 0 2.6rem, color-mix(in srgb, currentColor 26%, transparent) 2.6rem 100%);
+  opacity: 0.45;
+}
+
+.movement-head--left::before {
+  content: "";
+  position: absolute;
+  left: 0.1rem;
+  bottom: -3px;
+  width: 7px;
+  height: 7px;
+  background: currentColor;
+  transform: rotate(45deg);
+  opacity: 0.75;
+}
+
+/* the ledger is a printed page: a rule under each plate, a figure before each name */
+.plates {
+  counter-reset: plate;
+}
+
+.plate {
+  padding-top: 0.95rem;
+  border-bottom: 1px solid rgb(107 64 3 / 0.2);
+}
+
+.plate dt::before {
+  counter-increment: plate;
+  content: counter(plate, decimal-leading-zero);
+  display: block;
+  font-family: var(--mono);
+  font-size: 0.56rem;
+  letter-spacing: 0.22em;
+  color: rgb(58 33 2 / 0.7);
+  margin-bottom: 0.45rem;
+}
+
+.plate--more {
+  border-bottom: 0;
+}
+
+/* the seal struck on the gold: a circular stamp, not another line of text */
+.stamp {
+  position: absolute;
+  right: clamp(1rem, 5vw, 5.5rem);
+  top: clamp(2.6rem, 5vw, 4.2rem);
+  width: clamp(84px, 8.4vw, 112px);
+  height: clamp(84px, 8.4vw, 112px);
+  border: 1.5px solid rgb(58 33 2 / 0.42);
+  border-radius: 50%;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 0.12rem;
+  text-align: center;
+  font-family: var(--mono);
+  font-size: 0.52rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: rgb(58 33 2 / 0.62);
+  transform: rotate(-9deg);
+  pointer-events: none;
+}
+
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 3px;
+  border: 1px solid rgb(58 33 2 / 0.24);
+  border-radius: 50%;
+}
+
+.stamp b {
+  font-family: var(--serif);
+  font-size: 1.02rem;
+  font-weight: 500;
+  letter-spacing: 0.02em;
+  line-height: 1;
+  text-transform: none;
+  color: rgb(58 33 2 / 0.8);
+}
+
+html[data-resolved-theme="dark"] .stamp {
+  border-color: color-mix(in srgb, #2b1a03 60%, transparent);
+  color: color-mix(in srgb, #2b1a03 70%, transparent);
+}
+
+/* at night the last of the sun sits on the horizon of the same painting */
+html[data-resolved-theme="dark"] .colonnade-art::after {
+  background:
+    radial-gradient(66% 44% at 74% 60%, rgb(255 132 32 / 0.26) 0%, rgb(255 96 24 / 0.08) 46%, transparent 72%),
+    linear-gradient(to top, #040d21 0%, rgb(4 13 33 / 0.82) 16%, rgb(4 13 33 / 0.28) 38%, transparent 62%);
+}
+
+@media (width <= 1000px) {
+  .atelier::after,
+  .stamp {
+    display: none;
+  }
 }
