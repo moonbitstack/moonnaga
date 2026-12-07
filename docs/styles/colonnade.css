@@ -47,8 +47,10 @@ html[data-resolved-theme="dark"] .cornice {
 
 .brand-mark {
   display: block;
-  width: 32px;
-  height: 32px;
+  /* the band is wide; give it the width it needs so it does not read as a button */
+  width: 44px;
+  height: 28px;
+  object-fit: contain;
 }
 
 html[data-resolved-theme="dark"] .brand-mark {
