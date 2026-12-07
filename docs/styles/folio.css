@@ -69,39 +69,51 @@ html[data-resolved-theme="dark"] .folio-art svg {
   color: var(--c-200);
 }
 
-.folio-toc {
-  grid-column: 8 / -1;
+.folio-index {
   display: grid;
-  gap: 0.1rem;
-  align-self: end;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  max-width: 1680px;
+  margin-inline: auto;
+  padding-inline: clamp(1.15rem, 6vw, 7rem);
+  border-bottom: 1px solid color-mix(in srgb, var(--u-700) 16%, transparent);
 }
 
 .toc-item {
   display: flex;
   align-items: baseline;
   gap: 0.7rem;
-  padding: 0.44rem 0.2rem 0.5rem;
+  padding: 1.05rem 0.9rem 1rem 0;
   font-family: var(--mono);
   font-size: 0.72rem;
-  letter-spacing: 0.06em;
-  color: color-mix(in srgb, var(--on-paint) 78%, var(--u-300));
-  border-bottom: 1px solid color-mix(in srgb, var(--p-100) 16%, transparent);
-  transition: color 140ms linear, border-color 140ms linear;
+  letter-spacing: 0.05em;
+  color: var(--ink-soft);
+  border-right: 1px solid color-mix(in srgb, var(--u-700) 12%, transparent);
+  transition: color 140ms linear, background-color 140ms linear;
+}
+
+.toc-item:last-child {
+  border-right: 0;
 }
 
 .toc-item:hover {
-  color: var(--c-200);
-  border-bottom-color: color-mix(in srgb, var(--c-400) 60%, transparent);
+  color: var(--u-900);
+  background: color-mix(in srgb, var(--c-300) 26%, transparent);
+}
+
+html[data-resolved-theme="dark"] .toc-item:hover {
+  color: var(--u-900);
 }
 
 .toc-num {
   font-family: var(--mono);
-  font-size: 0.66rem;
-  color: var(--c-400);
+  font-size: 0.64rem;
+  color: var(--c-700);
   min-width: 1.6em;
 }
 
-/* ---------- a stage of the guide ---------- */
+html[data-resolved-theme="dark"] .toc-num {
+  color: var(--c-400);
+}
 
 .stage {
   display: grid;
