@@ -321,7 +321,7 @@ html[data-resolved-theme="dark"] .painting {
 }
 
 .hero-word {
-  font-size: clamp(3.4rem, 8.6vw, 8.2rem);
+  font-size: clamp(3.2rem, 7.5vw, 7.1rem);
   line-height: 0.86;
   letter-spacing: -0.028em;
   font-weight: 500;
@@ -705,7 +705,7 @@ html[data-resolved-theme="dark"] .preset.is-on {
 
 .editor {
   color: var(--ink);
-  resize: vertical;
+  resize: none;
   width: 100%;
 }
 
