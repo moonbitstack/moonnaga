@@ -59,8 +59,8 @@
         <p class="kicker">Light &amp; shadow</p>
         <div class="palette-grid" role="group" aria-label="Theme">
           <button type="button" class="palette-opt" data-theme-opt="system" data-en="Auto" data-zh="随系统">Auto</button>
-          <button type="button" class="palette-opt" data-theme-opt="light" data-en="Daylight" data-zh="晴昼">Daylight</button>
-          <button type="button" class="palette-opt" data-theme-opt="dark" data-en="Nocturne" data-zh="群青夜">Nocturne</button>
+          <button type="button" class="palette-opt" data-theme-opt="light" data-en="Dawn" data-zh="晨曦">Dawn</button>
+          <button type="button" class="palette-opt" data-theme-opt="dark" data-en="Dusk" data-zh="夕阳">Dusk</button>
           <button type="button" class="palette-opt" data-theme-opt="scheduled" data-en="Timed" data-zh="按时">Timed</button>
         </div>
         <p class="kicker">Timezone</p>
@@ -92,35 +92,35 @@
       <svg class="painting" viewBox="0 0 1600 980" preserveAspectRatio="xMidYMid slice">
         <defs>
           <linearGradient id="sky" x1="0" y1="0" x2="0.35" y2="1">
-            <stop offset="0" stop-color="#061230" />
-            <stop offset="0.4" stop-color="#0b2a66" />
-            <stop offset="0.72" stop-color="#2d63c0" />
-            <stop offset="1" stop-color="#9cc0f0" />
+            <stop offset="0" class="s-sky-0" />
+            <stop offset="0.4" class="s-sky-1" />
+            <stop offset="0.72" class="s-sky-2" />
+            <stop offset="1" class="s-sky-3" />
           </linearGradient>
           <radialGradient id="sun-glow" cx="0.5" cy="0.5" r="0.5">
-            <stop offset="0" stop-color="#ffe08a" stop-opacity="0.9" />
-            <stop offset="0.4" stop-color="#ffc23f" stop-opacity="0.55" />
-            <stop offset="1" stop-color="#ffb424" stop-opacity="0" />
+            <stop offset="0" class="s-sun-0" stop-opacity="0.9" />
+            <stop offset="0.4" class="s-sun-1" stop-opacity="0.55" />
+            <stop offset="1" class="s-sun-2" stop-opacity="0" />
           </radialGradient>
           <linearGradient id="pier" x1="0" y1="0" x2="1" y2="0.2">
-            <stop offset="0" stop-color="#050f27" />
-            <stop offset="0.5" stop-color="#092048" />
-            <stop offset="1" stop-color="#14386f" />
+            <stop offset="0" class="s-pier-0" />
+            <stop offset="0.5" class="s-pier-1" />
+            <stop offset="1" class="s-pier-2" />
           </linearGradient>
           <linearGradient id="baywall" x1="0" y1="0" x2="0.1" y2="1">
-            <stop offset="0" stop-color="#0d2a5c" />
-            <stop offset="0.55" stop-color="#17458f" />
-            <stop offset="1" stop-color="#4a83d4" />
+            <stop offset="0" class="s-bay-0" />
+            <stop offset="0.55" class="s-bay-1" />
+            <stop offset="1" class="s-bay-2" />
           </linearGradient>
           <linearGradient id="floor" x1="0" y1="0" x2="0.15" y2="1">
-            <stop offset="0" stop-color="#0a2557" />
-            <stop offset="0.4" stop-color="#1b4c9e" />
-            <stop offset="1" stop-color="#6c9ce0" />
+            <stop offset="0" class="s-floor-0" />
+            <stop offset="0.4" class="s-floor-1" />
+            <stop offset="1" class="s-floor-2" />
           </linearGradient>
           <linearGradient id="reveal" x1="0" y1="1" x2="0.1" y2="0">
-            <stop offset="0" stop-color="#b46905" />
-            <stop offset="0.45" stop-color="#f2a30d" />
-            <stop offset="1" stop-color="#ffd45e" />
+            <stop offset="0" class="s-rev-0" />
+            <stop offset="0.45" class="s-rev-1" />
+            <stop offset="1" class="s-rev-2" />
           </linearGradient>
           <filter id="hand" x="-6%" y="-6%" width="112%" height="112%">
             <feTurbulence type="fractalNoise" baseFrequency="0.008 0.018" numOctaves="2" seed="11" result="noise" />
@@ -145,8 +145,8 @@
           <g id="bay">
             <path fill="url(#baywall)" fill-rule="evenodd"
               d="M-150 -500 H150 V0 H-150 Z M-80 0 V-360 A80 80 0 0 1 80 -360 V0 Z" />
-            <path fill="#08204e" d="M-150 -500 H-66 V0 H-150 Z" />
-            <path fill="#1c50a0" d="M80 -500 H150 V0 H80 Z" />
+            <path class="p-bay-sh" d="M-150 -500 H-66 V0 H-150 Z" />
+            <path class="p-bay-lit" d="M80 -500 H150 V0 H80 Z" />
             <path fill="#f2a30d" opacity="0.78" d="M80 -500 H97 V0 H80 Z" />
             <path fill="none" stroke="#061838" stroke-width="26" stroke-linecap="butt"
               d="M0 -440 A80 80 0 0 0 -80 -360 V4" />
@@ -170,8 +170,8 @@
         <!-- the near pier: shade, and the field the title is painted on -->
         <g transform="scale(1.674,1)">
           <rect x="0" y="0" width="472" height="980" fill="url(#pier)" />
-          <polygon points="0,0 150,0 96,980 0,980" fill="#040d22" opacity="0.62" />
-          <polygon points="196,0 288,0 238,980 168,980" fill="#091d44" opacity="0.7" />
+          <polygon class="p-pier-a" points="0,0 150,0 96,980 0,980" opacity="0.62" />
+          <polygon class="p-pier-b" points="196,0 288,0 238,980 168,980" opacity="0.7" />
           <polygon points="300,0 406,0 372,980 286,980" fill="#123566" opacity="0.45" />
           <polygon points="332,0 472,0 472,980 386,980" fill="#1b4a95" opacity="0.4" />
           <polygon points="460,0 472,0 472,980 446,980" fill="#f2a30d" opacity="0.92" />

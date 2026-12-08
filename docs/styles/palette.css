@@ -81,6 +81,32 @@
   /* two weights of rule on paper */
   --hair: color-mix(in srgb, var(--u-700) 18%, transparent);
   --hair-soft: color-mix(in srgb, var(--u-700) 10%, transparent);
+
+  /* Colonnade hero painting: Morning Dawn (晨曦) */
+  --paint-sky-0: #2c68c4;
+  --paint-sky-1: #5b96df;
+  --paint-sky-2: #a8cef4;
+  --paint-sky-3: #fce7c2;
+  --paint-sun-0: #fff7d6;
+  --paint-sun-1: #ffd76e;
+  --paint-sun-2: #ffc445;
+  --paint-pier-0: #1b4587;
+  --paint-pier-1: #275bab;
+  --paint-pier-2: #3c74c7;
+  --paint-pier-shade-a: #14366e;
+  --paint-pier-shade-b: #1e4b91;
+  --paint-bay-0: #2960b5;
+  --paint-bay-1: #4c88da;
+  --paint-bay-2: #8ab9f0;
+  --paint-bay-shadow: #163e80;
+  --paint-bay-lit: #4582d6;
+  --paint-floor-0: #1d4e99;
+  --paint-floor-1: #3b77cc;
+  --paint-floor-2: #9cc2f2;
+  --paint-reveal-0: #d98207;
+  --paint-reveal-1: #f4ad18;
+  --paint-reveal-2: #ffe38c;
+  --paint-glaze: linear-gradient(to top, #173b78 0%, rgb(23 59 120 / 0.64) 16%, rgb(23 59 120 / 0.2) 38%, transparent 62%);
 }
 
 html[data-resolved-theme="dark"] {
@@ -103,6 +129,32 @@ html[data-resolved-theme="dark"] {
   --p-200: #0c1f47;
   --p-300: #122a58;
   --p-400: #1a3466;
+
+  /* Colonnade hero painting: Sunset Twilight (夕阳) */
+  --paint-sky-0: #061230;
+  --paint-sky-1: #132a63;
+  --paint-sky-2: #563d64;
+  --paint-sky-3: #d97336;
+  --paint-sun-0: #ffe08a;
+  --paint-sun-1: #ffaa3b;
+  --paint-sun-2: #f06d24;
+  --paint-pier-0: #050f27;
+  --paint-pier-1: #092048;
+  --paint-pier-2: #163a72;
+  --paint-pier-shade-a: #040d22;
+  --paint-pier-shade-b: #091d44;
+  --paint-bay-0: #0d2a5c;
+  --paint-bay-1: #17458f;
+  --paint-bay-2: #4a83d4;
+  --paint-bay-shadow: #08204e;
+  --paint-bay-lit: #1c50a0;
+  --paint-floor-0: #0a2557;
+  --paint-floor-1: #1b4c9e;
+  --paint-floor-2: #6c9ce0;
+  --paint-reveal-0: #b46905;
+  --paint-reveal-1: #f2a30d;
+  --paint-reveal-2: #ffd45e;
+  --paint-glaze: linear-gradient(to top, #040d21 0%, rgb(4 13 33 / 0.82) 16%, rgb(4 13 33 / 0.28) 38%, transparent 62%);
 }
 
 *,

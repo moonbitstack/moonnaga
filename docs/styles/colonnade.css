@@ -282,15 +282,39 @@ html[data-resolved-theme="dark"] .palette-opt {
 
 /* at night the same colonnade is read by the last of the light */
 html[data-resolved-theme="dark"] .painting {
-  filter: brightness(0.82) saturate(1.08) contrast(1.04);
+  filter: brightness(0.86) saturate(1.1) contrast(1.04);
 }
+
+.painting .s-sky-0 { stop-color: var(--paint-sky-0); }
+.painting .s-sky-1 { stop-color: var(--paint-sky-1); }
+.painting .s-sky-2 { stop-color: var(--paint-sky-2); }
+.painting .s-sky-3 { stop-color: var(--paint-sky-3); }
+.painting .s-sun-0 { stop-color: var(--paint-sun-0); }
+.painting .s-sun-1 { stop-color: var(--paint-sun-1); }
+.painting .s-sun-2 { stop-color: var(--paint-sun-2); }
+.painting .s-pier-0 { stop-color: var(--paint-pier-0); }
+.painting .s-pier-1 { stop-color: var(--paint-pier-1); }
+.painting .s-pier-2 { stop-color: var(--paint-pier-2); }
+.painting .s-bay-0 { stop-color: var(--paint-bay-0); }
+.painting .s-bay-1 { stop-color: var(--paint-bay-1); }
+.painting .s-bay-2 { stop-color: var(--paint-bay-2); }
+.painting .s-floor-0 { stop-color: var(--paint-floor-0); }
+.painting .s-floor-1 { stop-color: var(--paint-floor-1); }
+.painting .s-floor-2 { stop-color: var(--paint-floor-2); }
+.painting .s-rev-0 { stop-color: var(--paint-reveal-0); }
+.painting .s-rev-1 { stop-color: var(--paint-reveal-1); }
+.painting .s-rev-2 { stop-color: var(--paint-reveal-2); }
+.painting .p-pier-a { fill: var(--paint-pier-shade-a); }
+.painting .p-pier-b { fill: var(--paint-pier-shade-b); }
+.painting .p-bay-sh { fill: var(--paint-bay-shadow); }
+.painting .p-bay-lit { fill: var(--paint-bay-lit); }
 
 /* a glaze of shadow at the foot, the way a painter sinks the foreground */
 .colonnade-art::after {
   content: "";
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, #040d21 0%, rgb(4 13 33 / 0.82) 16%, rgb(4 13 33 / 0.28) 38%, transparent 62%);
+  background: var(--paint-glaze);
   pointer-events: none;
 }
 
@@ -419,7 +443,7 @@ html[data-resolved-theme="dark"] .painting {
   gap: 0.6rem 1rem;
   margin: 0;
   order: 2;
-  max-width: 720px;
+  max-width: 560px;
 }
 
 .ledger dt {
@@ -815,11 +839,11 @@ html[data-resolved-theme="dark"] .keystone-text {
   position: relative;
   margin-top: -2.4rem;
   padding-block: clamp(5.4rem, 9vw, 8rem) 0;
-  color: var(--on-paint-dim);
+  color: #2b4168;
   z-index: 3;
 }
 
-/* the stylobate the niches stand on: lit at its edge, in shade under it */
+/* the stylobate the niches stand on: morning limestone-cobalt in dawn, deep ultramarine at dusk */
 .passes::after {
   content: "";
   position: absolute;
@@ -827,37 +851,56 @@ html[data-resolved-theme="dark"] .keystone-text {
   right: 0;
   bottom: 0;
   height: clamp(2.6rem, 3.6vw, 3.4rem);
-  background-color: #14397c;
-  background-image: var(--streaks), linear-gradient(180deg, #2b64b4 0%, #14397c 38%, #071a3e 100%);
+  background-color: #b7d2f0;
+  background-image: var(--streaks), linear-gradient(180deg, #d7e6f7 0%, #b7d2f0 42%, #97b9e3 100%);
   background-blend-mode: soft-light, normal;
-  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--c-300) 52%, transparent);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--c-500) 64%, transparent);
   z-index: -1;
 }
 
-/* the second movement turns the page over: a cold wall, cut across the warm one */
+html[data-resolved-theme="dark"] .passes {
+  color: var(--on-paint-dim);
+}
+
+html[data-resolved-theme="dark"] .passes::after {
+  background-color: #14397c;
+  background-image: var(--streaks), linear-gradient(180deg, #2b64b4 0%, #14397c 38%, #071a3e 100%);
+  box-shadow: inset 0 2px 0 color-mix(in srgb, var(--c-300) 52%, transparent);
+}
+
+/* morning sky gallery in dawn; cold nocturnal wall at dusk */
 .passes::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
-  background-color: var(--u-800);
+  background-color: #d6e6f8;
   background-image:
-    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.035) 0 1px, transparent 1px 124px),
-    var(--streaks), var(--grain), linear-gradient(180deg, #123a7d 0%, #0a2352 42%, #061531 100%);
-  background-blend-mode: overlay, soft-light, overlay, normal;
+    repeating-linear-gradient(180deg, rgb(255 255 255 / 0.25) 0 1px, transparent 1px 124px),
+    var(--streaks), var(--grain), linear-gradient(180deg, #e5effa 0%, #d4e4f7 44%, #bed6f2 100%);
+  background-blend-mode: overlay, soft-light, multiply, normal;
   clip-path: polygon(0.00% 8.35px,1.14% 8.56px,2.27% 8.07px,3.41% 1.12px,4.55% 5.49px,5.68% 4.04px,6.82% 4.96px,7.95% 1.52px,9.09% 2.05px,10.23% 4.22px,11.36% 2.30px,12.50% 4.31px,13.64% 0.61px,14.77% 1.14px,15.91% 6.51px,17.05% 4.02px,18.18% 4.81px,19.32% 6.71px,20.45% 3.49px,21.59% 0.89px,22.73% 7.13px,23.86% 5.47px,25.00% 6.06px,26.14% 5.74px,27.27% 8.75px,28.41% 3.52px,29.55% 6.93px,30.68% 3.57px,31.82% 5.32px,32.95% 6.08px,34.09% 3.10px,35.23% 1.14px,36.36% 4.48px,37.50% 6.57px,38.64% 5.48px,39.77% 4.25px,40.91% 5.92px,42.05% 1.97px,43.18% 1.94px,44.32% 3.18px,45.45% 7.42px,46.59% 2.08px,47.73% 1.38px,48.86% 1.25px,50.00% 0.73px,51.14% 2.77px,52.27% 5.33px,53.41% 7.46px,54.55% 3.24px,55.68% 3.58px,56.82% 2.88px,57.95% 3.02px,59.09% 7.09px,60.23% 5.12px,61.36% 2.62px,62.50% 1.32px,63.64% 7.14px,64.77% 6.48px,65.91% 7.53px,67.05% 2.45px,68.18% 5.09px,69.32% 8.30px,70.45% 5.50px,71.59% 8.53px,72.73% 1.84px,73.86% 8.79px,75.00% 0.88px,76.14% 3.98px,77.27% 0.60px,78.41% 7.36px,79.55% 6.31px,80.68% 8.77px,81.82% 7.32px,82.95% 8.56px,84.09% 5.03px,85.23% 8.90px,86.36% 6.84px,87.50% 3.38px,88.64% 8.78px,89.77% 3.64px,90.91% 2.06px,92.05% 1.05px,93.18% 4.41px,94.32% 2.09px,95.45% 8.43px,96.59% 8.57px,97.73% 2.26px,98.86% 1.29px,100.00% 4.95px, 100% 100%, 0 100%);
 }
 
 html[data-resolved-theme="dark"] .passes::before {
   background-color: #030b1c;
   background-image: var(--streaks), var(--grain), linear-gradient(180deg, #071634 0%, #030b1c 60%, #020713 100%);
+  background-blend-mode: soft-light, overlay, normal;
 }
 
 .passes .movement-head h2 {
-  color: var(--on-paint);
+  color: #0e2450;
 }
 
 .passes .kicker {
+  color: #995902;
+}
+
+html[data-resolved-theme="dark"] .passes .movement-head h2 {
+  color: var(--on-paint);
+}
+
+html[data-resolved-theme="dark"] .passes .kicker {
   color: color-mix(in srgb, var(--c-300) 86%, #fff);
 }
 
@@ -876,19 +919,19 @@ html[data-resolved-theme="dark"] .passes::before {
   min-height: clamp(340px, 32vw, 420px);
 }
 
-/* each pass sits in a niche cut into the cold wall: a warm halo at the crown, light pooling at the sill */
+/* each pass sits in a sunlit ivory niche in dawn, and a deep ultramarine niche at dusk */
 .bay::before {
   content: "";
   position: absolute;
   inset: 0;
   z-index: -1;
   clip-path: url(#arch-tall);
-  background-color: var(--u-700);
+  background-color: #faf2e2;
   background-image:
     var(--grain),
-    radial-gradient(96% 30% at 60% -8%, color-mix(in srgb, var(--c-400) 30%, transparent) 0%, transparent 70%),
-    linear-gradient(180deg, #0b2352 0%, #10386f 34%, #1d5099 72%, #2f6ab6 100%);
-  background-blend-mode: soft-light, screen, normal;
+    radial-gradient(96% 30% at 60% -8%, color-mix(in srgb, var(--c-300) 36%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, #fffbf2 0%, #f8efe0 55%, #ede0c5 100%);
+  background-blend-mode: multiply, normal, normal;
 }
 
 .bay + .bay::after {
@@ -898,25 +941,59 @@ html[data-resolved-theme="dark"] .passes::before {
   top: 24%;
   bottom: 6%;
   width: 2px;
-  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c-300) 54%, transparent) 18%, color-mix(in srgb, var(--c-300) 54%, transparent) 82%, transparent);
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--u-500) 30%, transparent) 18%, color-mix(in srgb, var(--c-600) 36%, transparent) 82%, transparent);
   clip-path: polygon(0 0, 100% 2%, 55% 50%, 100% 98%, 0 100%);
 }
 
+html[data-resolved-theme="dark"] .bay + .bay::after {
+  background: linear-gradient(180deg, transparent, color-mix(in srgb, var(--c-300) 54%, transparent) 18%, color-mix(in srgb, var(--c-300) 54%, transparent) 82%, transparent);
+}
+
 .bay--2::before {
+  background-image:
+    var(--grain),
+    radial-gradient(88% 28% at 56% -6%, color-mix(in srgb, var(--c-300) 32%, transparent) 0%, transparent 68%),
+    linear-gradient(182deg, #fffaf0 0%, #f6ecda 52%, #ebdcc0 100%);
+}
+
+.bay--3::before {
+  background-image:
+    var(--grain),
+    radial-gradient(100% 32% at 62% -10%, color-mix(in srgb, var(--c-400) 30%, transparent) 0%, transparent 72%),
+    linear-gradient(178deg, #fffcf4 0%, #f8efe0 56%, #ede0c5 100%);
+}
+
+.bay--4::before {
+  background-image:
+    var(--grain),
+    radial-gradient(92% 30% at 60% -6%, color-mix(in srgb, var(--c-300) 28%, transparent) 0%, transparent 68%),
+    linear-gradient(180deg, #fffaf0 0%, #f7eddc 54%, #ebdcc0 100%);
+}
+
+html[data-resolved-theme="dark"] .bay::before {
+  background-color: var(--u-700);
+  background-image:
+    var(--grain),
+    radial-gradient(96% 30% at 60% -8%, color-mix(in srgb, var(--c-400) 30%, transparent) 0%, transparent 70%),
+    linear-gradient(180deg, #0b2352 0%, #10386f 34%, #1d5099 72%, #2f6ab6 100%);
+  background-blend-mode: soft-light, screen, normal;
+}
+
+html[data-resolved-theme="dark"] .bay--2::before {
   background-image:
     var(--grain),
     radial-gradient(88% 28% at 56% -6%, color-mix(in srgb, var(--c-300) 28%, transparent) 0%, transparent 68%),
     linear-gradient(182deg, #0c2658 0%, #11396f 32%, #1d5096 74%, #336fb8 100%);
 }
 
-.bay--3::before {
+html[data-resolved-theme="dark"] .bay--3::before {
   background-image:
     var(--grain),
     radial-gradient(100% 32% at 62% -10%, color-mix(in srgb, var(--c-500) 30%, transparent) 0%, transparent 72%),
     linear-gradient(178deg, #0a2050 0%, #103468 28%, #1c4d92 72%, #2d68b2 100%);
 }
 
-.bay--4::before {
+html[data-resolved-theme="dark"] .bay--4::before {
   background-image:
     var(--grain),
     radial-gradient(92% 30% at 60% -6%, color-mix(in srgb, var(--c-400) 26%, transparent) 0%, transparent 68%),
@@ -927,19 +1004,32 @@ html[data-resolved-theme="dark"] .passes::before {
   font-size: clamp(1.28rem, 1.9vw, 1.62rem);
   letter-spacing: -0.01em;
   margin: 0 0 0.6rem;
-  color: var(--on-paint);
+  color: #0e2450;
   position: relative;
 }
 
 .bay p {
   font-size: 0.95rem;
   line-height: 1.6;
-  color: color-mix(in srgb, var(--on-paint) 78%, var(--u-300));
+  color: #2b4168;
   margin: 0;
   position: relative;
 }
 
 .bay p code {
+  background: color-mix(in srgb, var(--u-500) 14%, transparent);
+  color: #102a5c;
+}
+
+html[data-resolved-theme="dark"] .bay h3 {
+  color: var(--on-paint);
+}
+
+html[data-resolved-theme="dark"] .bay p {
+  color: color-mix(in srgb, var(--on-paint) 78%, var(--u-300));
+}
+
+html[data-resolved-theme="dark"] .bay p code {
   background: color-mix(in srgb, var(--c-500) 26%, transparent);
   color: var(--c-200);
 }
@@ -953,8 +1043,12 @@ html[data-resolved-theme="dark"] .passes::before {
   font-size: 0.625rem;
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: color-mix(in srgb, var(--c-300) 62%, transparent);
+  color: #9c5b02;
   margin-top: 1.1rem;
+}
+
+html[data-resolved-theme="dark"] .bay-stamp {
+  color: color-mix(in srgb, var(--c-300) 62%, transparent);
 }
 
 .bay--2,
@@ -989,7 +1083,7 @@ html[data-resolved-theme="dark"] .passes::before {
 }
 
 .ledger-band .lede {
-  color: color-mix(in srgb, #3b2202 78%, #7a4a03);
+  color: #311d03;
 }
 
 .plates {
@@ -1032,17 +1126,22 @@ html[data-resolved-theme="dark"] .passes::before {
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.08em;
-  color: #3a2102;
-  border-bottom: 2px solid color-mix(in srgb, #6b4003 46%, transparent);
+  color: #241302;
+  border-bottom: 2px solid color-mix(in srgb, #6b4003 52%, transparent);
   align-self: flex-start;
   padding-bottom: 0.16rem;
+}
+
+.plate--more a:hover {
+  border-bottom-color: #241302;
 }
 
 .plate dt {
   font-family: var(--mono);
   font-size: 0.72rem;
+  font-weight: 600;
   letter-spacing: 0.06em;
-  color: #3a2102;
+  color: #241302;
   overflow-wrap: anywhere;
 }
 
@@ -1050,7 +1149,7 @@ html[data-resolved-theme="dark"] .passes::before {
   margin: 0.4rem 0 0;
   font-size: 0.88rem;
   line-height: 1.5;
-  color: color-mix(in srgb, #3b2202 74%, #7a4a03);
+  color: #362004;
 }
 
 /* ---------- colophon ---------- */
@@ -1059,8 +1158,8 @@ html[data-resolved-theme="dark"] .passes::before {
   position: relative;
   margin-top: 0;
   padding-block: clamp(3rem, 6vw, 5rem) clamp(2rem, 4vw, 3rem);
-  color: var(--on-paint);
-  background-color: var(--u-900);
+  color: #10244d;
+  background-color: #f4e8d1;
   overflow: hidden;
 }
 
@@ -1068,12 +1167,22 @@ html[data-resolved-theme="dark"] .passes::before {
   position: absolute;
   inset: auto 0 0 0;
   height: clamp(104px, 12vw, 140px);
-  color: var(--c-400);
+  color: #b46905;
   pointer-events: none;
-  opacity: 0.34;
+  opacity: 0.28;
   /* the arcade fades in from the left, so the mark and the word stand on plain ground */
   -webkit-mask-image: linear-gradient(90deg, transparent 0, #000 18%);
   mask-image: linear-gradient(90deg, transparent 0, #000 18%);
+}
+
+html[data-resolved-theme="dark"] .colophon {
+  color: var(--on-paint);
+  background-color: var(--u-900);
+}
+
+html[data-resolved-theme="dark"] .colophon-art {
+  color: var(--c-400);
+  opacity: 0.34;
 }
 
 .colophon-art svg {
@@ -1121,14 +1230,14 @@ html[data-resolved-theme="dark"] .passes::before {
   font-size: clamp(1.6rem, 3vw, 2.4rem);
   line-height: 1;
   margin: 0 0 0.5rem;
-  color: var(--on-paint);
+  color: #10244d;
 }
 
 .colophon-note {
   font-family: var(--mono);
   font-size: 0.72rem;
   letter-spacing: 0.05em;
-  color: var(--on-paint-faint);
+  color: #4a5d82;
   margin: 0;
 }
 
@@ -1146,11 +1255,29 @@ html[data-resolved-theme="dark"] .passes::before {
 
 .colophon-links a {
   padding-bottom: 0.2rem;
-  border-bottom: 1px solid color-mix(in srgb, var(--c-400) 40%, transparent);
-  color: var(--on-paint-dim);
+  border-bottom: 1px solid color-mix(in srgb, #b46905 46%, transparent);
+  color: #1d3566;
 }
 
 .colophon-links a:hover {
+  color: #8a5102;
+  border-bottom-color: #8a5102;
+}
+
+html[data-resolved-theme="dark"] .colophon-name {
+  color: var(--on-paint);
+}
+
+html[data-resolved-theme="dark"] .colophon-note {
+  color: var(--on-paint-faint);
+}
+
+html[data-resolved-theme="dark"] .colophon-links a {
+  border-bottom-color: color-mix(in srgb, var(--c-400) 40%, transparent);
+  color: var(--on-paint-dim);
+}
+
+html[data-resolved-theme="dark"] .colophon-links a:hover {
   color: var(--c-300);
   border-bottom-color: var(--c-300);
 }

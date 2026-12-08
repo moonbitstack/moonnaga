@@ -56,8 +56,8 @@
   }
 
   const LABELS = {
-    en: { system: "Auto", light: "Daylight", dark: "Nocturne", scheduled: "Timed" },
-    zh: { system: "随系统", light: "晴昼", dark: "群青夜", scheduled: "定时" },
+    en: { system: "Auto", light: "Dawn", dark: "Dusk", scheduled: "Timed" },
+    zh: { system: "随系统", light: "晨曦", dark: "夕阳", scheduled: "定时" },
   };
 
   function applyTheme(mode, persist) {
