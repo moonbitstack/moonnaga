@@ -111,9 +111,9 @@ fn Writer::write_header(self : Writer) -> Unit {
   if self.uses_subgroups() {
     builder.emit(op_capability, [61U]) // GroupNonUniform
     builder.emit(op_capability, [62U]) // GroupNonUniformVote
-    builder.emit(op_capability, [64U]) // GroupNonUniformArithmetic
-    builder.emit(op_capability, [65U]) // GroupNonUniformBallot
-    builder.emit(op_capability, [66U]) // GroupNonUniformShuffle
+    builder.emit(op_capability, [63U]) // GroupNonUniformArithmetic
+    builder.emit(op_capability, [64U]) // GroupNonUniformBallot
+    builder.emit(op_capability, [65U]) // GroupNonUniformShuffle
   }
   if self.uses_capability("f16") {
     builder.emit(10U, string_words("SPV_KHR_16bit_storage")) // OpExtension
