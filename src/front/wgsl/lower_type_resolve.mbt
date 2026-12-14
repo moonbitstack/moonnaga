@@ -323,7 +323,7 @@ fn literal_of_number(
     }
     Half => {
       let value = float_of_text(number.text, span)
-      (@moonnaga.F32(Float::from_double(value)), @moonnaga.float(2))
+      (@moonnaga.F16(@fp.F16::of_f64(value)), @moonnaga.scalar_f16)
     }
     DoubleSuffix => {
       let value = float_of_text(number.text, span)

@@ -1,0 +1,9 @@
+import {
+  "moonbitstack/moonnaga",
+  "moonbitstack/moonnum/fp",
+}
+
+import {
+  "moonbitstack/moonnaga/valid",
+  "moonbitstack/moonnaga/compile",
+} for "test"

@@ -23,45 +23,38 @@ pub fn Handle::to_int(self : Handle) -> Int32 {
 }
 
 ///|
-/// A dense, append-only store, which is how the module keeps types,
+/// A dense, append-only store backed by `@seq.Arena`, which keeps types,
 /// constants, globals, functions, expressions and statements addressable.
-///
-/// Nothing is ever removed: the front end appends, and a later pass rewrites
-/// entries in place. Order is insertion order, and it is load-bearing — the
-/// writers walk the arenas in that order, so a module that has been compacted
-/// writes out differently from one that has not.
-pub(all) struct Arena[T] {
-  items : Array[T]
+pub struct Arena[T] {
+  priv inner : @seq.Arena[T]
 }
 
 ///|
 pub fn[T] Arena::new() -> Arena[T] {
-  { items: [], }
+  { inner: @seq.Arena::new(), }
 }
 
 ///|
 pub fn[T] Arena::add(self : Arena[T], value : T) -> Handle {
-  let handle = { index: self.items.length(), }
-  self.items.push(value)
-  handle
+  { index: self.inner.alloc(value).index, }
 }
 
 ///|
 pub fn[T] Arena::len(self : Arena[T]) -> Int32 {
-  self.items.length()
+  self.inner.length()
 }
 
 ///|
 pub fn[T] Arena::is_empty(self : Arena[T]) -> Bool {
-  self.items.is_empty()
+  self.inner.is_empty()
 }
 
 ///|
 fn[T] Arena::check(self : Arena[T], handle : Handle) -> Unit {
   let index = handle.index
-  if index < 0 || index >= self.items.length() {
+  if index < 0 || index >= self.inner.length() {
     abort(
-      "handle \{index} is outside an arena of \{self.items.length()} entries",
+      "handle \{index} is outside an arena of \{self.inner.length()} entries",
     )
   }
 }
@@ -69,30 +62,30 @@ fn[T] Arena::check(self : Arena[T], handle : Handle) -> Unit {
 ///|
 pub fn[T] Arena::get(self : Arena[T], handle : Handle) -> T {
   self.check(handle)
-  self.items[handle.index]
+  self.inner.at({ index: handle.index, })
 }
 
 ///|
 pub fn[T] Arena::set(self : Arena[T], handle : Handle, value : T) -> Unit {
   self.check(handle)
-  self.items[handle.index] = value
+  ignore(self.inner.set({ index: handle.index, }, value))
 }
 
 ///|
 pub fn[T] Arena::get_or(self : Arena[T], handle : Handle, fallback : T) -> T {
   let index = handle.index
-  if index < 0 || index >= self.items.length() {
+  if index < 0 || index >= self.inner.length() {
     fallback
   } else {
-    self.items[index]
+    self.inner.at({ index, })
   }
 }
 
 ///|
 /// The index of the first entry for which `pred` holds.
 pub fn[T] Arena::find(self : Arena[T], pred : (T) -> Bool) -> Handle? {
-  for index in 0..<self.items.length() {
-    if pred(self.items[index]) {
+  for index in 0..<self.inner.length() {
+    if pred(self.inner.at({ index, })) {
       return Some({ index, })
     }
   }
@@ -101,35 +94,30 @@ pub fn[T] Arena::find(self : Arena[T], pred : (T) -> Bool) -> Handle? {
 
 ///|
 pub fn[T] Arena::iter(self : Arena[T]) -> Iter[T] {
-  self.items.iter()
+  self.inner.iter()
 }
 
 ///|
 /// Walks the arena in index order, handing out the handle and the entry.
 pub fn[T] Arena::each(self : Arena[T], visit : (Handle, T) -> Unit) -> Unit {
-  for index in 0..<self.items.length() {
-    visit({ index, }, self.items[index])
+  for index in 0..<self.inner.length() {
+    visit({ index, }, self.inner.at({ index, }))
   }
 }
 
 ///|
 /// Rebuilds the arena from the entries `keep` selects, remapping handles.
-///
-/// The writers name temporaries after handle indices, so a module that still
-/// holds entries nobody refers to writes out with gaps in those names. A
-/// compaction pass drops the unreachable entries first; this is the mechanism
-/// it uses, and the remap table it returns is how the caller rewrites its own
-/// references.
 pub fn[T] Arena::compact(
   self : Arena[T],
   keep : (Handle, T) -> Bool,
 ) -> (Arena[T], Array[Int32]) {
   let kept = Arena::new()
   let remap = []
-  for index in 0..<self.items.length() {
+  for index in 0..<self.inner.length() {
     let handle = { index, }
-    if keep(handle, self.items[index]) {
-      remap.push(kept.add(self.items[index]).index)
+    let val = self.inner.at({ index, })
+    if keep(handle, val) {
+      remap.push(kept.add(val).index)
     } else {
       remap.push(-1)
     }
@@ -139,5 +127,5 @@ pub fn[T] Arena::compact(
 
 ///|
 pub impl[T : Debug] Debug for Arena[T] with fn to_repr(self) {
-  Repr::opaque_("Arena", Repr::array(self.items.map(x => Repr(x))))
+  Repr::opaque_("Arena", Repr::array(self.inner.to_array().map(x => Repr(x))))
 }

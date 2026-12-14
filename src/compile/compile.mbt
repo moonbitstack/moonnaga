@@ -32,3 +32,27 @@ pub fn write_spirv(
 ) -> Array[Byte] raise @spv.SpvError {
   @spv.write_module(shader, info)
 }
+
+///|
+/// Writes a module as Metal Shading Language (MSL) source.
+pub fn write_msl(shader : @moonnaga.Module, info : @valid.ModuleInfo) -> String {
+  @msl.write_module(shader, info)
+}
+
+///|
+/// Writes a module as HLSL SM 6.0+ source.
+pub fn write_hlsl(
+  shader : @moonnaga.Module,
+  info : @valid.ModuleInfo,
+) -> String {
+  @hlsl.write_module(shader, info)
+}
+
+///|
+/// Writes a module as Vulkan GLSL 450 source.
+pub fn write_glsl(
+  shader : @moonnaga.Module,
+  info : @valid.ModuleInfo,
+) -> String {
+  @glsl.write_module(shader, info)
+}

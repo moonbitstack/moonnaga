@@ -247,6 +247,86 @@ fn Builder::call_builtin(
       self.emits.push(@moonnaga.ControlBarrier(@moonnaga.Workgroup))
       return self.unit_value()
     }
+    "subgroupBarrier" => {
+      self.emits.push(@moonnaga.ControlBarrier(@moonnaga.Subgroup))
+      return self.unit_value()
+    }
+    "subgroupAdd"
+    | "subgroupMul"
+    | "subgroupMin"
+    | "subgroupMax"
+    | "subgroupAnd"
+    | "subgroupOr"
+    | "subgroupXor"
+    | "subgroupExclusiveAdd"
+    | "subgroupExclusiveMul"
+    | "subgroupInclusiveAdd"
+    | "subgroupInclusiveMul"
+    | "subgroupBroadcastFirst" => {
+      let val = self.lower_value(args[0])
+      let op : @moonnaga.SubgroupOperation = match name {
+        "subgroupAdd" => Add
+        "subgroupMul" => Mul
+        "subgroupMin" => Min
+        "subgroupMax" => Max
+        "subgroupAnd" => And
+        "subgroupOr" => Or
+        "subgroupXor" => Xor
+        "subgroupExclusiveAdd" => ExclusiveAdd
+        "subgroupExclusiveMul" => ExclusiveMul
+        "subgroupInclusiveAdd" => InclusiveAdd
+        "subgroupInclusiveMul" => InclusiveMul
+        _ => BroadcastFirst
+      }
+      return self.emit(
+        @moonnaga.Subgroup({ op, arg: Some(val), arg2: None, }),
+        Plain(self.type_of(val)),
+      )
+    }
+    "subgroupBroadcast"
+    | "subgroupShuffle"
+    | "subgroupShuffleXor"
+    | "subgroupShuffleUp"
+    | "subgroupShuffleDown" => {
+      let val = self.lower_value(args[0])
+      let lane = self.lower_value(args[1])
+      let op : @moonnaga.SubgroupOperation = match name {
+        "subgroupBroadcast" => Broadcast
+        "subgroupShuffle" => Shuffle
+        "subgroupShuffleXor" => ShuffleXor
+        "subgroupShuffleUp" => ShuffleUp
+        _ => ShuffleDown
+      }
+      return self.emit(
+        @moonnaga.Subgroup({ op, arg: Some(val), arg2: Some(lane), }),
+        Plain(self.type_of(val)),
+      )
+    }
+    "subgroupBallot" => {
+      let arg = if args.is_empty() {
+        None
+      } else {
+        Some(self.lower_value(args[0]))
+      }
+      let ty = self.types.vector_type(@moonnaga.Quad, @moonnaga.scalar_u32)
+      return self.emit(
+        @moonnaga.Subgroup({ op: Ballot, arg, arg2: None, }),
+        Plain(ty),
+      )
+    }
+    "subgroupAll" | "subgroupAny" => {
+      let val = self.lower_value(args[0])
+      let op : @moonnaga.SubgroupOperation = if name == "subgroupAll" {
+        SubgroupAll
+      } else {
+        SubgroupAny
+      }
+      let ty = self.types.scalar_type(@moonnaga.boolean())
+      return self.emit(
+        @moonnaga.Subgroup({ op, arg: Some(val), arg2: None, }),
+        Plain(ty),
+      )
+    }
     "storageBarrier" => {
       self.emits.push(@moonnaga.MemoryBarrier(@moonnaga.Storage))
       return self.unit_value()

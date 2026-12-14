@@ -28,6 +28,7 @@ fn Builder::fold_expr(
         U64(value) => Some(Int(value.reinterpret_as_int64()))
         AbstractFloat(value) => Some(Float(value))
         F32(value) => Some(Float(value.to_double()))
+        F16(value) => Some(Float(value.to_f64()))
         F64(value) => Some(Float(value))
         Bool(value) => Some(Bool(value))
       }

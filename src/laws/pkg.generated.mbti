@@ -1,0 +1,17 @@
+// Generated using `moon info`, DON'T EDIT IT
+package "moonbitstack/moonnaga/laws"
+
+// Values
+pub fn align_to_16(Int32) -> Int32
+
+pub fn align_to_4(Int32) -> Int32
+
+pub fn handle_in_bounds(Int32, Int32) -> Bool
+
+// Errors
+
+// Types and methods
+
+// Type aliases
+
+// Traits

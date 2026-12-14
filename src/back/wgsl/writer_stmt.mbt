@@ -254,7 +254,11 @@ fn Writer::write_statement(
       self.line("return" + text)
     }
     @moonnaga.Kill => self.line("discard;")
-    @moonnaga.ControlBarrier(_) => self.line("workgroupBarrier();")
+    @moonnaga.ControlBarrier(kind) =>
+      match kind {
+        @moonnaga.Subgroup => self.line("subgroupBarrier();")
+        _ => self.line("workgroupBarrier();")
+      }
     @moonnaga.MemoryBarrier(kind) =>
       match kind {
         @moonnaga.Storage => self.line("storageBarrier();")

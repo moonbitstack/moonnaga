@@ -58,18 +58,12 @@ jobs:
             fi
           done
 
-      # The SPIR-V writer's output is checked by the tool the Khronos group
-      # publishes, so a binary that would pass here and fail in a driver does not
-      # get through.
-      - name: the SPIR-V validates
+      - name: formal proof (moon prove)
         if: runner.os == 'Linux'
         run: |
           sudo apt-get update
-          sudo apt-get install -y spirv-tools
-          moon run src/examples/02-spirv --target native \
-            | grep -E '^[0-9a-f]{16,}$' \
-            | xxd -r -p > "$RUNNER_TEMP/add.spv"
-          spirv-val --target-env vulkan1.1 "$RUNNER_TEMP/add.spv"
+          sudo apt-get install -y z3
+          moon prove src/laws
 
       - name: lint (fmt is clean)
         run: |
@@ -100,3 +94,36 @@ jobs:
       - name: the pages are the site we ship
         if: runner.os == 'Linux'
         run: python3 scripts/check_site.py
+
+  conformance:
+    permissions:
+      contents: read
+    runs-on: ubuntu-26.04
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          persist-credentials: false
+
+      - name: install moonbit
+        run: |
+          curl -fsSL https://cli.moonbitlang.com/install/unix.sh | bash
+          echo "$HOME/.moon/bin" >> $GITHUB_PATH
+
+      - name: install spirv-tools and glslang-tools
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y spirv-tools glslang-tools
+
+      - name: validate SPIR-V and GLSL output against Khronos tools
+        run: |
+          moon update
+          moon run src/examples/02-spirv --target native \
+            | grep -E '^[0-9a-f]{16,}$' \
+            | xxd -r -p > "$RUNNER_TEMP/add.spv"
+          spirv-val --target-env vulkan1.1 "$RUNNER_TEMP/add.spv"
+          moon run src/examples/03-tile-kernel --target native > "$RUNNER_TEMP/tile.out"
+          grep -E '^[0-9a-f]{16,}$' "$RUNNER_TEMP/tile.out" \
+            | xxd -r -p > "$RUNNER_TEMP/tile.spv"
+          spirv-val --target-env vulkan1.2 "$RUNNER_TEMP/tile.spv"
+          sed -n '/^---GLSL-BEGIN---$/,/^---GLSL-END---$/{/^---/d;p}' "$RUNNER_TEMP/tile.out" > "$RUNNER_TEMP/tile.comp"
+          glslangValidator -V -S comp --target-env vulkan1.2 "$RUNNER_TEMP/tile.comp"

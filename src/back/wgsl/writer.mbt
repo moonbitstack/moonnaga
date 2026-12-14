@@ -47,6 +47,7 @@ pub fn Writer::new(shader : @moonnaga.Module) -> Writer {
 /// Writes a whole module as WGSL text.
 pub fn write_module(shader : @moonnaga.Module) -> String {
   let writer = Writer::new(shader)
+  writer.write_enables()
   writer.assign_names()
   writer.write_structs()
   writer.write_constants()
@@ -333,4 +334,50 @@ fn Writer::local_namer(self : Writer) -> Namer {
     namer.reserve(entry.1)
   }
   namer
+}
+
+///|
+fn Writer::write_enables(self : Writer) -> Unit {
+  let mut uses_f16 = false
+  let mut uses_subgroups = false
+  for i = 0; i < self.shader.types.len(); i = i + 1 {
+    match self.shader.scalar_of(@moonnaga.Handle::new(i)) {
+      Some(s) if s.kind == @moonnaga.Float && s.width == 2 => uses_f16 = true
+      _ => ()
+    }
+  }
+  for f in self.shader.functions {
+    for expr in f.expressions {
+      if expr is @moonnaga.Expression::Subgroup(_) {
+        uses_subgroups = true
+      }
+    }
+    for stmt in f.body {
+      if stmt is @moonnaga.ControlBarrier(@moonnaga.BarrierKind::Subgroup) {
+        uses_subgroups = true
+      }
+    }
+  }
+  for ep in self.shader.entry_points {
+    let ep_func = self.shader.functions.get(ep.function)
+    for expr in ep_func.expressions {
+      if expr is @moonnaga.Expression::Subgroup(_) {
+        uses_subgroups = true
+      }
+    }
+    for stmt in ep_func.body {
+      if stmt is @moonnaga.ControlBarrier(@moonnaga.BarrierKind::Subgroup) {
+        uses_subgroups = true
+      }
+    }
+  }
+  if uses_f16 {
+    self.line("enable f16;")
+  }
+  if uses_subgroups {
+    self.line("enable subgroups;")
+  }
+  if uses_f16 || uses_subgroups {
+    self.blank()
+  }
 }

@@ -57,6 +57,9 @@ pub let scalar_i32 : Scalar = { kind: Sint, width: 4, }
 pub let scalar_u32 : Scalar = { kind: Uint, width: 4, }
 
 ///|
+pub let scalar_f16 : Scalar = { kind: Float, width: 2, }
+
+///|
 pub let scalar_f32 : Scalar = { kind: Float, width: 4, }
 
 ///|

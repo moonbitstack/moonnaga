@@ -26,6 +26,7 @@ pub(all) struct Capabilities {
   push_constant : Bool
   clip_distances : Bool
   dual_source_blending : Bool
+  subgroups : Bool
 }
 
 #derive(@debug.Debug)

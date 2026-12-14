@@ -87,13 +87,21 @@ fn Writer::statement(
         None => self.builder.emit(op_function_call, [0] + arguments)
       }
     }
-    @moonnaga.ControlBarrier(_) =>
-      // Execution and memory scope are both workgroup, which is what a workgroup
-      // barrier orders.
-      self.builder.emit(
-        op_control_barrier,
-        [2, 2, 0x110], // Workgroup, Workgroup, AcquireRelease | WorkgroupMemory
-      )
+    @moonnaga.ControlBarrier(kind) =>
+      if kind == @moonnaga.Subgroup {
+        self.builder.emit(op_control_barrier, [
+          self.uint_constant(3U),
+          self.uint_constant(3U),
+          self.uint_constant(0x10U),
+        ])
+      } else {
+        // Execution and memory scope are both workgroup, which is what a workgroup
+        // barrier orders.
+        self.builder.emit(
+          op_control_barrier,
+          [2, 2, 0x110], // Workgroup, Workgroup, AcquireRelease | WorkgroupMemory
+        )
+      }
     @moonnaga.MemoryBarrier(kind) => {
       let semantics : Word = match kind {
         @moonnaga.Storage => 0x110

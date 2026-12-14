@@ -93,21 +93,21 @@ fn Builder::declare_override(
 /// rather than in a function's.
 fn Builder::begin_module_scope(
   self : Builder,
-) -> (Array[@moonnaga.Expression], Array[Resolved]) {
+) -> (@moonnaga.Arena[@moonnaga.Expression], Array[Resolved]) {
   let saved_exprs = self.exprs
   let saved_kinds = self.kinds
   self.exprs = self.shader().const_expressions
   self.kinds = []
-  (saved_exprs.items, saved_kinds)
+  (saved_exprs, saved_kinds)
 }
 
 ///|
 fn Builder::end_module_scope(
   self : Builder,
-  saved : (Array[@moonnaga.Expression], Array[Resolved]),
+  saved : (@moonnaga.Arena[@moonnaga.Expression], Array[Resolved]),
 ) -> Unit {
   let (exprs, kinds) = saved
-  self.exprs = { items: exprs, }
+  self.exprs = exprs
   self.kinds = kinds
 }
 

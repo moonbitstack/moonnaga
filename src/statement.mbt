@@ -23,6 +23,7 @@ pub(all) enum BarrierKind {
   Workgroup
   Storage
   Texture
+  Subgroup
 }
 
 ///|

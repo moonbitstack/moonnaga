@@ -14,6 +14,7 @@ pub(all) struct Capabilities {
   push_constant : Bool
   clip_distances : Bool
   dual_source_blending : Bool
+  subgroups : Bool
 }
 
 ///|
@@ -25,6 +26,7 @@ pub let capabilities_default : Capabilities = {
   push_constant: false,
   clip_distances: false,
   dual_source_blending: false,
+  subgroups: false,
 }
 
 ///|
@@ -36,6 +38,7 @@ pub let capabilities_all : Capabilities = {
   push_constant: true,
   clip_distances: true,
   dual_source_blending: true,
+  subgroups: true,
 }
 
 ///|
@@ -100,6 +103,47 @@ pub fn validate(
     match check_resources(shader, capabilities) {
       Some(error) => return Err(error)
       None => ()
+    }
+  }
+  if !capabilities.subgroups {
+    for ep in shader.entry_points {
+      let ep_func = shader.functions.get(ep.function)
+      for expr in ep_func.expressions {
+        if expr is @moonnaga.Expression::Subgroup(_) {
+          return Err(
+            refuse("`subgroups` is not enabled", "entry point " + ep.name),
+          )
+        }
+      }
+      for stmt in ep_func.body {
+        if stmt is @moonnaga.ControlBarrier(@moonnaga.BarrierKind::Subgroup) {
+          return Err(
+            refuse("`subgroups` is not enabled", "entry point " + ep.name),
+          )
+        }
+      }
+    }
+    for f in shader.functions {
+      for expr in f.expressions {
+        if expr is @moonnaga.Expression::Subgroup(_) {
+          return Err(
+            refuse(
+              "`subgroups` is not enabled",
+              "function " + f.name.unwrap_or("anon"),
+            ),
+          )
+        }
+      }
+      for stmt in f.body {
+        if stmt is @moonnaga.ControlBarrier(@moonnaga.BarrierKind::Subgroup) {
+          return Err(
+            refuse(
+              "`subgroups` is not enabled",
+              "function " + f.name.unwrap_or("anon"),
+            ),
+          )
+        }
+      }
     }
   }
   Ok({ entry_points: shader.entry_points, })

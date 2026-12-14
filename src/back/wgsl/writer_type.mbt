@@ -161,6 +161,7 @@ fn Writer::literal_text(_self : Writer, literal : @moonnaga.Literal) -> String {
     @moonnaga.I64(value) => value.to_string() + "i"
     @moonnaga.U64(value) => value.to_string() + "u"
     @moonnaga.F32(value) => shortest_f32_text(value) + "f"
+    @moonnaga.F16(value) => shortest_f32_text(value.to_f32()) + "h"
     @moonnaga.F64(value) => float_literal(value, "f")
     @moonnaga.Bool(value) => if value { "true" } else { "false" }
   }

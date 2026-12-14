@@ -2,6 +2,7 @@
 package "moonbitstack/moonnaga/compile"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonnaga",
   "moonbitstack/moonnaga/back/spv",
   "moonbitstack/moonnaga/front/wgsl",
@@ -13,14 +14,63 @@ pub fn parse(StringView) -> Result[@moonnaga.Module, @wgsl.ParseError]
 
 pub fn validate(@moonnaga.Module, capabilities? : @valid.Capabilities) -> Result[@valid.ModuleInfo, @valid.ValidationError]
 
+pub fn write_glsl(@moonnaga.Module, @valid.ModuleInfo) -> String
+
+pub fn write_hlsl(@moonnaga.Module, @valid.ModuleInfo) -> String
+
+pub fn write_msl(@moonnaga.Module, @valid.ModuleInfo) -> String
+
 pub fn write_spirv(@moonnaga.Module, @valid.ModuleInfo) -> Array[Byte] raise @spv.SpvError
 
 pub fn write_wgsl(@moonnaga.Module) -> String
 
 // Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror BackendError {
+  Failed(String)
+}
 
 // Types and methods
+pub struct BackendRegistry {
+  // private fields
+}
+pub fn BackendRegistry::compile(Self, StringView, @moonnaga.Module, @valid.ModuleInfo) -> Bytes raise BackendError
+pub fn BackendRegistry::compile_text(Self, StringView, @moonnaga.Module, @valid.ModuleInfo) -> String raise BackendError
+pub fn BackendRegistry::empty() -> Self
+pub fn BackendRegistry::find(Self, StringView) -> &Backend?
+pub fn BackendRegistry::names(Self) -> Array[String]
+pub fn BackendRegistry::register(Self, &Backend) -> Unit
+pub fn BackendRegistry::standard() -> Self
+
+pub struct GlslBackend {
+}
+pub fn GlslBackend::new() -> Self
+pub impl Backend for GlslBackend
+
+pub struct HlslBackend {
+}
+pub fn HlslBackend::new() -> Self
+pub impl Backend for HlslBackend
+
+pub struct MslBackend {
+}
+pub fn MslBackend::new() -> Self
+pub impl Backend for MslBackend
+
+pub struct SpvBackend {
+}
+pub fn SpvBackend::new() -> Self
+pub impl Backend for SpvBackend
+
+pub struct WgslBackend {
+}
+pub fn WgslBackend::new() -> Self
+pub impl Backend for WgslBackend
 
 // Type aliases
 
 // Traits
+pub(open) trait Backend {
+  fn name(Self) -> String
+  fn emit(Self, @moonnaga.Module, @valid.ModuleInfo) -> Bytes raise BackendError
+}

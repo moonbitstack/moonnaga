@@ -153,6 +153,40 @@ fn Writer::expr_text(
       let target = self.frame_type(frame, handle)
       self.type_text(target) + "(" + self.expr_text(frame, convert.expr) + ")"
     }
+    @moonnaga.Subgroup(sg) => {
+      let name = match sg.op {
+        @moonnaga.Add => "subgroupAdd"
+        @moonnaga.Mul => "subgroupMul"
+        @moonnaga.Min => "subgroupMin"
+        @moonnaga.Max => "subgroupMax"
+        @moonnaga.And => "subgroupAnd"
+        @moonnaga.Or => "subgroupOr"
+        @moonnaga.Xor => "subgroupXor"
+        @moonnaga.ExclusiveAdd => "subgroupExclusiveAdd"
+        @moonnaga.ExclusiveMul => "subgroupExclusiveMul"
+        @moonnaga.InclusiveAdd => "subgroupInclusiveAdd"
+        @moonnaga.InclusiveMul => "subgroupInclusiveMul"
+        @moonnaga.Broadcast => "subgroupBroadcast"
+        @moonnaga.BroadcastFirst => "subgroupBroadcastFirst"
+        @moonnaga.Shuffle => "subgroupShuffle"
+        @moonnaga.ShuffleXor => "subgroupShuffleXor"
+        @moonnaga.ShuffleUp => "subgroupShuffleUp"
+        @moonnaga.ShuffleDown => "subgroupShuffleDown"
+        @moonnaga.Ballot => "subgroupBallot"
+        @moonnaga.SubgroupAll => "subgroupAll"
+        @moonnaga.SubgroupAny => "subgroupAny"
+      }
+      let args : Array[String] = []
+      match sg.arg {
+        Some(a) => args.push(self.expr_text(frame, a))
+        None => ()
+      }
+      match sg.arg2 {
+        Some(b) => args.push(self.expr_text(frame, b))
+        None => ()
+      }
+      name + "(" + args.join(", ") + ")"
+    }
     @moonnaga.CallResult(function) => self.function_name(function) + "()"
     @moonnaga.AtomicResult(_) => "_atomic"
     @moonnaga.WorkGroupUniformLoadResult(pointer) =>

@@ -3,3 +3,8 @@
 // language this library implements: https://www.w3.org/TR/WGSL/
 // Copyright 2026 Leo Cheng
 // SPDX-License-Identifier: Apache-2.0
+
+import {
+  "moonbitstack/moonstl/seq",
+  "moonbitstack/moonnum/fp",
+}

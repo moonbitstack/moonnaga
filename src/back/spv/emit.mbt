@@ -349,6 +349,8 @@ fn Writer::const_word(
           self.builder.emit_result(op_constant, type_id, [
             value.reinterpret_as_uint(),
           ])
+        @moonnaga.F16(value) =>
+          self.builder.emit_result(op_constant, type_id, [value.to_bits()])
         @moonnaga.F64(value) => {
           let bits = value.reinterpret_as_uint64()
           self.builder.emit_result(op_constant, type_id, [

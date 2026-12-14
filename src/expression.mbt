@@ -5,10 +5,11 @@
 /// A literal as the front end read it. The abstract forms are the ones WGSL
 /// gives to an unsuffixed number literal before it is forced into a concrete
 /// type; they never survive validation.
-#derive(Eq, Debug)
+#derive(Eq)
 pub(all) enum Literal {
   F64(Double)
   F32(Float)
+  F16(@fp.F16)
   U32(UInt32)
   I32(Int32)
   U64(UInt64)
@@ -16,6 +17,22 @@ pub(all) enum Literal {
   Bool(Bool)
   AbstractInt(Int64)
   AbstractFloat(Double)
+}
+
+///|
+pub impl Debug for Literal with fn to_repr(self) {
+  match self {
+    F64(v) => Repr::ctor("F64", [(None, Repr(v))])
+    F32(v) => Repr::ctor("F32", [(None, Repr(v))])
+    F16(v) => Repr::ctor("F16", [(None, Repr(v.to_f32()))])
+    U32(v) => Repr::ctor("U32", [(None, Repr(v))])
+    I32(v) => Repr::ctor("I32", [(None, Repr(v))])
+    U64(v) => Repr::ctor("U64", [(None, Repr(v))])
+    I64(v) => Repr::ctor("I64", [(None, Repr(v))])
+    Bool(v) => Repr::ctor("Bool", [(None, Repr(v))])
+    AbstractInt(v) => Repr::ctor("AbstractInt", [(None, Repr(v))])
+    AbstractFloat(v) => Repr::ctor("AbstractFloat", [(None, Repr(v))])
+  }
 }
 
 ///|
@@ -344,6 +361,41 @@ pub(all) struct AtomicResultExpr {
 /// operands by handle, and the front end appends in evaluation order. That is
 /// what lets a writer decide where a temporary is needed without walking the
 /// same subtree twice.
+
+///|
+#derive(Eq, Debug)
+pub(all) enum SubgroupOperation {
+  Add
+  Mul
+  Min
+  Max
+  And
+  Or
+  Xor
+  ExclusiveAdd
+  ExclusiveMul
+  InclusiveAdd
+  InclusiveMul
+  Broadcast
+  BroadcastFirst
+  Shuffle
+  ShuffleXor
+  ShuffleUp
+  ShuffleDown
+  Ballot
+  SubgroupAll
+  SubgroupAny
+}
+
+///|
+#derive(Debug)
+pub(all) struct SubgroupExpr {
+  op : SubgroupOperation
+  arg : Handle?
+  arg2 : Handle?
+}
+
+///|
 #derive(Debug)
 pub(all) enum Expression {
   Literal(Literal)
@@ -369,6 +421,7 @@ pub(all) enum Expression {
   Relational(RelationalExpr)
   Math(MathExpr)
   As(AsExpr)
+  Subgroup(SubgroupExpr)
   CallResult(Handle)
   AtomicResult(AtomicResultExpr)
   WorkGroupUniformLoadResult(Handle)

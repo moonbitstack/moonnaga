@@ -98,11 +98,25 @@ fn Writer::write_header(self : Writer) -> Unit {
   let builder = self.builder
   builder.set_version(self.options.version)
   builder.emit(op_capability, [1U]) // Shader
+  if self.uses_capability("f16") {
+    builder.emit(op_capability, [9U]) // Float16
+    builder.emit(op_capability, [4433U]) // StorageBuffer16BitAccess
+  }
   if self.uses_capability("f64") {
     builder.emit(op_capability, [10U]) // Float64
   }
   if self.uses_capability("i64") {
     builder.emit(op_capability, [11U]) // Int64
+  }
+  if self.uses_subgroups() {
+    builder.emit(op_capability, [61U]) // GroupNonUniform
+    builder.emit(op_capability, [62U]) // GroupNonUniformVote
+    builder.emit(op_capability, [64U]) // GroupNonUniformArithmetic
+    builder.emit(op_capability, [65U]) // GroupNonUniformBallot
+    builder.emit(op_capability, [66U]) // GroupNonUniformShuffle
+  }
+  if self.uses_capability("f16") {
+    builder.emit(10U, string_words("SPV_KHR_16bit_storage")) // OpExtension
   }
   let glsl = builder.emit_typed(
     op_ext_inst_import,
@@ -127,11 +141,15 @@ fn Writer::uses_capability(self : Writer, feature : String) -> Bool {
     }
     match scalar {
       Some(scalar) => {
+        let is_half_float = scalar.kind == @moonnaga.Float && scalar.width == 2
         let is_wide_float = scalar.kind == @moonnaga.Float && scalar.width == 8
         let is_wide_integer = (
             scalar.kind == @moonnaga.Sint || scalar.kind == @moonnaga.Uint
           ) &&
           scalar.width == 8
+        if feature == "f16" && is_half_float {
+          return true
+        }
         if feature == "f64" && is_wide_float {
           return true
         }
@@ -140,6 +158,36 @@ fn Writer::uses_capability(self : Writer, feature : String) -> Bool {
         }
       }
       None => ()
+    }
+  }
+  false
+}
+
+///|
+fn Writer::uses_subgroups(self : Writer) -> Bool {
+  for f in self.shader.functions {
+    for expr in f.expressions {
+      if expr is @moonnaga.Expression::Subgroup(_) {
+        return true
+      }
+    }
+    for stmt in f.body {
+      if stmt is @moonnaga.ControlBarrier(@moonnaga.BarrierKind::Subgroup) {
+        return true
+      }
+    }
+  }
+  for ep in self.shader.entry_points {
+    let ep_func = self.shader.functions.get(ep.function)
+    for expr in ep_func.expressions {
+      if expr is @moonnaga.Expression::Subgroup(_) {
+        return true
+      }
+    }
+    for stmt in ep_func.body {
+      if stmt is @moonnaga.ControlBarrier(@moonnaga.BarrierKind::Subgroup) {
+        return true
+      }
     }
   }
   false

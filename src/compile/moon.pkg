@@ -4,9 +4,17 @@
 // SPDX-License-Identifier: Apache-2.0
 
 import {
+  "moonbitlang/core/encoding/utf8",
   "moonbitstack/moonnaga",
   "moonbitstack/moonnaga/front/wgsl" @front,
   "moonbitstack/moonnaga/valid",
   "moonbitstack/moonnaga/back/wgsl" @text,
   "moonbitstack/moonnaga/back/spv",
+  "moonbitstack/moonnaga/back/msl",
+  "moonbitstack/moonnaga/back/hlsl",
+  "moonbitstack/moonnaga/back/glsl",
 }
+
+import {
+  "moonbitstack/moonnaga/build",
+} for "test"

@@ -1,0 +1,12 @@
+// Typed IR builder + f16 + subgroupAdd example: `moon run src/examples/03-tile-kernel`.
+// Copyright 2026 Leo Cheng
+// SPDX-License-Identifier: Apache-2.0
+
+import {
+  "moonbitstack/moonnaga",
+  "moonbitstack/moonnaga/build",
+  "moonbitstack/moonnaga/compile",
+  "moonbitstack/moonnaga/valid",
+}
+
+pkgtype(kind: "executable")

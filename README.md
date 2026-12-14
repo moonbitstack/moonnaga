@@ -88,10 +88,15 @@ writer.
 |:--|:--|
 | `moonnaga` | the intermediate representation, and the pass that builds it from source |
 | `moonnaga/front/wgsl` | lexer, parser, lowering: WGSL text in, a module out |
+| `moonnaga/build` | typed `ModuleBuilder` and `FunctionBuilder` to construct IR directly |
 | `moonnaga/valid` | the validation rules and the capability record |
 | `moonnaga/back/wgsl` | the module back out as WGSL text |
-| `moonnaga/back/spv` | the module out as a SPIR-V binary |
-| `moonnaga/compile` | the four stages behind one import, for a caller that wants the pipeline rather than a stage |
+| `moonnaga/back/spv` | the module out as a SPIR-V binary (including `f16` and subgroups) |
+| `moonnaga/back/msl` | Metal Shading Language text emitter |
+| `moonnaga/back/hlsl` | HLSL SM 6.0+ text emitter |
+| `moonnaga/back/glsl` | Vulkan GLSL 450 text emitter |
+| `moonnaga/compile` | open `Backend` trait, `BackendRegistry`, and single-import pipeline helpers |
+| `moonnaga/laws` | formal proof-checked alignment and arena bounds invariants (`moon prove`) |
 | `moonnaga/conformance` | the snapshot replay against another compiler's recorded output |
 
 ## The representation
@@ -193,19 +198,48 @@ binding arrays.
 |:--|:--|
 | `src/examples/01-compile` | read, validate and write back one compute shader |
 | `src/examples/02-spirv` | the same shader as a SPIR-V binary, printed as hex |
+| `src/examples/03-tile-kernel` | build an `f16` + `subgroupAdd` kernel via `@build.ModuleBuilder` and emit SPIR-V + GLSL |
 
 ```sh
 moon run src/examples/01-compile
 moon run src/examples/02-spirv | xxd -r -p > add.spv
 spirv-val add.spv
+moon run src/examples/03-tile-kernel --target native
+```
+
+## Typed IR builder and custom backends
+
+Build a module directly with `@build.ModuleBuilder` and dispatch through `@compile.BackendRegistry`:
+
+```mbt check
+///|
+test {
+  let mb = @build.ModuleBuilder::new()
+  let f16_ty = mb.ty_f16()
+  let uvec3_ty = mb.ty_vec(@moonnaga.Tri, @moonnaga.scalar_u32)
+  let inp = mb.add_storage_buffer("inp", group=0, binding=0, elem_ty=f16_ty, stride=2, read_only=true)
+  let outp = mb.add_storage_buffer("outp", group=0, binding=1, elem_ty=f16_ty, stride=2)
+  mb.add_compute_entry("main", (32, 1, 1), fn(fb) {
+    let gid = fb.add_builtin_arg("gid", uvec3_ty, @moonnaga.GlobalInvocationId)
+    let idx = fb.access_index(gid, 0)
+    let val = fb.load(fb.access(fb.global_ptr(inp), idx))
+    let sum = fb.subgroup(@moonnaga.Add, arg=val)
+    fb.store(fb.access(fb.global_ptr(outp), idx), sum)
+    fb.return_void()
+  })
+  let shader = mb.finish()
+  let info = @valid.validate(shader, capabilities=@valid.capabilities_all).unwrap()
+  let reg = @compile.BackendRegistry::standard()
+  assert_true(reg.compile_text("msl", shader, info).contains("simd_sum("))
+  assert_true(reg.compile_text("hlsl", shader, info).contains("WaveActiveSum("))
+  assert_true(reg.compile_text("glsl", shader, info).contains("subgroupAdd("))
+}
 ```
 
 ## Limits
 
 - No GLSL or HLSL front end, and no SPIR-V front end: nothing in the stack
   produces those, and the WebGPU API takes WGSL only.
-- The MSL and HLSL writers are not here yet; the representation and the SPIR-V
-  writer are what the native backends of `moonwgpu` need first.
 - Sampled texture types assume `f32` texels; an integer texture bound through a
   sampled handle is not distinguished yet.
 

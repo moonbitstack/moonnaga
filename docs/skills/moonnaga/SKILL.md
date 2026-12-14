@@ -102,6 +102,34 @@ test {
 }
 ```
 
+## Build IR directly and register custom backends
+
+Use `moonnaga/build` (`ModuleBuilder` / `FunctionBuilder`) to construct shader IR without parsing text, and `@compile.BackendRegistry` to emit `"wgsl"`, `"spirv"`, `"msl"`, `"hlsl"`, `"glsl"`, or any custom `@compile.Backend` implementation:
+
+```mbt check
+///|
+test {
+  let mb = @build.ModuleBuilder::new()
+  let f16_ty = mb.ty_f16()
+  let uvec3_ty = mb.ty_vec(@moonnaga.Tri, @moonnaga.scalar_u32)
+  let inp = mb.add_storage_buffer("inp", group=0, binding=0, elem_ty=f16_ty, stride=2, read_only=true)
+  let outp = mb.add_storage_buffer("outp", group=0, binding=1, elem_ty=f16_ty, stride=2)
+  mb.add_compute_entry("main", (32, 1, 1), fn(fb) {
+    let gid = fb.add_builtin_arg("gid", uvec3_ty, @moonnaga.GlobalInvocationId)
+    let idx = fb.access_index(gid, 0)
+    let val = fb.load(fb.access(fb.global_ptr(inp), idx))
+    let sum = fb.subgroup(@moonnaga.Add, arg=val)
+    fb.store(fb.access(fb.global_ptr(outp), idx), sum)
+    fb.return_void()
+  })
+  let shader = mb.finish()
+  let info = @valid.validate(shader, capabilities=@valid.capabilities_all).unwrap()
+  let reg = @compile.BackendRegistry::standard()
+  assert_true(reg.compile_text("msl", shader, info).contains("simd_sum("))
+  assert_true(reg.compile_text("glsl", shader, info).contains("subgroupAdd("))
+}
+```
+
 ## Things to know
 
 - The library does no I/O: the same code runs on all four targets. Reading a

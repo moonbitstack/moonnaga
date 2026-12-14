@@ -100,9 +100,9 @@
     </div>
     <div class="field folio-head-field">
       <div class="folio-title">
-        <p class="kicker kicker--light">Public interface · v0.0.1</p>
+        <p class="kicker kicker--light">Public interface · v0.1.0</p>
         <h1>Every public name.</h1>
-        <p class="lede folio-lede">410 declarations in 8 packages, read from <code>pkg.generated.mbti</code> and the doc comments beside them.</p>
+        <p class="lede folio-lede">487 declarations in 13 packages, read from <code>pkg.generated.mbti</code> and the doc comments beside them.</p>
       </div>
     </div>
   </section>
@@ -112,18 +112,44 @@
       <input class="spec-filter" id="api-search-bar" type="search" placeholder="Filter by name…" data-placeholder-en="Filter by name…" data-placeholder-zh="按名字筛选…" aria-label="Filter declarations" />
       <h4>Packages</h4>
       <nav aria-label="Package index">
+        <a href="#pkg-back-glsl"><span>moonnaga/back/glsl</span> <small>1</small></a>
+        <a href="#pkg-back-hlsl"><span>moonnaga/back/hlsl</span> <small>1</small></a>
+        <a href="#pkg-back-msl"><span>moonnaga/back/msl</span> <small>1</small></a>
         <a href="#pkg-back-spv"><span>moonnaga/back/spv</span> <small>172</small></a>
         <a href="#pkg-back-wgsl"><span>moonnaga/back/wgsl</span> <small>10</small></a>
-        <a href="#pkg-compile"><span>moonnaga/compile</span> <small>4</small></a>
+        <a href="#pkg-build"><span>moonnaga/build</span> <small>39</small></a>
+        <a href="#pkg-compile"><span>moonnaga/compile</span> <small>32</small></a>
         <a href="#pkg-conformance-corpus"><span>moonnaga/conformance/corpus</span> <small>8</small></a>
         <a href="#pkg-conformance"><span>moonnaga/conformance</span> <small>5</small></a>
         <a href="#pkg-front-wgsl"><span>moonnaga/front/wgsl</span> <small>62</small></a>
-        <a href="#pkg-root"><span>moonnaga</span> <small>141</small></a>
+        <a href="#pkg-laws"><span>moonnaga/laws</span> <small>3</small></a>
+        <a href="#pkg-root"><span>moonnaga</span> <small>145</small></a>
         <a href="#pkg-valid"><span>moonnaga/valid</span> <small>8</small></a>
       </nav>
     </aside>
     <div class="spec-sheet">
-              <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/spv" id="pkg-back-spv">
+              <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/glsl" id="pkg-back-glsl">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/back/glsl</h2><span class="spec-count">1 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_module(@moonnaga.Module, @valid.ModuleInfo) -&gt; String</pre>
+              <p class="spec-doc">Translate a validated `@moonnaga.Module` into Vulkan GLSL 450 source.</p>
+          </article>
+        </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/hlsl" id="pkg-back-hlsl">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/back/hlsl</h2><span class="spec-count">1 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_module(@moonnaga.Module, @valid.ModuleInfo) -&gt; String</pre>
+              <p class="spec-doc">Translate a validated `@moonnaga.Module` into HLSL SM 6.0+ source.</p>
+          </article>
+        </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/msl" id="pkg-back-msl">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/back/msl</h2><span class="spec-count">1 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_module(@moonnaga.Module, @valid.ModuleInfo) -&gt; String</pre>
+              <p class="spec-doc">Translate a validated `@moonnaga.Module` into Metal Shading Language (MSL) source.</p>
+          </article>
+        </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/spv" id="pkg-back-spv">
           <header class="spec-head"><h2>moonbitstack/moonnaga/back/spv</h2><span class="spec-count">172 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub let builtin_clip_distance : UInt32</pre>
@@ -764,8 +790,171 @@
             <pre class="spec-sig" data-nocheck>pub fn Writer::new(@moonnaga.Module) -&gt; Self</pre>
           </article>
         </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/build" id="pkg-build">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/build</h2><span class="spec-count">39 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct FunctionBuilder {
+  // private fields
+}</pre>
+              <p class="spec-doc">Typed builder for a function or entry-point body inside a `ModuleBuilder`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::access(Self, @moonnaga.Handle, @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Dynamic index access `base[index]`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::access_index(Self, @moonnaga.Handle, Int32) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Constant index or struct field access `base[index]`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::add_builtin_arg(Self, String, @moonnaga.Handle, @moonnaga.BuiltIn) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Append a `@builtin(...)` parameter and return its `FunctionArgument` expression handle.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::binary(Self, @moonnaga.BinaryOperator, @moonnaga.Handle, @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a binary arithmetic or comparison expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::cast(Self, @moonnaga.Handle, @moonnaga.Scalar) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a scalar conversion `AsExpr` targeting `scalar`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::const_bool(Self, Bool) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a `bool` literal expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::const_f16(Self, Double) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit an `f16` literal expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::const_f32(Self, Float) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit an `f32` literal expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::const_i32(Self, Int32) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit an `i32` literal expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::const_u32(Self, UInt32) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a `u32` literal expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::global_ptr(Self, @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Reference a module-level global variable as a pointer expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::if_then(Self, @moonnaga.Handle, (Self) -&gt; Unit, else_fn? : (Self) -&gt; Unit) -&gt; Unit</pre>
+              <p class="spec-doc">Emit an `if condition { accept } else { reject }` statement.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::load(Self, @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Load a value from a pointer expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::local_var(Self, String, @moonnaga.Handle, init? : @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Declare a mutable `var` local variable and return its pointer expression handle.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::math(Self, @moonnaga.MathFunction, @moonnaga.Handle, arg1? : @moonnaga.Handle, arg2? : @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a built-in math function expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::return_val(Self, @moonnaga.Handle) -&gt; Unit</pre>
+              <p class="spec-doc">Emit a `return value;` statement.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::return_void(Self) -&gt; Unit</pre>
+              <p class="spec-doc">Emit a `return;` statement.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::select(Self, @moonnaga.Handle, @moonnaga.Handle, @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a `select(reject, accept, condition)` expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::store(Self, @moonnaga.Handle, @moonnaga.Handle) -&gt; Unit</pre>
+              <p class="spec-doc">Emit a store statement `*pointer = value`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::subgroup(Self, @moonnaga.SubgroupOperation, arg? : @moonnaga.Handle, arg2? : @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a subgroup collective/shuffle/ballot expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::subgroup_barrier(Self) -&gt; Unit</pre>
+              <p class="spec-doc">Emit a `subgroupBarrier()` statement.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::unary(Self, @moonnaga.UnaryOperator, @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a unary expression.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::workgroup_barrier(Self) -&gt; Unit</pre>
+              <p class="spec-doc">Emit a `workgroupBarrier()` statement.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct ModuleBuilder {
+  // private fields
+}</pre>
+              <p class="spec-doc">Typed imperative IR builder for `@moonnaga.Module`, eliminating manual WGSL string concatenation in kernel compilers such as `moontile/wgpu`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::add_compute_entry(Self, String, (Int32, Int32, Int32), (FunctionBuilder) -&gt; Unit) -&gt; Unit</pre>
+              <p class="spec-doc">Build and register a `@compute @workgroup_size(wx, wy, wz)` entry point.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::add_storage_buffer(Self, String, group~ : Int32, binding~ : Int32, elem_ty~ : @moonnaga.Handle, stride~ : Int32, read_only? : Bool) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Add a storage buffer global variable at `@group(group) @binding(binding)`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::add_uniform_buffer(Self, String, group~ : Int32, binding~ : Int32, ty~ : @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Add a uniform buffer global variable at `@group(group) @binding(binding)`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::add_workgroup_var(Self, String, ty~ : @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Add a workgroup shared variable.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::finish(Self) -&gt; @moonnaga.Module</pre>
+              <p class="spec-doc">Finalize and return the constructed `@moonnaga.Module`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::new() -&gt; Self</pre>
+              <p class="spec-doc">Create a new empty `ModuleBuilder`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_array(Self, @moonnaga.Handle, count? : Int32, stride~ : Int32) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Intern and return an array type with explicit element `stride` in bytes.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_bool(Self) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Intern and return the boolean scalar type (`bool`).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_f16(Self) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Intern and return the 16-bit float scalar type (`f16`).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_f32(Self) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Intern and return the 32-bit float scalar type (`f32`).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_i32(Self) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Intern and return the 32-bit signed integer scalar type (`i32`).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_struct(Self, String, Array[(String, @moonnaga.Handle, Int32)], span~ : Int32) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Declare a struct type with `(name, ty, offset)` fields.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_u32(Self) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Intern and return the 32-bit unsigned integer scalar type (`u32`).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_vec(Self, @moonnaga.VectorSize, @moonnaga.Scalar) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Intern and return a vector type `vec&lt;size&gt;&lt;&lt;scalar&gt;&gt;`.</p>
+          </article>
+        </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/compile" id="pkg-compile">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/compile</h2><span class="spec-count">4 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/compile</h2><span class="spec-count">32 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn parse(StringView) -&gt; Result[@moonnaga.Module, @wgsl.ParseError]</pre>
               <p class="spec-doc">Reads WGSL into a module, or says where it stopped reading.</p>
@@ -775,12 +964,136 @@
               <p class="spec-doc">Checks a module against the language and the capabilities a device offers.</p>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_glsl(@moonnaga.Module, @valid.ModuleInfo) -&gt; String</pre>
+              <p class="spec-doc">Writes a module as Vulkan GLSL 450 source.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_hlsl(@moonnaga.Module, @valid.ModuleInfo) -&gt; String</pre>
+              <p class="spec-doc">Writes a module as HLSL SM 6.0+ source.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_msl(@moonnaga.Module, @valid.ModuleInfo) -&gt; String</pre>
+              <p class="spec-doc">Writes a module as Metal Shading Language (MSL) source.</p>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn write_spirv(@moonnaga.Module, @valid.ModuleInfo) -&gt; Array[Byte] raise @spv.SpvError</pre>
               <p class="spec-doc">Writes a module as a SPIR-V binary.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn write_wgsl(@moonnaga.Module) -&gt; String</pre>
               <p class="spec-doc">Writes a module back as WGSL.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) suberror BackendError {
+  Failed(String)
+}</pre>
+              <p class="spec-doc">Error raised when a shader backend cannot emit a module.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct BackendRegistry {
+  // private fields
+}</pre>
+              <p class="spec-doc">Mutable registry of shader backends supporting priority override and custom third-party `&amp;Backend` registration.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn BackendRegistry::compile(Self, StringView, @moonnaga.Module, @valid.ModuleInfo) -&gt; Bytes raise BackendError</pre>
+              <p class="spec-doc">Emit target bytes for `shader` using the named backend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn BackendRegistry::compile_text(Self, StringView, @moonnaga.Module, @valid.ModuleInfo) -&gt; String raise BackendError</pre>
+              <p class="spec-doc">Emit UTF-8 text for `shader` using the named text backend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn BackendRegistry::empty() -&gt; Self</pre>
+              <p class="spec-doc">Create an empty backend registry.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn BackendRegistry::find(Self, StringView) -&gt; &amp;Backend?</pre>
+              <p class="spec-doc">Look up a registered backend by name (case-insensitive).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn BackendRegistry::names(Self) -&gt; Array[String]</pre>
+              <p class="spec-doc">Return the names of all registered backends in priority order.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn BackendRegistry::register(Self, &amp;Backend) -&gt; Unit</pre>
+              <p class="spec-doc">Register a backend at highest priority, replacing any existing entry with the same lowercase `name()`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn BackendRegistry::standard() -&gt; Self</pre>
+              <p class="spec-doc">Create a registry pre-populated with `"wgsl"`, `"spirv"`, `"msl"`, `"hlsl"`, and `"glsl"`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct GlslBackend {
+}</pre>
+              <p class="spec-doc">Built-in Vulkan GLSL 450 backend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn GlslBackend::new() -&gt; Self</pre>
+              <p class="spec-doc">Create a `GlslBackend`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl Backend for GlslBackend</pre>
+              <p class="spec-doc">Open shader target backend contract. Third-party callers implement `Backend` and register it on `BackendRegistry` to add custom targets (e.g. PTX/CUDA, Air, DXIL) or override built-in backends.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct HlslBackend {
+}</pre>
+              <p class="spec-doc">Built-in HLSL SM 6.0+ backend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn HlslBackend::new() -&gt; Self</pre>
+              <p class="spec-doc">Create an `HlslBackend`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl Backend for HlslBackend</pre>
+              <p class="spec-doc">Open shader target backend contract. Third-party callers implement `Backend` and register it on `BackendRegistry` to add custom targets (e.g. PTX/CUDA, Air, DXIL) or override built-in backends.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct MslBackend {
+}</pre>
+              <p class="spec-doc">Built-in Metal Shading Language backend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslBackend::new() -&gt; Self</pre>
+              <p class="spec-doc">Create an `MslBackend`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl Backend for MslBackend</pre>
+              <p class="spec-doc">Open shader target backend contract. Third-party callers implement `Backend` and register it on `BackendRegistry` to add custom targets (e.g. PTX/CUDA, Air, DXIL) or override built-in backends.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct SpvBackend {
+}</pre>
+              <p class="spec-doc">Built-in SPIR-V binary backend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn SpvBackend::new() -&gt; Self</pre>
+              <p class="spec-doc">Create a `SpvBackend`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl Backend for SpvBackend</pre>
+              <p class="spec-doc">Open shader target backend contract. Third-party callers implement `Backend` and register it on `BackendRegistry` to add custom targets (e.g. PTX/CUDA, Air, DXIL) or override built-in backends.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct WgslBackend {
+}</pre>
+              <p class="spec-doc">Built-in WGSL text backend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn WgslBackend::new() -&gt; Self</pre>
+              <p class="spec-doc">Create a `WgslBackend`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl Backend for WgslBackend</pre>
+              <p class="spec-doc">Open shader target backend contract. Third-party callers implement `Backend` and register it on `BackendRegistry` to add custom targets (e.g. PTX/CUDA, Air, DXIL) or override built-in backends.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(open) trait Backend {
+  fn name(Self) -&gt; String
+  fn emit(Self, @moonnaga.Module, @valid.ModuleInfo) -&gt; Bytes raise BackendError
+}</pre>
+              <p class="spec-doc">Open shader target backend contract. Third-party callers implement `Backend` and register it on `BackendRegistry` to add custom targets (e.g. PTX/CUDA, Air, DXIL) or override built-in backends.</p>
           </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/conformance/corpus" id="pkg-conformance-corpus">
@@ -1328,8 +1641,23 @@
 }</pre>
           </article>
         </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/laws" id="pkg-laws">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/laws</h2><span class="spec-count">3 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn align_to_16(Int32) -&gt; Int32</pre>
+              <p class="spec-doc">Align a non-negative byte offset up to a 16-byte uniform buffer boundary.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn align_to_4(Int32) -&gt; Int32</pre>
+              <p class="spec-doc">Align a non-negative byte offset up to a 4-byte SPIR-V word boundary.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn handle_in_bounds(Int32, Int32) -&gt; Bool</pre>
+              <p class="spec-doc">Check whether an arena handle index lies strictly within `[0, arena_len)`.</p>
+          </article>
+        </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga" id="pkg-root">
-          <header class="spec-head"><h2>moonbitstack/moonnaga</h2><span class="spec-count">141 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga</h2><span class="spec-count">145 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn align_to(Int32, Int32) -&gt; Int32</pre>
           </article>
@@ -1344,6 +1672,9 @@
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub let scalar_bool : Scalar</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub let scalar_f16 : Scalar</pre>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub let scalar_f32 : Scalar</pre>
@@ -1406,17 +1737,17 @@
               <p class="spec-doc">Where a variable lives, which is what decides who may write it and how it reaches the GPU.</p>
           </article>
           <article class="spec">
-            <pre class="spec-sig" data-nocheck>pub(all) struct Arena[T] {
-  items : Array[T]
+            <pre class="spec-sig" data-nocheck>pub struct Arena[T] {
+  // private fields
 }</pre>
-              <p class="spec-doc">A dense, append-only store, which is how the module keeps types, constants, globals, functions, expressions and statements addressable. Nothing is ever removed: the front end appends, and a later pass rewrites entries in place. Order is insertion order, and it is load-bearing — the writers walk the arenas in that order, so a module that has been compacted writes out differently from one that has not.</p>
+              <p class="spec-doc">A dense, append-only store backed by `@seq.Arena`, which keeps types, constants, globals, functions, expressions and statements addressable.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn[T] Arena::add(Self[T], T) -&gt; Handle</pre>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn[T] Arena::compact(Self[T], (Handle, T) -&gt; Bool) -&gt; (Self[T], Array[Int32])</pre>
-              <p class="spec-doc">Rebuilds the arena from the entries `keep` selects, remapping handles. The writers name temporaries after handle indices, so a module that still holds entries nobody refers to writes out with gaps in those names. A compaction pass drops the unreachable entries first; this is the mechanism it uses, and the remap table it returns is how the caller rewrites its own references.</p>
+              <p class="spec-doc">Rebuilds the arena from the entries `keep` selects, remapping handles.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn[T] Arena::each(Self[T], (Handle, T) -&gt; Unit) -&gt; Unit</pre>
@@ -1512,6 +1843,7 @@
   Workgroup
   Storage
   Texture
+  Subgroup
 }</pre>
               <p class="spec-doc">Which memories a barrier orders.</p>
           </article>
@@ -1677,12 +2009,12 @@
   Relational(RelationalExpr)
   Math(MathExpr)
   As(AsExpr)
+  Subgroup(SubgroupExpr)
   CallResult(Handle)
   AtomicResult(AtomicResultExpr)
   WorkGroupUniformLoadResult(Handle)
   ArrayLength(Handle)
 }</pre>
-              <p class="spec-doc">One expression of a function or of a constant initialiser. Expressions are a flat arena rather than a tree: a node refers to its operands by handle, and the front end appends in evaluation order. That is what lets a writer decide where a temporary is needed without walking the same subtree twice.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct Function {
@@ -1835,6 +2167,7 @@
             <pre class="spec-sig" data-nocheck>pub(all) enum Literal {
   F64(Double)
   F32(Float)
+  F16(@fp.F16)
   U32(UInt32)
   I32(Int32)
   U64(UInt64)
@@ -1844,6 +2177,9 @@
   AbstractFloat(Double)
 }</pre>
               <p class="spec-doc">A literal as the front end read it. The abstract forms are the ones WGSL gives to an unsuffixed number literal before it is forced into a concrete type; they never survive validation.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl @debug.Debug for Literal</pre>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct LocalVariable {
@@ -2203,6 +2539,37 @@
 }</pre>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct SubgroupExpr {
+  op : SubgroupOperation
+  arg : Handle?
+  arg2 : Handle?
+}</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) enum SubgroupOperation {
+  Add
+  Mul
+  Min
+  Max
+  And
+  Or
+  Xor
+  ExclusiveAdd
+  ExclusiveMul
+  InclusiveAdd
+  InclusiveMul
+  Broadcast
+  BroadcastFirst
+  Shuffle
+  ShuffleXor
+  ShuffleUp
+  ShuffleDown
+  Ballot
+  SubgroupAll
+  SubgroupAny
+}</pre>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct SwitchCase {
   value : SwitchValue
   body : Array[Statement]
@@ -2355,6 +2722,7 @@
   push_constant : Bool
   clip_distances : Bool
   dual_source_blending : Bool
+  subgroups : Bool
 }</pre>
               <p class="spec-doc">The optional language features a validation run allows. Each one matches a WebGPU feature: a module that needs one is refused unless it is asked for, which is what keeps a shader from being accepted here and refused by the device that has to run it.</p>
           </article>

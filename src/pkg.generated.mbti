@@ -3,6 +3,7 @@ package "moonbitstack/moonnaga"
 
 import {
   "moonbitlang/core/debug",
+  "moonbitstack/moonnum/fp",
 }
 
 // Values
@@ -15,6 +16,8 @@ pub fn float(Int32) -> Scalar
 pub fn location_of(StringView, Int32) -> SourceLocation
 
 pub let scalar_bool : Scalar
+
+pub let scalar_f16 : Scalar
 
 pub let scalar_f32 : Scalar
 
@@ -67,8 +70,8 @@ pub(all) enum AddressSpace {
   Handle
 }
 
-pub(all) struct Arena[T] {
-  items : Array[T]
+pub struct Arena[T] {
+  // private fields
 }
 pub fn[T] Arena::add(Self[T], T) -> Handle
 pub fn[T] Arena::compact(Self[T], (Handle, T) -> Bool) -> (Self[T], Array[Int32])
@@ -142,6 +145,7 @@ pub(all) enum BarrierKind {
   Workgroup
   Storage
   Texture
+  Subgroup
 }
 
 #derive(@debug.Debug)
@@ -303,6 +307,7 @@ pub(all) enum Expression {
   Relational(RelationalExpr)
   Math(MathExpr)
   As(AsExpr)
+  Subgroup(SubgroupExpr)
   CallResult(Handle)
   AtomicResult(AtomicResultExpr)
   WorkGroupUniformLoadResult(Handle)
@@ -445,10 +450,11 @@ pub(all) struct Layout {
   alignment : Int32
 }
 
-#derive(Eq, @debug.Debug)
+#derive(Eq)
 pub(all) enum Literal {
   F64(Double)
   F32(Float)
+  F16(@fp.F16)
   U32(UInt32)
   I32(Int32)
   U64(UInt64)
@@ -457,6 +463,7 @@ pub(all) enum Literal {
   AbstractInt(Int64)
   AbstractFloat(Double)
 }
+pub impl @debug.Debug for Literal
 
 #derive(@debug.Debug)
 pub(all) struct LocalVariable {
@@ -762,6 +769,37 @@ pub(all) struct StructMember {
 pub(all) struct StructType {
   members : Array[StructMember]
   span : Int32
+}
+
+#derive(@debug.Debug)
+pub(all) struct SubgroupExpr {
+  op : SubgroupOperation
+  arg : Handle?
+  arg2 : Handle?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum SubgroupOperation {
+  Add
+  Mul
+  Min
+  Max
+  And
+  Or
+  Xor
+  ExclusiveAdd
+  ExclusiveMul
+  InclusiveAdd
+  InclusiveMul
+  Broadcast
+  BroadcastFirst
+  Shuffle
+  ShuffleXor
+  ShuffleUp
+  ShuffleDown
+  Ballot
+  SubgroupAll
+  SubgroupAny
 }
 
 #derive(@debug.Debug)
