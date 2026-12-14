@@ -280,6 +280,11 @@ pub fn write_module(
     out.push("#extension GL_KHR_shader_subgroup_arithmetic : require")
     out.push("#extension GL_KHR_shader_subgroup_ballot : require")
     out.push("#extension GL_KHR_shader_subgroup_shuffle : require")
+    if uses_f16 {
+      out.push(
+        "#extension GL_EXT_shader_subgroup_extended_types_float16 : require",
+      )
+    }
   }
   out.push("")
 
