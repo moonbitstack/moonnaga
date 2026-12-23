@@ -1,6 +1,6 @@
 name = "moonbitstack/moonnaga"
 
-version = "0.1.3"
+version = "0.2.0"
 
 readme = "README.md"
 
@@ -29,6 +29,9 @@ keywords = [
   "binding",
   "entry point",
   "reflection",
+  "naga",
+  "tint",
+  "spirv-cross",
 ]
 
 description = "A WGSL front end: shader source in, validated intermediate representation and SPIR-V out."
@@ -36,6 +39,6 @@ description = "A WGSL front end: shader source in, validated intermediate repres
 source = "src"
 
 import {
-  "moonbitstack/moonstl@0.6.1",
-  "moonbitstack/moonnum@0.4.3",
+  "moonbitstack/moonstl@0.7.0",
+  "moonbitstack/moonnum@0.5.0",
 }

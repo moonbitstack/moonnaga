@@ -138,8 +138,8 @@ pub impl Backend for GlslBackend with fn emit(_self, shader, info) {
 ///|
 /// Mutable registry of shader backends supporting priority override and custom
 /// third-party `&Backend` registration.
-pub struct BackendRegistry {
-  priv entries : Array[&Backend]
+struct BackendRegistry {
+  entries : Array[&Backend]
 }
 
 ///|

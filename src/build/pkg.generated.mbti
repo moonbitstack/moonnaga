@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonnaga/build"
 
 import {
@@ -10,9 +10,7 @@ import {
 // Errors
 
 // Types and methods
-pub struct FunctionBuilder {
-  // private fields
-}
+type FunctionBuilder
 pub fn FunctionBuilder::access(Self, @moonnaga.Handle, @moonnaga.Handle) -> @moonnaga.Handle
 pub fn FunctionBuilder::access_index(Self, @moonnaga.Handle, Int32) -> @moonnaga.Handle
 pub fn FunctionBuilder::add_builtin_arg(Self, String, @moonnaga.Handle, @moonnaga.BuiltIn) -> @moonnaga.Handle
@@ -37,9 +35,7 @@ pub fn FunctionBuilder::subgroup_barrier(Self) -> Unit
 pub fn FunctionBuilder::unary(Self, @moonnaga.UnaryOperator, @moonnaga.Handle) -> @moonnaga.Handle
 pub fn FunctionBuilder::workgroup_barrier(Self) -> Unit
 
-pub struct ModuleBuilder {
-  // private fields
-}
+type ModuleBuilder
 pub fn ModuleBuilder::add_compute_entry(Self, String, (Int32, Int32, Int32), (FunctionBuilder) -> Unit) -> Unit
 pub fn ModuleBuilder::add_storage_buffer(Self, String, group~ : Int32, binding~ : Int32, elem_ty~ : @moonnaga.Handle, stride~ : Int32, read_only? : Bool) -> @moonnaga.Handle
 pub fn ModuleBuilder::add_uniform_buffer(Self, String, group~ : Int32, binding~ : Int32, ty~ : @moonnaga.Handle) -> @moonnaga.Handle

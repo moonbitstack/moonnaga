@@ -4,9 +4,9 @@
 ///|
 /// Typed imperative IR builder for `@moonnaga.Module`, eliminating manual WGSL
 /// string concatenation in kernel compilers such as `moontile/wgpu`.
-pub struct ModuleBuilder {
-  priv shader : @moonnaga.Module
-  priv type_cache : Map[String, @moonnaga.Handle]
+struct ModuleBuilder {
+  shader : @moonnaga.Module
+  type_cache : Map[String, @moonnaga.Handle]
 }
 
 ///|
@@ -218,11 +218,11 @@ pub fn ModuleBuilder::finish(self : ModuleBuilder) -> @moonnaga.Module {
 
 ///|
 /// Typed builder for a function or entry-point body inside a `ModuleBuilder`.
-pub struct FunctionBuilder {
-  priv shader : @moonnaga.Module
-  priv mod_builder : ModuleBuilder
-  priv func : @moonnaga.Function
-  priv mut stmts : Array[@moonnaga.Statement]
+struct FunctionBuilder {
+  shader : @moonnaga.Module
+  mod_builder : ModuleBuilder
+  func : @moonnaga.Function
+  mut stmts : Array[@moonnaga.Statement]
 }
 
 ///|

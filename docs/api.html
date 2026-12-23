@@ -100,7 +100,7 @@
     </div>
     <div class="field folio-head-field">
       <div class="folio-title">
-        <p class="kicker kicker--light">Public interface · v0.1.3</p>
+        <p class="kicker kicker--light">Public interface · v0.2.0</p>
         <h1>Every public name.</h1>
         <p class="lede folio-lede">487 declarations in 13 packages, read from <code>pkg.generated.mbti</code> and the doc comments beside them.</p>
       </div>
@@ -793,9 +793,7 @@
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/build" id="pkg-build">
           <header class="spec-head"><h2>moonbitstack/moonnaga/build</h2><span class="spec-count">39 items</span></header>
           <article class="spec">
-            <pre class="spec-sig" data-nocheck>pub struct FunctionBuilder {
-  // private fields
-}</pre>
+            <pre class="spec-sig" data-nocheck>type FunctionBuilder</pre>
               <p class="spec-doc">Typed builder for a function or entry-point body inside a `ModuleBuilder`.</p>
           </article>
           <article class="spec">
@@ -891,9 +889,7 @@
               <p class="spec-doc">Emit a `workgroupBarrier()` statement.</p>
           </article>
           <article class="spec">
-            <pre class="spec-sig" data-nocheck>pub struct ModuleBuilder {
-  // private fields
-}</pre>
+            <pre class="spec-sig" data-nocheck>type ModuleBuilder</pre>
               <p class="spec-doc">Typed imperative IR builder for `@moonnaga.Module`, eliminating manual WGSL string concatenation in kernel compilers such as `moontile/wgpu`.</p>
           </article>
           <article class="spec">
@@ -990,9 +986,7 @@
               <p class="spec-doc">Error raised when a shader backend cannot emit a module.</p>
           </article>
           <article class="spec">
-            <pre class="spec-sig" data-nocheck>pub struct BackendRegistry {
-  // private fields
-}</pre>
+            <pre class="spec-sig" data-nocheck>type BackendRegistry</pre>
               <p class="spec-doc">Mutable registry of shader backends supporting priority override and custom third-party `&amp;Backend` registration.</p>
           </article>
           <article class="spec">
@@ -1737,9 +1731,7 @@
               <p class="spec-doc">Where a variable lives, which is what decides who may write it and how it reaches the GPU.</p>
           </article>
           <article class="spec">
-            <pre class="spec-sig" data-nocheck>pub struct Arena[T] {
-  // private fields
-}</pre>
+            <pre class="spec-sig" data-nocheck>type Arena[T]</pre>
               <p class="spec-doc">A dense, append-only store backed by `@seq.Arena`, which keeps types, constants, globals, functions, expressions and statements addressable.</p>
           </article>
           <article class="spec">

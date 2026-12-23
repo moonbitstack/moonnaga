@@ -13,7 +13,7 @@ OUT = ROOT / "docs" / "api.html"
 INDEX = ROOT / "docs" / "index.html"
 
 DECL_SRC = re.compile(
-    r"^pub(?:\([a-z]+\))?\s+(?:fn(?:\[[^\]]*\])?|let|struct|enum|suberror|trait|type)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)"
+    r"^(?:pub(?:\([a-z]+\))?\s+)?(?:fn(?:\[[^\]]*\])?|let|struct|enum|suberror|trait|type)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)"
 )
 SKIP_IMPL = re.compile(r"::(equal|not_equal|output|to_string|to_repr|hash|hash_combine|compare)\(")
 
@@ -59,12 +59,12 @@ def parse_mbti(mbti_path: pathlib.Path):
                 entries.append(cur)
                 cur = None
             continue
-        if not line.startswith("pub"):
+        if not (line.startswith("pub") or line.startswith("type ") or line.startswith("struct ")):
             continue
         if SKIP_IMPL.search(line):
             continue
         name_m = re.search(
-            r"^pub(?:\([a-z]+\))?\s+(?:fn(?:\[[^\]]*\])?|let|struct|enum|suberror|trait|type|impl(?:\[[^\]]*\])?)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)",
+            r"^(?:pub(?:\([a-z]+\))?\s+)?(?:fn(?:\[[^\]]*\])?|let|struct|enum|suberror|trait|type|impl(?:\[[^\]]*\])?)\s+([A-Za-z_]\w*(?:::[A-Za-z_]\w*)?)",
             line,
         )
         key = name_m.group(1) if name_m else line

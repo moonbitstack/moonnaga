@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonnaga"
 
 import {
@@ -70,9 +70,7 @@ pub(all) enum AddressSpace {
   Handle
 }
 
-pub struct Arena[T] {
-  // private fields
-}
+type Arena[T]
 pub fn[T] Arena::add(Self[T], T) -> Handle
 pub fn[T] Arena::compact(Self[T], (Handle, T) -> Bool) -> (Self[T], Array[Int32])
 pub fn[T] Arena::each(Self[T], (Handle, T) -> Unit) -> Unit

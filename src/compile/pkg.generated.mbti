@@ -1,4 +1,4 @@
-// Generated using `moon info`, DON'T EDIT IT
+// Generated file, DON'T EDIT IT
 package "moonbitstack/moonnaga/compile"
 
 import {
@@ -31,9 +31,7 @@ pub(all) suberror BackendError {
 }
 
 // Types and methods
-pub struct BackendRegistry {
-  // private fields
-}
+type BackendRegistry
 pub fn BackendRegistry::compile(Self, StringView, @moonnaga.Module, @valid.ModuleInfo) -> Bytes raise BackendError
 pub fn BackendRegistry::compile_text(Self, StringView, @moonnaga.Module, @valid.ModuleInfo) -> String raise BackendError
 pub fn BackendRegistry::empty() -> Self

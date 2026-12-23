@@ -25,8 +25,8 @@ pub fn Handle::to_int(self : Handle) -> Int32 {
 ///|
 /// A dense, append-only store backed by `@seq.Arena`, which keeps types,
 /// constants, globals, functions, expressions and statements addressable.
-pub struct Arena[T] {
-  priv inner : @seq.Arena[T]
+struct Arena[T] {
+  inner : @seq.Arena[T]
 }
 
 ///|
