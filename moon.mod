@@ -1,6 +1,6 @@
 name = "moonbitstack/moonnaga"
 
-version = "0.2.1"
+version = "0.2.2"
 
 readme = "README.md"
 
@@ -39,6 +39,6 @@ description = "A WGSL front end: shader source in, validated intermediate repres
 source = "src"
 
 import {
-  "moonbitstack/moonstl@0.7.1",
-  "moonbitstack/moonnum@0.5.0",
+  "moonbitstack/moonstl@0.7.2",
+  "moonbitstack/moonnum@0.6.1",
 }
