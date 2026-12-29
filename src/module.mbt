@@ -339,6 +339,7 @@ pub fn TypeInner::name(self : TypeInner) -> String {
     AccelerationStructure(_) => "acceleration_structure"
     RayQuery(_) => "ray_query"
     BindingArray(_) => "binding_array"
+    CoopMatrix(cm) => "coop_mat\{cm.rows}x\{cm.cols}<\{scalar_name(cm.scalar)}>"
   }
 }
 

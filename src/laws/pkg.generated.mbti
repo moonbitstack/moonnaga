@@ -4,9 +4,27 @@ package "moonbitstack/moonnaga/laws"
 // Values
 pub fn align_to_16(Int32) -> Int32
 
+pub fn align_to_16_idempotent(Int32) -> Int32
+
 pub fn align_to_4(Int32) -> Int32
 
+pub fn align_to_4_idempotent(Int32) -> Int32
+
+pub fn binding_slot_injective(Int32, Int32, Int32) -> Int32
+
+pub fn clamp_index_idempotent(Int32, Int32) -> Int32
+
+pub fn clamp_index_in_bounds(Int32, Int32) -> Int32
+
+pub fn compact_remap_valid(Int32, Int32) -> Int32
+
 pub fn handle_in_bounds(Int32, Int32) -> Bool
+
+pub fn spirv_string_words(Int32) -> Int32
+
+pub fn std140_span_covers(Int32) -> Int32
+
+pub fn vec3_align_is_vec4(Int32) -> Int32
 
 // Errors
 

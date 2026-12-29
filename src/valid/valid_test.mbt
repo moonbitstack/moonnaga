@@ -65,3 +65,74 @@ test "a resource variable has to be a texture or a sampler" {
   // tested is the one that refuses a *handle*-space variable of the wrong type.
   assert_true(@valid.validate(shader) is Ok(_))
 }
+
+///|
+test "check_limits rejects oversized workgroup arrays" {
+  let shader = @moonnaga.Module::new()
+  let f32_ty = shader.types.add({
+    name: None,
+    inner: @moonnaga.Scalar(@moonnaga.scalar_f32),
+  })
+  let arr_ty = shader.types.add({
+    name: None,
+    inner: @moonnaga.Array({
+      base: f32_ty,
+      size: @moonnaga.Fixed(16384),
+      stride: 4,
+    }),
+  })
+  ignore(
+    shader.global_variables.add({
+      name: Some("huge"),
+      space: @moonnaga.WorkGroup,
+      binding: None,
+      ty: arr_ty,
+      init: None,
+    }),
+  )
+  let violations = @valid.check_limits(shader, @valid.Limits::default())
+  assert_true(!violations.is_empty())
+  assert_eq(violations[0].kind, "max_workgroup_bytes")
+}
+
+///|
+test "check_uniformity flags barrier under non-uniform invocation branch" {
+  let shader = @moonnaga.Module::new()
+  let bool_ty = shader.types.add({
+    name: None,
+    inner: @moonnaga.Scalar(@moonnaga.scalar_bool),
+  })
+  let u32_ty = shader.types.add({
+    name: None,
+    inner: @moonnaga.Scalar(@moonnaga.scalar_u32),
+  })
+  let func = @moonnaga.Function::new()
+  func.arguments.push({
+    name: Some("lid"),
+    ty: u32_ty,
+    binding: Some(@moonnaga.BuiltIn(@moonnaga.LocalInvocationIndex)),
+    interpolate: None,
+  })
+  let arg_h = func.expressions.add(@moonnaga.FunctionArgument(0))
+  func.expr_types.push(u32_ty)
+  func.expr_spaces.push(None)
+  let zero_h = func.expressions.add(@moonnaga.Literal(@moonnaga.U32(0U)))
+  func.expr_types.push(u32_ty)
+  func.expr_spaces.push(None)
+  let cond_h = func.expressions.add(
+    @moonnaga.Binary({ op: @moonnaga.Equal, left: arg_h, right: zero_h, }),
+  )
+  func.expr_types.push(bool_ty)
+  func.expr_spaces.push(None)
+  func.body.push(
+    @moonnaga.If({
+      condition: cond_h,
+      accept: [@moonnaga.ControlBarrier(@moonnaga.Workgroup)],
+      reject: [],
+    }),
+  )
+  ignore(shader.functions.add({ ..func, name: Some("cs"), }))
+  let issues = @valid.check_uniformity(shader)
+  assert_eq(issues.length(), 1)
+  assert_eq(issues[0].operation, "workgroupBarrier")
+}

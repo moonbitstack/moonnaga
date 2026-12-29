@@ -184,6 +184,13 @@ pub(all) struct ForParts {
   body : Array[Stmt]
 }
 
+type FrontendRegistry
+pub fn FrontendRegistry::empty() -> Self
+pub fn FrontendRegistry::find(Self, StringView) -> &Frontend?
+pub fn FrontendRegistry::parse(Self, StringView, Bytes) -> @moonnaga.Module raise Failed
+pub fn FrontendRegistry::register(Self, &Frontend) -> Unit
+pub fn FrontendRegistry::standard() -> Self
+
 #derive(Eq, @debug.Debug)
 pub(all) struct NumberLit {
   text : String
@@ -419,6 +426,15 @@ pub(all) struct VarDecl {
   span : @moonnaga.Span
 }
 
+pub struct WgslFrontend {
+}
+pub fn WgslFrontend::new() -> Self
+pub impl Frontend for WgslFrontend
+
 // Type aliases
 
 // Traits
+pub(open) trait Frontend {
+  fn name(Self) -> String
+  fn parse(Self, Bytes) -> @moonnaga.Module raise Failed
+}

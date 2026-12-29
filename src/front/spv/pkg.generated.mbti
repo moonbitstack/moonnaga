@@ -1,0 +1,25 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonnaga/front/spv"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnaga",
+}
+
+// Values
+pub fn parse_spirv(Bytes) -> @moonnaga.Module raise SpvReadError
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror SpvReadError {
+  Truncated
+  BadMagic(UInt32)
+  BadInstruction(Int32)
+  BadBound(UInt32)
+}
+
+// Types and methods
+
+// Type aliases
+
+// Traits

@@ -2,6 +2,7 @@
 package "moonbitstack/moonnaga/back/wgsl"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonnaga",
 }
 
@@ -11,6 +12,8 @@ pub fn float_literal(Double, String) -> String
 pub fn join_with(Array[String], String) -> String
 
 pub fn write_module(@moonnaga.Module) -> String
+
+pub fn write_module_with_mode(@moonnaga.Module, WgslMode) -> String
 
 // Errors
 
@@ -25,6 +28,13 @@ pub(all) struct Namer {
 pub fn Namer::new() -> Self
 pub fn Namer::reserve(Self, String) -> Unit
 pub fn Namer::unique(Self, String) -> String
+
+#derive(Eq, @debug.Debug)
+pub(all) enum WgslMode {
+  Pretty
+  Compact
+  Minify
+}
 
 pub(all) struct Writer {
   shader : @moonnaga.Module

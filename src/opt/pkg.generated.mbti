@@ -1,0 +1,71 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonnaga/opt"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnaga",
+}
+
+// Values
+pub fn clamp_index(Int32, Int32) -> Int32
+
+pub fn compute_layout(@moonnaga.Module, @moonnaga.Handle, LayoutRule) -> TypeLayout
+
+pub fn eliminate_dead_functions(@moonnaga.Module) -> @moonnaga.Module
+
+pub fn inject_bounds_checks(@moonnaga.Module, BoundsCheckPolicy) -> Int32
+
+pub fn normalize_layouts(@moonnaga.Module, LayoutRule) -> Unit
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) enum BoundsCheckPolicy {
+  Restrict
+  ReadZeroSkipWrite
+  Unchecked
+}
+
+pub struct BoundsPass {
+  policy : BoundsCheckPolicy
+}
+pub fn BoundsPass::new(BoundsCheckPolicy) -> Self
+pub impl IrPass for BoundsPass
+
+pub struct DcePass {
+}
+pub fn DcePass::new() -> Self
+pub impl IrPass for DcePass
+
+#derive(Eq, @debug.Debug)
+pub(all) enum LayoutRule {
+  Std140
+  Std430
+}
+
+pub struct LegalizePass {
+}
+pub fn LegalizePass::new() -> Self
+pub impl IrPass for LegalizePass
+
+type PassPipeline
+pub fn PassPipeline::add(Self, &IrPass) -> Self
+pub fn PassPipeline::names(Self) -> Array[String]
+pub fn PassPipeline::new() -> Self
+pub fn PassPipeline::run(Self, @moonnaga.Module) -> @moonnaga.Module
+
+#derive(Eq, @debug.Debug)
+pub(all) struct TypeLayout {
+  size : Int32
+  alignment : Int32
+  stride : Int32
+}
+
+// Type aliases
+
+// Traits
+pub(open) trait IrPass {
+  fn name(Self) -> String
+  fn run(Self, @moonnaga.Module) -> @moonnaga.Module
+}

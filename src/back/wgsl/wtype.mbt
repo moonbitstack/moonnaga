@@ -75,6 +75,8 @@ fn Writer::inner_text(self : Writer, inner : @moonnaga.TypeInner) -> String {
       }
     @moonnaga.AccelerationStructure(_) => "acceleration_structure"
     @moonnaga.RayQuery(_) => "ray_query"
+    @moonnaga.CoopMatrix(cm) =>
+      "coop_mat\{cm.rows}x\{cm.cols}<" + @moonnaga.scalar_name(cm.scalar) + ">"
     @moonnaga.BindingArray(array) =>
       match array.size {
         @moonnaga.Fixed(count) =>

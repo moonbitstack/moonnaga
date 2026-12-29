@@ -100,9 +100,9 @@
     </div>
     <div class="field folio-head-field">
       <div class="folio-title">
-        <p class="kicker kicker--light">Public interface · v0.2.2</p>
+        <p class="kicker kicker--light">Public interface · v0.3.0</p>
         <h1>Every public name.</h1>
-        <p class="lede folio-lede">487 declarations in 13 packages, read from <code>pkg.generated.mbti</code> and the doc comments beside them.</p>
+        <p class="lede folio-lede">567 declarations in 17 packages, read from <code>pkg.generated.mbti</code> and the doc comments beside them.</p>
       </div>
     </div>
   </section>
@@ -115,16 +115,20 @@
         <a href="#pkg-back-glsl"><span>moonnaga/back/glsl</span> <small>1</small></a>
         <a href="#pkg-back-hlsl"><span>moonnaga/back/hlsl</span> <small>1</small></a>
         <a href="#pkg-back-msl"><span>moonnaga/back/msl</span> <small>1</small></a>
-        <a href="#pkg-back-spv"><span>moonnaga/back/spv</span> <small>172</small></a>
-        <a href="#pkg-back-wgsl"><span>moonnaga/back/wgsl</span> <small>10</small></a>
-        <a href="#pkg-build"><span>moonnaga/build</span> <small>39</small></a>
+        <a href="#pkg-back-spv"><span>moonnaga/back/spv</span> <small>173</small></a>
+        <a href="#pkg-back-wgsl"><span>moonnaga/back/wgsl</span> <small>12</small></a>
+        <a href="#pkg-build"><span>moonnaga/build</span> <small>44</small></a>
         <a href="#pkg-compile"><span>moonnaga/compile</span> <small>32</small></a>
         <a href="#pkg-conformance-corpus"><span>moonnaga/conformance/corpus</span> <small>8</small></a>
         <a href="#pkg-conformance"><span>moonnaga/conformance</span> <small>5</small></a>
-        <a href="#pkg-front-wgsl"><span>moonnaga/front/wgsl</span> <small>62</small></a>
-        <a href="#pkg-laws"><span>moonnaga/laws</span> <small>3</small></a>
-        <a href="#pkg-root"><span>moonnaga</span> <small>145</small></a>
-        <a href="#pkg-valid"><span>moonnaga/valid</span> <small>8</small></a>
+        <a href="#pkg-front-spv"><span>moonnaga/front/spv</span> <small>2</small></a>
+        <a href="#pkg-front-wgsl"><span>moonnaga/front/wgsl</span> <small>72</small></a>
+        <a href="#pkg-laws"><span>moonnaga/laws</span> <small>12</small></a>
+        <a href="#pkg-link"><span>moonnaga/link</span> <small>3</small></a>
+        <a href="#pkg-opt"><span>moonnaga/opt</span> <small>23</small></a>
+        <a href="#pkg-root"><span>moonnaga</span> <small>155</small></a>
+        <a href="#pkg-reflect"><span>moonnaga/reflect</span> <small>9</small></a>
+        <a href="#pkg-valid"><span>moonnaga/valid</span> <small>14</small></a>
       </nav>
     </aside>
     <div class="spec-sheet">
@@ -150,7 +154,7 @@
           </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/spv" id="pkg-back-spv">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/back/spv</h2><span class="spec-count">172 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/back/spv</h2><span class="spec-count">173 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub let builtin_clip_distance : UInt32</pre>
           </article>
@@ -546,6 +550,9 @@
             <pre class="spec-sig" data-nocheck>pub let op_type_bool : UInt32</pre>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub let op_type_cooperative_matrix_khr : UInt32</pre>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub let op_type_float : UInt32</pre>
           </article>
           <article class="spec">
@@ -735,7 +742,7 @@
           </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/wgsl" id="pkg-back-wgsl">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/back/wgsl</h2><span class="spec-count">10 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/back/wgsl</h2><span class="spec-count">12 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn float_literal(Double, String) -&gt; String</pre>
               <p class="spec-doc">A floating-point literal as WGSL writes it. The text always carries a decimal point or an exponent, because `1f` is not a literal the grammar takes.</p>
@@ -746,6 +753,10 @@
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn write_module(@moonnaga.Module) -&gt; String</pre>
               <p class="spec-doc">Writes a whole module as WGSL text.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_module_with_mode(@moonnaga.Module, WgslMode) -&gt; String</pre>
+              <p class="spec-doc">Write a module as WGSL in the requested formatting mode.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct Frame {
@@ -767,6 +778,14 @@
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn Namer::unique(Self, String) -&gt; String</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) enum WgslMode {
+  Pretty
+  Compact
+  Minify
+}</pre>
+              <p class="spec-doc">Formatting mode for WGSL output.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct Writer {
@@ -791,7 +810,7 @@
           </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/build" id="pkg-build">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/build</h2><span class="spec-count">39 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/build</h2><span class="spec-count">44 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>type FunctionBuilder</pre>
               <p class="spec-doc">Typed builder for a function or entry-point body inside a `ModuleBuilder`.</p>
@@ -806,7 +825,7 @@
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::add_builtin_arg(Self, String, @moonnaga.Handle, @moonnaga.BuiltIn) -&gt; @moonnaga.Handle</pre>
-              <p class="spec-doc">Append a `@builtin(...)` parameter and return its `FunctionArgument` expression handle.</p>
+              <p class="spec-doc">Append a `@builtin(...)` parameter and return its `FunctionArgument` handle.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::binary(Self, @moonnaga.BinaryOperator, @moonnaga.Handle, @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
@@ -815,6 +834,10 @@
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::cast(Self, @moonnaga.Handle, @moonnaga.Scalar) -&gt; @moonnaga.Handle</pre>
               <p class="spec-doc">Emit a scalar conversion `AsExpr` targeting `scalar`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::compose(Self, @moonnaga.Handle, Array[@moonnaga.Handle]) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a composite value constructor `ty(components...)`.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::const_bool(Self, Bool) -&gt; @moonnaga.Handle</pre>
@@ -850,7 +873,11 @@
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::local_var(Self, String, @moonnaga.Handle, init? : @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
-              <p class="spec-doc">Declare a mutable `var` local variable and return its pointer expression handle.</p>
+              <p class="spec-doc">Declare a mutable `var` local variable and return its pointer handle.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::loop_body(Self, (Self) -&gt; Unit, continuing_fn? : (Self) -&gt; Unit, break_if? : @moonnaga.Handle) -&gt; Unit</pre>
+              <p class="spec-doc">Emit a structured `loop` with optional `continuing` block and `break_if`.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::math(Self, @moonnaga.MathFunction, @moonnaga.Handle, arg1? : @moonnaga.Handle, arg2? : @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
@@ -881,6 +908,10 @@
               <p class="spec-doc">Emit a `subgroupBarrier()` statement.</p>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::swizzle(Self, @moonnaga.Handle, Array[@moonnaga.SwizzleComponent]) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Emit a vector swizzle expression.</p>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn FunctionBuilder::unary(Self, @moonnaga.UnaryOperator, @moonnaga.Handle) -&gt; @moonnaga.Handle</pre>
               <p class="spec-doc">Emit a unary expression.</p>
           </article>
@@ -895,6 +926,10 @@
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::add_compute_entry(Self, String, (Int32, Int32, Int32), (FunctionBuilder) -&gt; Unit) -&gt; Unit</pre>
               <p class="spec-doc">Build and register a `@compute @workgroup_size(wx, wy, wz)` entry point.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::add_stage_entry(Self, String, @moonnaga.ShaderStage, (FunctionBuilder) -&gt; Unit) -&gt; Unit</pre>
+              <p class="spec-doc">Build and register a `@vertex` or `@fragment` entry point.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::add_storage_buffer(Self, String, group~ : Int32, binding~ : Int32, elem_ty~ : @moonnaga.Handle, stride~ : Int32, read_only? : Bool) -&gt; @moonnaga.Handle</pre>
@@ -923,6 +958,10 @@
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_bool(Self) -&gt; @moonnaga.Handle</pre>
               <p class="spec-doc">Intern and return the boolean scalar type (`bool`).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_coop_matrix(Self, Int32, Int32, @moonnaga.Scalar, @moonnaga.CoopRole) -&gt; @moonnaga.Handle</pre>
+              <p class="spec-doc">Intern and return a cooperative matrix tile type.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn ModuleBuilder::ty_f16(Self) -&gt; @moonnaga.Handle</pre>
@@ -1154,8 +1193,24 @@
               <p class="spec-doc">How one replayed case came out.</p>
           </article>
         </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/front/spv" id="pkg-front-spv">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/front/spv</h2><span class="spec-count">2 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn parse_spirv(Bytes) -&gt; @moonnaga.Module raise SpvReadError</pre>
+              <p class="spec-doc">Parse a SPIR-V 1.0–1.6 binary module into a `@moonnaga.Module`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) suberror SpvReadError {
+  Truncated
+  BadMagic(UInt32)
+  BadInstruction(Int32)
+  BadBound(UInt32)
+}</pre>
+              <p class="spec-doc">Errors raised while decoding a SPIR-V binary module.</p>
+          </article>
+        </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/front/wgsl" id="pkg-front-wgsl">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/front/wgsl</h2><span class="spec-count">62 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/front/wgsl</h2><span class="spec-count">72 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn address_space_of(String, @moonnaga.Span) -&gt; @moonnaga.AddressSpace raise Failed</pre>
           </article>
@@ -1171,11 +1226,11 @@
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn is_void_call(String) -&gt; Bool</pre>
-              <p class="spec-doc">Whether a call names something whose only effect is a statement, so the statement form needs no `@moonnaga.Emit`.</p>
+              <p class="spec-doc">Whether a call names something whose only effect is a statement.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn parse(StringView) -&gt; Result[@moonnaga.Module, ParseError]</pre>
-              <p class="spec-doc">Reads WGSL source into a module. The result is the module and nothing else: every rule that can be checked without the feature set of a device is checked here, and the rest is left to [`validate`], which is the pass a caller runs with the capabilities it has.</p>
+              <p class="spec-doc">Parse raw UTF-8 source bytes into a `@moonnaga.Module`.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn parse_translation_unit(StringView) -&gt; TranslationUnit raise Failed</pre>
@@ -1360,6 +1415,30 @@
 }</pre>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>type FrontendRegistry</pre>
+              <p class="spec-doc">Mutable registry of shader frontends supporting custom `&amp;Frontend` plugins.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FrontendRegistry::empty() -&gt; Self</pre>
+              <p class="spec-doc">Create an empty frontend registry.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FrontendRegistry::find(Self, StringView) -&gt; &amp;Frontend?</pre>
+              <p class="spec-doc">Look up a registered frontend by name (case-insensitive).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FrontendRegistry::parse(Self, StringView, Bytes) -&gt; @moonnaga.Module raise Failed</pre>
+              <p class="spec-doc">Parse source bytes with the named frontend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FrontendRegistry::register(Self, &amp;Frontend) -&gt; Unit</pre>
+              <p class="spec-doc">Register a frontend at highest priority, replacing any existing entry with the same lowercase `name()`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn FrontendRegistry::standard() -&gt; Self</pre>
+              <p class="spec-doc">Create a registry pre-populated with `"wgsl"`.</p>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct NumberLit {
   text : String
   is_float : Bool
@@ -1414,7 +1493,7 @@
   mut pending_greater : Bool
   mut in_template : Bool
 }</pre>
-              <p class="spec-doc">The parser's whole state: the token stream, the position in it, and the one piece of lookahead the grammar needs. `&gt;&gt;` is a single token. Everywhere a template list closes, the parser wants two `&gt;`; splitting the token lazily through `pending_greater` keeps the lexer free of context and the parser free of token rewriting.</p>
+              <p class="spec-doc">The parser's whole state: the token stream, the position in it, and the one piece of lookahead the grammar needs.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn Parser::new(Array[Token]) -&gt; Self</pre>
@@ -1634,24 +1713,211 @@
   span : @moonnaga.Span
 }</pre>
           </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct WgslFrontend {
+}</pre>
+              <p class="spec-doc">Built-in W3C WGSL text frontend.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn WgslFrontend::new() -&gt; Self</pre>
+              <p class="spec-doc">Create a `WgslFrontend`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl Frontend for WgslFrontend</pre>
+              <p class="spec-doc">Open shader frontend contract. Third-party callers implement `Frontend` and register it on `FrontendRegistry` to parse custom shader DSLs or node graphs directly into `@moonnaga.Module`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(open) trait Frontend {
+  fn name(Self) -&gt; String
+  fn parse(Self, Bytes) -&gt; @moonnaga.Module raise Failed
+}</pre>
+              <p class="spec-doc">Open shader frontend contract. Third-party callers implement `Frontend` and register it on `FrontendRegistry` to parse custom shader DSLs or node graphs directly into `@moonnaga.Module`.</p>
+          </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/laws" id="pkg-laws">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/laws</h2><span class="spec-count">3 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/laws</h2><span class="spec-count">12 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn align_to_16(Int32) -&gt; Int32</pre>
               <p class="spec-doc">Align a non-negative byte offset up to a 16-byte uniform buffer boundary.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn align_to_16_idempotent(Int32) -&gt; Int32</pre>
+              <p class="spec-doc">`align_to_16` is idempotent on already 16-byte-aligned offsets.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn align_to_4(Int32) -&gt; Int32</pre>
               <p class="spec-doc">Align a non-negative byte offset up to a 4-byte SPIR-V word boundary.</p>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn align_to_4_idempotent(Int32) -&gt; Int32</pre>
+              <p class="spec-doc">`align_to_4` is idempotent on already 4-byte-aligned offsets.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn binding_slot_injective(Int32, Int32, Int32) -&gt; Int32</pre>
+              <p class="spec-doc">Linear slot index for `(group, binding)` with `stride` bindings per group.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn clamp_index_idempotent(Int32, Int32) -&gt; Int32</pre>
+              <p class="spec-doc">`clamp_index_in_bounds` is the identity on already-valid indices.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn clamp_index_in_bounds(Int32, Int32) -&gt; Int32</pre>
+              <p class="spec-doc">Branchless `Restrict` bounds clamp guarantees the result lies in `[0, len)`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn compact_remap_valid(Int32, Int32) -&gt; Int32</pre>
+              <p class="spec-doc">Compact remap preserves monotonicity when kept count strictly advances.</p>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn handle_in_bounds(Int32, Int32) -&gt; Bool</pre>
               <p class="spec-doc">Check whether an arena handle index lies strictly within `[0, arena_len)`.</p>
           </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn spirv_string_words(Int32) -&gt; Int32</pre>
+              <p class="spec-doc">SPIR-V string encoding word count for `byte_len` UTF-8 bytes (includes NUL).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn std140_span_covers(Int32) -&gt; Int32</pre>
+              <p class="spec-doc">`std140` struct span is always &gt;= member end offset and 16-byte aligned.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn vec3_align_is_vec4(Int32) -&gt; Int32</pre>
+              <p class="spec-doc">`vec3` WGSL uniform alignment equals `4 * width` (same as `vec4`).</p>
+          </article>
+        </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/link" id="pkg-link">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/link</h2><span class="spec-count">3 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn link_modules(Array[@moonnaga.Module]) -&gt; @moonnaga.Module raise LinkError</pre>
+              <p class="spec-doc">Link multiple `@moonnaga.Module` units into a single combined module. Remaps all type, constant, override, global variable, and function handles consistently, detects `@group`/`@binding` slot collisions, and rejects duplicate entry point names.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn specialize_overrides(@moonnaga.Module, Map[String, @moonnaga.Literal]) -&gt; Int32</pre>
+              <p class="spec-doc">Specialize pipeline-overridable constants (`override`) inside a module. Replaces every matching `Expression::Override` reference with its concrete `Literal` value and folds `workgroup_size_overrides` on entry points. Returns the total number of override references specialized.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) suberror LinkError {
+  BindingConflict(Int32, Int32)
+  DuplicateEntry(String)
+}</pre>
+              <p class="spec-doc">Errors raised while linking multiple shader modules.</p>
+          </article>
+        </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/opt" id="pkg-opt">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/opt</h2><span class="spec-count">23 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn clamp_index(Int32, Int32) -&gt; Int32</pre>
+              <p class="spec-doc">Compute the clamped index value for a fixed length `len` using integer math. Matches the Z3 theorem `clamp_index_in_bounds` in `src/laws`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn compute_layout(@moonnaga.Module, @moonnaga.Handle, LayoutRule) -&gt; TypeLayout</pre>
+              <p class="spec-doc">Compute the exact WGSL/Vulkan byte size, alignment, and array stride for `handle`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn eliminate_dead_functions(@moonnaga.Module) -&gt; @moonnaga.Module</pre>
+              <p class="spec-doc">Return a new module containing only functions reachable from `entry_points`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn inject_bounds_checks(@moonnaga.Module, BoundsCheckPolicy) -&gt; Int32</pre>
+              <p class="spec-doc">Count and rewrite dynamic `Access` expressions on statically sized containers.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn normalize_layouts(@moonnaga.Module, LayoutRule) -&gt; Unit</pre>
+              <p class="spec-doc">Recompute and normalize explicit member offsets and array strides in place.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) enum BoundsCheckPolicy {
+  Restrict
+  ReadZeroSkipWrite
+  Unchecked
+}</pre>
+              <p class="spec-doc">Bounds-checking policy for untrusted shaders (`NG15`).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct BoundsPass {
+  policy : BoundsCheckPolicy
+}</pre>
+              <p class="spec-doc">IR pass injecting bounds checks for dynamic `Access` expressions on fixed-size arrays, vectors, and matrices.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn BoundsPass::new(BoundsCheckPolicy) -&gt; Self</pre>
+              <p class="spec-doc">Create a `BoundsPass` with the chosen policy.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl IrPass for BoundsPass</pre>
+              <p class="spec-doc">Open IR optimization and safety-rewriting pass contract. External packages implement `IrPass` and register it on `PassPipeline`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct DcePass {
+}</pre>
+              <p class="spec-doc">Dead-code elimination pass removing functions unreachable from any entry point.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn DcePass::new() -&gt; Self</pre>
+              <p class="spec-doc">Create a `DcePass`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl IrPass for DcePass</pre>
+              <p class="spec-doc">Open IR optimization and safety-rewriting pass contract. External packages implement `IrPass` and register it on `PassPipeline`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) enum LayoutRule {
+  Std140
+  Std430
+}</pre>
+              <p class="spec-doc">Memory layout rules for buffer-backed structs and arrays.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub struct LegalizePass {
+}</pre>
+              <p class="spec-doc">Legalization pass ensuring switch cases do not implicitly fall through.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn LegalizePass::new() -&gt; Self</pre>
+              <p class="spec-doc">Create a `LegalizePass`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub impl IrPass for LegalizePass</pre>
+              <p class="spec-doc">Open IR optimization and safety-rewriting pass contract. External packages implement `IrPass` and register it on `PassPipeline`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>type PassPipeline</pre>
+              <p class="spec-doc">Ordered sequence of `&amp;IrPass` transformations applied to a module.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn PassPipeline::add(Self, &amp;IrPass) -&gt; Self</pre>
+              <p class="spec-doc">Append a pass to the pipeline and return `self` for chaining.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn PassPipeline::names(Self) -&gt; Array[String]</pre>
+              <p class="spec-doc">Return the names of all passes in execution order.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn PassPipeline::new() -&gt; Self</pre>
+              <p class="spec-doc">Create an empty pass pipeline.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn PassPipeline::run(Self, @moonnaga.Module) -&gt; @moonnaga.Module</pre>
+              <p class="spec-doc">Run every pass in order, feeding each output into the next.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct TypeLayout {
+  size : Int32
+  alignment : Int32
+  stride : Int32
+}</pre>
+              <p class="spec-doc">Computed layout metrics for a type under a specific `LayoutRule`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(open) trait IrPass {
+  fn name(Self) -&gt; String
+  fn run(Self, @moonnaga.Module) -&gt; @moonnaga.Module
+}</pre>
+              <p class="spec-doc">Open IR optimization and safety-rewriting pass contract. External packages implement `IrPass` and register it on `PassPipeline`.</p>
+          </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga" id="pkg-root">
-          <header class="spec-head"><h2>moonbitstack/moonnaga</h2><span class="spec-count">145 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga</h2><span class="spec-count">155 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn align_to(Int32, Int32) -&gt; Int32</pre>
           </article>
@@ -1738,6 +2004,10 @@
             <pre class="spec-sig" data-nocheck>pub fn[T] Arena::add(Self[T], T) -&gt; Handle</pre>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn[T] Arena::at_id(Self[T], Id[T]) -&gt; T</pre>
+              <p class="spec-doc">Fetch an entry using a phantom-typed `Id[T]`.</p>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn[T] Arena::compact(Self[T], (Handle, T) -&gt; Bool) -&gt; (Self[T], Array[Int32])</pre>
               <p class="spec-doc">Rebuilds the arena from the entries `keep` selects, remapping handles.</p>
           </article>
@@ -1768,7 +2038,15 @@
             <pre class="spec-sig" data-nocheck>pub fn[T] Arena::new() -&gt; Self[T]</pre>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn[T] Arena::push_id(Self[T], T) -&gt; Id[T]</pre>
+              <p class="spec-doc">Append a value and return its phantom-typed `Id[T]`.</p>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn[T] Arena::set(Self[T], Handle, T) -&gt; Unit</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn[T] Arena::set_id(Self[T], Id[T], T) -&gt; Unit</pre>
+              <p class="spec-doc">Replace an entry using a phantom-typed `Id[T]`.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub impl[T : @debug.Debug] @debug.Debug for Arena[T]</pre>
@@ -1940,6 +2218,23 @@
 }</pre>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct CoopMatrixType {
+  rows : Int32
+  cols : Int32
+  scalar : Scalar
+  role : CoopRole
+}</pre>
+              <p class="spec-doc">A cooperative matrix tile type (e.g. 16x16 f16/f32 for tensor cores).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) enum CoopRole {
+  A
+  B
+  Accumulator
+}</pre>
+              <p class="spec-doc">Role of a cooperative matrix tile (`SPV_KHR_cooperative_matrix`).</p>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) enum DerivativeAxis {
   X
   Y
@@ -2007,6 +2302,7 @@
   WorkGroupUniformLoadResult(Handle)
   ArrayLength(Handle)
 }</pre>
+              <p class="spec-doc">One expression of a function or of a constant initialiser. Expressions are a flat arena rather than a tree: a node refers to its operands by handle, and the front end appends in evaluation order. That is what lets a writer decide where a temporary is needed without walking the same subtree twice.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct Function {
@@ -2060,6 +2356,24 @@
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn Handle::to_int(Self) -&gt; Int32</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct Id[_] {
+  index : Int32
+}</pre>
+              <p class="spec-doc">A phantom-typed handle referencing one entry of an `Arena[T]`. The type parameter prevents mixing handles across different arenas (such as passing a `Type` handle into an `Expression` arena) at compile time while keeping the same single `Int32` representation as `Handle`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn[T] Id::from_handle(Handle) -&gt; Self[T]</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn[T] Id::new(Int32) -&gt; Self[T]</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn[T] Id::to_handle(Self[T]) -&gt; Handle</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn[T] Id::to_int(Self[T]) -&gt; Int32</pre>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct IfStatement {
@@ -2627,6 +2941,7 @@
   AccelerationStructure(AccelerationStructureType)
   RayQuery(RayQueryType)
   BindingArray(BindingArrayType)
+  CoopMatrix(CoopMatrixType)
 }</pre>
               <p class="spec-doc">What a type is. A struct's name lives in its [`Type`] rather than here, so two structs are the same type only if they are the same entry.</p>
           </article>
@@ -2689,8 +3004,85 @@
 }</pre>
           </article>
         </section>
+        <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/reflect" id="pkg-reflect">
+          <header class="spec-head"><h2>moonbitstack/moonnaga/reflect</h2><span class="spec-count">9 items</span></header>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn reflect_module(@moonnaga.Module) -&gt; ModuleReflection</pre>
+              <p class="spec-doc">Reflect bindings, stage interfaces, workgroup memory, overrides, and struct layouts for a module.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn reflect_struct(@moonnaga.Module, @moonnaga.Handle, @opt.LayoutRule) -&gt; StructLayout?</pre>
+              <p class="spec-doc">Reflect the exact byte offset, size, and alignment of every member in a struct.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct BindingDescriptor {
+  name : String
+  group : Int32
+  binding : Int32
+  kind : ResourceKind
+  min_binding_size : Int32
+}</pre>
+              <p class="spec-doc">Full pipeline binding descriptor for one `@group(g) @binding(b)` global.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct EntryReflection {
+  name : String
+  stage : @moonnaga.ShaderStage
+  workgroup_size : Array[Int32]
+  workgroup_memory_bytes : Int32
+  bindings : Array[BindingDescriptor]
+  inputs : Array[StageInterface]
+  output : StageInterface?
+}</pre>
+              <p class="spec-doc">Reflection summary for a single shader entry point.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct MemberLayout {
+  name : String
+  offset : Int32
+  size : Int32
+  alignment : Int32
+}</pre>
+              <p class="spec-doc">Exact byte layout of one struct member.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct ModuleReflection {
+  entries : Array[EntryReflection]
+  bindings : Array[BindingDescriptor]
+  overrides : Array[String]
+  structs : Array[StructLayout]
+}</pre>
+              <p class="spec-doc">Full reflection summary for a compiled `@moonnaga.Module`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) enum ResourceKind {
+  UniformBuffer
+  StorageBuffer(@moonnaga.StorageAccess)
+  Texture(@moonnaga.ImageDimension, Bool)
+  Sampler(Bool)
+}</pre>
+              <p class="spec-doc">Kind of GPU resource bound at a `@group(g) @binding(b)` slot.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct StageInterface {
+  name : String
+  binding : @moonnaga.Binding
+  type_name : String
+}</pre>
+              <p class="spec-doc">One vertex input or fragment output location/builtin interface item.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct StructLayout {
+  name : String
+  size : Int32
+  alignment : Int32
+  members : Array[MemberLayout]
+}</pre>
+              <p class="spec-doc">Exact byte layout of a struct type under `std140` or `std430`.</p>
+          </article>
+        </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/valid" id="pkg-valid">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/valid</h2><span class="spec-count">8 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/valid</h2><span class="spec-count">14 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub let capabilities_all : Capabilities</pre>
               <p class="spec-doc">Everything this library can check for, which is what a test wants.</p>
@@ -2698,6 +3090,14 @@
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub let capabilities_default : Capabilities</pre>
               <p class="spec-doc">What a WebGPU device offers without asking for anything.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn check_limits(@moonnaga.Module, Limits) -&gt; Array[LimitViolation]</pre>
+              <p class="spec-doc">Verify a module against `limits`, returning all exceeded constraints.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn check_uniformity(@moonnaga.Module) -&gt; Array[UniformityIssue]</pre>
+              <p class="spec-doc">Run WGSL §14 control-flow and data-flow uniformity analysis over a module. Tracks per-expression uniformity (invocation-dependent builtins such as `local_invocation_id`, `global_invocation_id`, `subgroup_invocation_id`, `position`, and mutable storage/function loads taint expressions as non-uniform) and reports any `workgroupBarrier`, `storageBarrier`, `textureBarrier`, `workgroupUniformLoad`, implicit-LOD `textureSample`, or derivative (`dpdx`/`dpdy`/`fwidth`) reached under non-uniform control flow.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn validate(@moonnaga.Module, capabilities? : Capabilities, flags? : ValidationFlags) -&gt; Result[ModuleInfo, ValidationError]</pre>
@@ -2719,10 +3119,42 @@
               <p class="spec-doc">The optional language features a validation run allows. Each one matches a WebGPU feature: a module that needs one is refused unless it is asked for, which is what keeps a shader from being accepted here and refused by the device that has to run it.</p>
           </article>
           <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct LimitViolation {
+  kind : String
+  actual : Int32
+  limit : Int32
+}</pre>
+              <p class="spec-doc">A single exceeded compiler safety limit.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct Limits {
+  max_types : Int32
+  max_expressions : Int32
+  max_globals : Int32
+  max_functions : Int32
+  max_workgroup_bytes : Int32
+  max_nesting : Int32
+  max_struct_depth : Int32
+}</pre>
+              <p class="spec-doc">Resource and complexity limits guarding against hostile shader compilation bombs.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn Limits::default() -&gt; Self</pre>
+              <p class="spec-doc">Standard WebGPU-aligned safety limits.</p>
+          </article>
+          <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct ModuleInfo {
   entry_points : Array[@moonnaga.EntryPoint]
 }</pre>
               <p class="spec-doc">What a valid module gives a back end: the entry points, and how many calls each function can reach, which is what tells a back end whether a function is dead.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct UniformityIssue {
+  function_name : String
+  operation : String
+  reason : String
+}</pre>
+              <p class="spec-doc">A WGSL §14 uniformity violation where a collective or derivative operation executes inside non-uniform control flow.</p>
           </article>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub(all) struct ValidationError {

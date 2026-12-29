@@ -11,6 +11,10 @@ pub let capabilities_all : Capabilities
 
 pub let capabilities_default : Capabilities
 
+pub fn check_limits(@moonnaga.Module, Limits) -> Array[LimitViolation]
+
+pub fn check_uniformity(@moonnaga.Module) -> Array[UniformityIssue]
+
 pub fn validate(@moonnaga.Module, capabilities? : Capabilities, flags? : ValidationFlags) -> Result[ModuleInfo, ValidationError]
 
 pub let validation_flags_all : ValidationFlags
@@ -29,9 +33,35 @@ pub(all) struct Capabilities {
   subgroups : Bool
 }
 
+#derive(Eq, @debug.Debug)
+pub(all) struct LimitViolation {
+  kind : String
+  actual : Int32
+  limit : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct Limits {
+  max_types : Int32
+  max_expressions : Int32
+  max_globals : Int32
+  max_functions : Int32
+  max_workgroup_bytes : Int32
+  max_nesting : Int32
+  max_struct_depth : Int32
+}
+pub fn Limits::default() -> Self
+
 #derive(@debug.Debug)
 pub(all) struct ModuleInfo {
   entry_points : Array[@moonnaga.EntryPoint]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct UniformityIssue {
+  function_name : String
+  operation : String
+  reason : String
 }
 
 #derive(Eq, @debug.Debug)

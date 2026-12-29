@@ -1,0 +1,25 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonnaga/link"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnaga",
+}
+
+// Values
+pub fn link_modules(Array[@moonnaga.Module]) -> @moonnaga.Module raise LinkError
+
+pub fn specialize_overrides(@moonnaga.Module, Map[String, @moonnaga.Literal]) -> Int32
+
+// Errors
+#derive(Eq, @debug.Debug)
+pub(all) suberror LinkError {
+  BindingConflict(Int32, Int32)
+  DuplicateEntry(String)
+}
+
+// Types and methods
+
+// Type aliases
+
+// Traits

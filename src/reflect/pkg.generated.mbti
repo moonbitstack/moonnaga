@@ -1,0 +1,79 @@
+// Generated file, DON'T EDIT IT
+package "moonbitstack/moonnaga/reflect"
+
+import {
+  "moonbitlang/core/debug",
+  "moonbitstack/moonnaga",
+  "moonbitstack/moonnaga/opt",
+}
+
+// Values
+pub fn reflect_module(@moonnaga.Module) -> ModuleReflection
+
+pub fn reflect_struct(@moonnaga.Module, @moonnaga.Handle, @opt.LayoutRule) -> StructLayout?
+
+// Errors
+
+// Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct BindingDescriptor {
+  name : String
+  group : Int32
+  binding : Int32
+  kind : ResourceKind
+  min_binding_size : Int32
+}
+
+#derive(@debug.Debug)
+pub(all) struct EntryReflection {
+  name : String
+  stage : @moonnaga.ShaderStage
+  workgroup_size : Array[Int32]
+  workgroup_memory_bytes : Int32
+  bindings : Array[BindingDescriptor]
+  inputs : Array[StageInterface]
+  output : StageInterface?
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MemberLayout {
+  name : String
+  offset : Int32
+  size : Int32
+  alignment : Int32
+}
+
+#derive(@debug.Debug)
+pub(all) struct ModuleReflection {
+  entries : Array[EntryReflection]
+  bindings : Array[BindingDescriptor]
+  overrides : Array[String]
+  structs : Array[StructLayout]
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) enum ResourceKind {
+  UniformBuffer
+  StorageBuffer(@moonnaga.StorageAccess)
+  Texture(@moonnaga.ImageDimension, Bool)
+  Sampler(Bool)
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StageInterface {
+  name : String
+  binding : @moonnaga.Binding
+  type_name : String
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct StructLayout {
+  name : String
+  size : Int32
+  alignment : Int32
+  members : Array[MemberLayout]
+}
+
+// Type aliases
+
+// Traits

@@ -23,6 +23,37 @@ pub fn Handle::to_int(self : Handle) -> Int32 {
 }
 
 ///|
+/// A phantom-typed handle referencing one entry of an `Arena[T]`.
+///
+/// The type parameter prevents mixing handles across different arenas (such as
+/// passing a `Type` handle into an `Expression` arena) at compile time while
+/// keeping the same single `Int32` representation as `Handle`.
+#derive(Eq, Hash, Compare, Debug)
+pub(all) struct Id[_] {
+  index : Int32
+}
+
+///|
+pub fn[T] Id::new(index : Int32) -> Id[T] {
+  { index, }
+}
+
+///|
+pub fn[T] Id::to_int(self : Id[T]) -> Int32 {
+  self.index
+}
+
+///|
+pub fn[T] Id::to_handle(self : Id[T]) -> Handle {
+  { index: self.index, }
+}
+
+///|
+pub fn[T] Id::from_handle(handle : Handle) -> Id[T] {
+  { index: handle.index, }
+}
+
+///|
 /// A dense, append-only store backed by `@seq.Arena`, which keeps types,
 /// constants, globals, functions, expressions and statements addressable.
 struct Arena[T] {
@@ -37,6 +68,24 @@ pub fn[T] Arena::new() -> Arena[T] {
 ///|
 pub fn[T] Arena::add(self : Arena[T], value : T) -> Handle {
   { index: self.inner.alloc(value).index, }
+}
+
+///|
+/// Append a value and return its phantom-typed `Id[T]`.
+pub fn[T] Arena::push_id(self : Arena[T], value : T) -> Id[T] {
+  { index: self.inner.alloc(value).index, }
+}
+
+///|
+/// Fetch an entry using a phantom-typed `Id[T]`.
+pub fn[T] Arena::at_id(self : Arena[T], id : Id[T]) -> T {
+  self.get({ index: id.index, })
+}
+
+///|
+/// Replace an entry using a phantom-typed `Id[T]`.
+pub fn[T] Arena::set_id(self : Arena[T], id : Id[T], value : T) -> Unit {
+  self.set({ index: id.index, }, value)
 }
 
 ///|
@@ -60,12 +109,14 @@ fn[T] Arena::check(self : Arena[T], handle : Handle) -> Unit {
 }
 
 ///|
+#alias("_[_]")
 pub fn[T] Arena::get(self : Arena[T], handle : Handle) -> T {
   self.check(handle)
   self.inner.at({ index: handle.index, })
 }
 
 ///|
+#alias("_[_]=_")
 pub fn[T] Arena::set(self : Arena[T], handle : Handle, value : T) -> Unit {
   self.check(handle)
   ignore(self.inner.set({ index: handle.index, }, value))
@@ -114,7 +165,7 @@ pub fn[T] Arena::compact(
   let kept = Arena::new()
   let remap = []
   for index in 0..<self.inner.length() {
-    let handle = { index, }
+    let handle : Handle = { index, }
     let val = self.inner.at({ index, })
     if keep(handle, val) {
       remap.push(kept.add(val).index)

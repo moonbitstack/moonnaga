@@ -79,10 +79,6 @@ fn Writer::write_function(
   self.argument_names = []
   let function_handle = self.find_function(function)
   let name = self.function_name(function_handle)
-  // Names first: an argument's name may already be taken by a local, and the
-  // other way round.
-  // Locals and arguments live in the function's own scope, but they may not
-  // shadow a module-scope name, so they take a namer that has those reserved.
   let local_namer = self.local_namer()
   let parameters = []
   for index in 0..<function.arguments.length() {
@@ -235,10 +231,8 @@ fn Writer::write_statement(
         self.line("}")
       }
       match loop_statement.break_if {
-        Some(condition) => {
-          let text = self.expr_text(frame, condition)
-          self.line("break if " + text + ";")
-        }
+        Some(condition) =>
+          self.line("break if " + self.expr_text(frame, condition) + ";")
         None => ()
       }
       self.indent = self.indent - 1
@@ -323,106 +317,5 @@ fn Writer::write_statement(
         None => self.line(text + ";")
       }
     }
-  }
-}
-
-///|
-fn atomic_name(fun : @moonnaga.AtomicFunction) -> String {
-  match fun {
-    @moonnaga.AtomicAdd => "atomicAdd"
-    @moonnaga.AtomicSubtract => "atomicSub"
-    @moonnaga.AtomicAnd => "atomicAnd"
-    @moonnaga.AtomicExclusiveOr => "atomicXor"
-    @moonnaga.AtomicInclusiveOr => "atomicOr"
-    @moonnaga.AtomicMin => "atomicMin"
-    @moonnaga.AtomicMax => "atomicMax"
-    @moonnaga.AtomicExchange => "atomicExchange"
-    @moonnaga.AtomicCompareExchangeWeak => "atomicCompareExchangeWeak"
-  }
-}
-
-///|
-/// Writes one expression of the statement stream.
-///
-/// An expression the source named becomes a `let` under that name; an expensive
-/// one gets a temporary so later statements can refer to it; a pure one that
-/// something else will inline is dropped.
-fn Writer::write_emit(
-  self : Writer,
-  frame : Frame,
-  handle : @moonnaga.Handle,
-) -> Unit {
-  match self.written.get(handle.to_int()) {
-    Some(_) => return
-    None => ()
-  }
-  match self.expr_names.get(handle.to_int()) {
-    Some(name) => {
-      let text = self.expr_text_unrecorded(frame, handle)
-      self.line("let " + name + " = " + text + ";")
-      self.written[handle.to_int()] = true
-    }
-    None =>
-      match frame.function.expressions.get(handle) {
-        @moonnaga.Math(_)
-        | @moonnaga.ImageSample(_)
-        | @moonnaga.ImageLoad(_)
-        | @moonnaga.ImageQuery(_)
-        | @moonnaga.Relational(_)
-        | @moonnaga.Derivative(_)
-        | @moonnaga.ArrayLength(_) => {
-          let name = self.temp()
-          let text = self.expr_text_unrecorded(frame, handle)
-          self.expr_names[handle.to_int()] = name
-          self.written[handle.to_int()] = true
-          self.line("let " + name + " = " + text + ";")
-        }
-        _ => ()
-      }
-  }
-}
-
-///|
-/// The text of an expression whose name is about to be declared, written without
-/// looking its own name up again.
-fn Writer::expr_text_unrecorded(
-  self : Writer,
-  frame : Frame,
-  handle : @moonnaga.Handle,
-) -> String {
-  let name = self.expr_names.get(handle.to_int())
-  self.expr_names.remove(handle.to_int().to_int())
-  let text = self.expr_text(frame, handle)
-  match name {
-    Some(name) => self.expr_names[handle.to_int()] = name
-    None => ()
-  }
-  text
-}
-
-///|
-/// Whether the last statement of a body leaves the function or the loop, which
-/// decides whether the writer has to add a closing `return;`.
-fn ends_in_jump(body : Array[@moonnaga.Statement]) -> Bool {
-  if body.is_empty() {
-    return false
-  }
-  match body[body.length() - 1] {
-    @moonnaga.Return(_)
-    | @moonnaga.Kill
-    | @moonnaga.Break
-    | @moonnaga.Continue => true
-    _ => false
-  }
-}
-
-///|
-/// A condition as the grammar wants it: parenthesized, but not twice when the
-/// expression already wrote its own pair.
-fn parenthesized(text : String) -> String {
-  if text.has_prefix("(") && text.has_suffix(")") {
-    text
-  } else {
-    "(" + text + ")"
   }
 }

@@ -72,16 +72,21 @@ pub(all) enum AddressSpace {
 
 type Arena[T]
 pub fn[T] Arena::add(Self[T], T) -> Handle
+pub fn[T] Arena::at_id(Self[T], Id[T]) -> T
 pub fn[T] Arena::compact(Self[T], (Handle, T) -> Bool) -> (Self[T], Array[Int32])
 pub fn[T] Arena::each(Self[T], (Handle, T) -> Unit) -> Unit
 pub fn[T] Arena::find(Self[T], (T) -> Bool) -> Handle?
+#alias("_[_]")
 pub fn[T] Arena::get(Self[T], Handle) -> T
 pub fn[T] Arena::get_or(Self[T], Handle, T) -> T
 pub fn[T] Arena::is_empty(Self[T]) -> Bool
 pub fn[T] Arena::iter(Self[T]) -> Iter[T]
 pub fn[T] Arena::len(Self[T]) -> Int32
 pub fn[T] Arena::new() -> Self[T]
+pub fn[T] Arena::push_id(Self[T], T) -> Id[T]
+#alias("_[_]=_")
 pub fn[T] Arena::set(Self[T], Handle, T) -> Unit
+pub fn[T] Arena::set_id(Self[T], Id[T], T) -> Unit
 pub impl[T : @debug.Debug] @debug.Debug for Arena[T]
 
 #derive(Eq, @debug.Debug)
@@ -244,6 +249,21 @@ pub(all) struct Constant {
   init : Handle
 }
 
+#derive(Eq, Hash, @debug.Debug)
+pub(all) struct CoopMatrixType {
+  rows : Int32
+  cols : Int32
+  scalar : Scalar
+  role : CoopRole
+}
+
+#derive(Eq, Hash, @debug.Debug)
+pub(all) enum CoopRole {
+  A
+  B
+  Accumulator
+}
+
 #derive(Eq, @debug.Debug)
 pub(all) enum DerivativeAxis {
   X
@@ -356,6 +376,15 @@ pub(all) struct Handle {
 }
 pub fn Handle::new(Int32) -> Self
 pub fn Handle::to_int(Self) -> Int32
+
+#derive(Compare, Eq, Hash, @debug.Debug)
+pub(all) struct Id[_] {
+  index : Int32
+}
+pub fn[T] Id::from_handle(Handle) -> Self[T]
+pub fn[T] Id::new(Int32) -> Self[T]
+pub fn[T] Id::to_handle(Self[T]) -> Handle
+pub fn[T] Id::to_int(Self[T]) -> Int32
 
 #derive(@debug.Debug)
 pub(all) struct IfStatement {
@@ -860,6 +889,7 @@ pub(all) enum TypeInner {
   AccelerationStructure(AccelerationStructureType)
   RayQuery(RayQueryType)
   BindingArray(BindingArrayType)
+  CoopMatrix(CoopMatrixType)
 }
 pub fn TypeInner::is_data(Self) -> Bool
 pub fn TypeInner::is_sized(Self) -> Bool

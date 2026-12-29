@@ -268,6 +268,8 @@ pub let op_type_array : UInt32
 
 pub let op_type_bool : UInt32
 
+pub let op_type_cooperative_matrix_khr : UInt32
+
 pub let op_type_float : UInt32
 
 pub let op_type_function : UInt32
