@@ -100,9 +100,9 @@
     </div>
     <div class="field folio-head-field">
       <div class="folio-title">
-        <p class="kicker kicker--light">Public interface · v0.3.0</p>
+        <p class="kicker kicker--light">Public interface · v0.3.1</p>
         <h1>Every public name.</h1>
-        <p class="lede folio-lede">567 declarations in 17 packages, read from <code>pkg.generated.mbti</code> and the doc comments beside them.</p>
+        <p class="lede folio-lede">586 declarations in 17 packages, read from <code>pkg.generated.mbti</code> and the doc comments beside them.</p>
       </div>
     </div>
   </section>
@@ -113,8 +113,8 @@
       <h4>Packages</h4>
       <nav aria-label="Package index">
         <a href="#pkg-back-glsl"><span>moonnaga/back/glsl</span> <small>1</small></a>
-        <a href="#pkg-back-hlsl"><span>moonnaga/back/hlsl</span> <small>1</small></a>
-        <a href="#pkg-back-msl"><span>moonnaga/back/msl</span> <small>1</small></a>
+        <a href="#pkg-back-hlsl"><span>moonnaga/back/hlsl</span> <small>9</small></a>
+        <a href="#pkg-back-msl"><span>moonnaga/back/msl</span> <small>12</small></a>
         <a href="#pkg-back-spv"><span>moonnaga/back/spv</span> <small>173</small></a>
         <a href="#pkg-back-wgsl"><span>moonnaga/back/wgsl</span> <small>12</small></a>
         <a href="#pkg-build"><span>moonnaga/build</span> <small>44</small></a>
@@ -140,17 +140,103 @@
           </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/hlsl" id="pkg-back-hlsl">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/back/hlsl</h2><span class="spec-count">1 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/back/hlsl</h2><span class="spec-count">9 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn write_module(@moonnaga.Module, @valid.ModuleInfo) -&gt; String</pre>
               <p class="spec-doc">Translate a validated `@moonnaga.Module` into HLSL SM 6.0+ source.</p>
           </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_module_with(@moonnaga.Module, @valid.ModuleInfo, HlslOptions) -&gt; String</pre>
+              <p class="spec-doc">Translate a validated `@moonnaga.Module` into HLSL SM 6.x source with options.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct HlslBinding {
+  register : Int32
+  space : Int32
+}</pre>
+              <p class="spec-doc">Root-signature binding slot `(register, space)` for HLSL resources.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct HlslBindingMap {
+  bindings : Map[String, HlslBinding]
+}</pre>
+              <p class="spec-doc">Explicit `(group, binding) -&gt; (register, space)` mapping for HLSL SM 6.x.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn HlslBindingMap::new() -&gt; Self</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn HlslBindingMap::resolve(Self, Int32, Int32) -&gt; HlslBinding</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn HlslBindingMap::set(Self, Int32, Int32, Int32, Int32) -&gt; Unit</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct HlslOptions {
+  shader_model : String
+  binding_map : HlslBindingMap
+  use_raw_buffers : Bool
+  emit_std140_helpers : Bool
+  zero_init_workgroup_memory : Bool
+}</pre>
+              <p class="spec-doc">Options controlling HLSL Shader Model 6.0–6.8 code generation.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn HlslOptions::default() -&gt; Self</pre>
+          </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/msl" id="pkg-back-msl">
-          <header class="spec-head"><h2>moonbitstack/moonnaga/back/msl</h2><span class="spec-count">1 items</span></header>
+          <header class="spec-head"><h2>moonbitstack/moonnaga/back/msl</h2><span class="spec-count">12 items</span></header>
           <article class="spec">
             <pre class="spec-sig" data-nocheck>pub fn write_module(@moonnaga.Module, @valid.ModuleInfo) -&gt; String</pre>
               <p class="spec-doc">Translate a validated `@moonnaga.Module` into Metal Shading Language (MSL) source.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn write_module_with(@moonnaga.Module, @valid.ModuleInfo, MslOptions) -&gt; String</pre>
+              <p class="spec-doc">Translate a validated `@moonnaga.Module` into MSL using explicit options.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct MslBindingMap {
+  buffers : Map[String, Int32]
+  textures : Map[String, Int32]
+  samplers : Map[String, Int32]
+}</pre>
+              <p class="spec-doc">Explicit Metal slot mapping for `[[buffer(n)]]`, `[[texture(n)]]`, and `[[sampler(n)]]`.</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslBindingMap::buffer_slot(Self, Int32, Int32) -&gt; Int32</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslBindingMap::new() -&gt; Self</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslBindingMap::sampler_slot(Self, Int32, Int32) -&gt; Int32</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslBindingMap::set_buffer(Self, Int32, Int32, Int32) -&gt; Unit</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslBindingMap::set_sampler(Self, Int32, Int32, Int32) -&gt; Unit</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslBindingMap::set_texture(Self, Int32, Int32, Int32) -&gt; Unit</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslBindingMap::texture_slot(Self, Int32, Int32) -&gt; Int32</pre>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub(all) struct MslOptions {
+  version : String
+  binding_map : MslBindingMap
+  argument_buffers : Bool
+  argument_buffer_index : Int32
+  pack_vec3 : Bool
+  zero_init_workgroup_memory : Bool
+}</pre>
+              <p class="spec-doc">Options controlling MSL code generation (versions 2.1–3.2).</p>
+          </article>
+          <article class="spec">
+            <pre class="spec-sig" data-nocheck>pub fn MslOptions::default() -&gt; Self</pre>
           </article>
         </section>
         <section class="spec-pkg" data-pkg="moonbitstack/moonnaga/back/spv" id="pkg-back-spv">

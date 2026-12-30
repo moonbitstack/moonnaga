@@ -2,6 +2,7 @@
 package "moonbitstack/moonnaga/back/hlsl"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonnaga",
   "moonbitstack/moonnaga/valid",
 }
@@ -9,9 +10,34 @@ import {
 // Values
 pub fn write_module(@moonnaga.Module, @valid.ModuleInfo) -> String
 
+pub fn write_module_with(@moonnaga.Module, @valid.ModuleInfo, HlslOptions) -> String
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct HlslBinding {
+  register : Int32
+  space : Int32
+}
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HlslBindingMap {
+  bindings : Map[String, HlslBinding]
+}
+pub fn HlslBindingMap::new() -> Self
+pub fn HlslBindingMap::resolve(Self, Int32, Int32) -> HlslBinding
+pub fn HlslBindingMap::set(Self, Int32, Int32, Int32, Int32) -> Unit
+
+#derive(Eq, @debug.Debug)
+pub(all) struct HlslOptions {
+  shader_model : String
+  binding_map : HlslBindingMap
+  use_raw_buffers : Bool
+  emit_std140_helpers : Bool
+  zero_init_workgroup_memory : Bool
+}
+pub fn HlslOptions::default() -> Self
 
 // Type aliases
 

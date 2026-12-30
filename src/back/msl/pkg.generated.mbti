@@ -2,6 +2,7 @@
 package "moonbitstack/moonnaga/back/msl"
 
 import {
+  "moonbitlang/core/debug",
   "moonbitstack/moonnaga",
   "moonbitstack/moonnaga/valid",
 }
@@ -9,9 +10,35 @@ import {
 // Values
 pub fn write_module(@moonnaga.Module, @valid.ModuleInfo) -> String
 
+pub fn write_module_with(@moonnaga.Module, @valid.ModuleInfo, MslOptions) -> String
+
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
+pub(all) struct MslBindingMap {
+  buffers : Map[String, Int32]
+  textures : Map[String, Int32]
+  samplers : Map[String, Int32]
+}
+pub fn MslBindingMap::buffer_slot(Self, Int32, Int32) -> Int32
+pub fn MslBindingMap::new() -> Self
+pub fn MslBindingMap::sampler_slot(Self, Int32, Int32) -> Int32
+pub fn MslBindingMap::set_buffer(Self, Int32, Int32, Int32) -> Unit
+pub fn MslBindingMap::set_sampler(Self, Int32, Int32, Int32) -> Unit
+pub fn MslBindingMap::set_texture(Self, Int32, Int32, Int32) -> Unit
+pub fn MslBindingMap::texture_slot(Self, Int32, Int32) -> Int32
+
+#derive(Eq, @debug.Debug)
+pub(all) struct MslOptions {
+  version : String
+  binding_map : MslBindingMap
+  argument_buffers : Bool
+  argument_buffer_index : Int32
+  pack_vec3 : Bool
+  zero_init_workgroup_memory : Bool
+}
+pub fn MslOptions::default() -> Self
 
 // Type aliases
 
